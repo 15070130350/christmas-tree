@@ -2440,7 +2440,7 @@
   function prevTrack() { playTrack(playlistIdx - 1); }
 
   if (trackAudio) {
-    trackAudio.addEventListener('play', () => { if (currentTrack().type === 'audio') { trackPlaying = true; refreshTrackUI(); } });
+    trackAudio.addEventListener('play', () => { if (currentTrack().type === 'audio') { trackPlaying = true; refreshTrackUI(); cleanupAudioUnlock(); } });
     trackAudio.addEventListener('pause', () => { if (currentTrack().type === 'audio') { trackPlaying = false; refreshTrackUI(); } });
     trackAudio.addEventListener('ended', () => nextTrack());
     trackAudio.addEventListener('error', () => { if (currentTrack().type === 'audio') { trackPlaying = false; fallbackToMusicBox(); } });
@@ -2631,6 +2631,7 @@
       ensureAudio();
       if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
       playTrack(playlistIdx);
+      cleanupAudioUnlock();
     };
 
     cleanupAudioUnlock = () => {
