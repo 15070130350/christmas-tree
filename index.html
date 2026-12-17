@@ -832,7 +832,7 @@
       <div class="track-list" id="trackList"></div>
       <div class="photo-panel-tip">在源码 PLAYLIST 中添加歌曲即可扩充列表</div>
     </div>
-    <audio id="trackAudio" preload="auto" loop></audio>
+    <audio id="trackAudio" preload="auto" loop autoplay></audio>
 
     <!-- Gesture Recognition Mini PiP -->
     <div class="gesture-pip" id="gesturePip">
@@ -958,7 +958,6 @@
    * ------------------------------------------------------------------------- */
   const PLAYLIST = [
     { title: '初雪', type: 'audio', url: 'music/bgm.mp3' },
-    { title: '平安夜（八音盒）', type: 'musicbox' },
   ];
 
   /* ============================================================================
@@ -2371,7 +2370,8 @@
 
   function fallbackToMusicBox() {
     const mb = PLAYLIST.findIndex(t => t.type === 'musicbox');
-    if (mb >= 0 && mb !== playlistIdx) playTrack(mb);
+    if (mb < 0) return;
+    if (mb !== playlistIdx) playTrack(mb);
   }
 
   function playTrack(i) {
@@ -2390,7 +2390,7 @@
         trackAudio.src = tr.url || '';
         trackAudio.currentTime = 0;
         const p = trackAudio.play();
-        if (p && p.catch) p.catch(() => { trackPlaying = false; refreshTrackUI(); fallbackToMusicBox(); });
+        if (p && p.catch) p.catch(() => { trackPlaying = false; refreshTrackUI(); });
       }
       trackPlaying = true;
     }
@@ -2628,6 +2628,8 @@
     const unlockAudio = (e) => {
       if (unlocked || userMutedMusic) return;
       if (e && e.target && audioBtn.contains(e.target)) return;
+      ensureAudio();
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
       playTrack(playlistIdx);
     };
 
