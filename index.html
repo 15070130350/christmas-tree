@@ -2127,7 +2127,7 @@
   let fboScene, fboTightA, fboTightB, fboWideA, fboWideB;
   let canvasW = 1, canvasH = 1, dpr = 1;
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     canvasW = Math.max(1, Math.floor(window.innerWidth * dpr));
     canvasH = Math.max(1, Math.floor(window.innerHeight * dpr));
     canvas.width = canvasW; canvas.height = canvasH;
