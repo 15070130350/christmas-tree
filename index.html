@@ -2387,8 +2387,13 @@
     } else {
       ensureAudio();
       if (trackAudio) {
-        trackAudio.src = tr.url || '';
-        trackAudio.currentTime = 0;
+        const newUrl = tr.url || '';
+        const curUrl = trackAudio.getAttribute('src') || '';
+        if (curUrl !== newUrl) {
+          trackAudio.src = newUrl;
+          trackAudio.load();
+          trackAudio.currentTime = 0;
+        }
         const p = trackAudio.play();
         if (p && p.catch) p.catch(() => { trackPlaying = false; refreshTrackUI(); });
       }
