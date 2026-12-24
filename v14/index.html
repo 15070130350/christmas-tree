@@ -1129,7 +1129,9 @@
         pos.y += sin(uTime * 1.2 + phase) * 0.02;
         pos.x += sin(uTime * 0.8 + phase * 1.7) * 0.015;
       } else {
-        // full-screen snowflake field, same falling & swaying motion as the tree background
+        // full-screen snowflakes: slow orbit around the center like the tree scene, plus falling sway
+        float ang = uTime * 0.22;
+        pos.xz = rot2(ang) * pos.xz;
         float fallSpeed = 0.28 + seed * 0.28;
         pos.y = mod(pos.y - uTime * fallSpeed + 6.5, 13.0) - 6.5;
         pos.x += sin(uTime * 0.42 + phase + pos.y * 0.26) * 0.42;
