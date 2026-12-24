@@ -1156,9 +1156,9 @@
 
     vec3 pos = mix(pFrom, pTo, ease);
 
-    // Choreographed helical swirl during morph
+    // Choreographed helical swirl during morph (skipped when fading into the text state: tree disperses without spinning)
     float arc = sin(ease * 3.14159265);
-    if (arc > 0.001 && role < 6.5) {
+    if (arc > 0.001 && role < 6.5 && uStateTo != 4) {
       float sw = arc * (1.7 + seed * 1.3) * (mod(seed * 19.0, 2.0) > 1.0 ? 1.0 : -1.0);
       pos.xz = rot2(sw) * pos.xz;
       pos.y += arc * (seed - 0.5) * 1.3;
@@ -2158,10 +2158,10 @@
         posText[idx + 2] = r * sq * Math.sin(th);
         textRole[i] = 0.0;
       } else {
-        // other tree particles are hidden in text mode
-        posText[idx]     = 0;
-        posText[idx + 1] = 0;
-        posText[idx + 2] = 0;
+        // other tree particles disperse outward and are hidden in text mode
+        posText[idx]     = posTree[idx] * 1.7;
+        posText[idx + 1] = posTree[idx + 1] * 1.7 + 0.5;
+        posText[idx + 2] = posTree[idx + 2] * 1.7;
         textRole[i] = 2.0;
       }
     }
@@ -3405,7 +3405,7 @@
       .forEach(k => lerp3(activeColors[k], tp[k], cd));
 
     if (morphProgress < 1.0) morphProgress = Math.min(1.0, morphProgress + dt * 0.26);
-    if (stateTo === 4 && morphProgress > 0.62) {
+    if (stateTo === 4 && morphProgress > 0.85) {
       messageText.classList.add('show');
       typeTimer += dt;
       while (typeIdx < msgChars.length && typeTimer >= CHAR_INTERVAL) {
@@ -3465,10 +3465,11 @@
     gl.viewport(0, 0, useBloom ? fboScene.w : canvasW, useBloom ? fboScene.h : canvasH);
     gl.disable(gl.BLEND);
     gl.useProgram(progBg);
-    const bgBlack = stateTo === 4;
-    gl.uniform3fv(uBg.bgTop, bgBlack ? [0, 0, 0] : activeColors.bgTop);
-    gl.uniform3fv(uBg.bgBot, bgBlack ? [0, 0, 0] : activeColors.bgBot);
-    gl.uniform3fv(uBg.accent, bgBlack ? [0, 0, 0] : activeColors.ribbon); gl.uniform1f(uBg.time, elapsed);
+    const darkT = stateTo === 4 ? morphProgress * morphProgress * (3.0 - 2.0 * morphProgress) : 0.0;
+    const mixBg = c => [lerp(c[0], 0.0, darkT), lerp(c[1], 0.0, darkT), lerp(c[2], 0.0, darkT)];
+    gl.uniform3fv(uBg.bgTop, mixBg(activeColors.bgTop));
+    gl.uniform3fv(uBg.bgBot, mixBg(activeColors.bgBot));
+    gl.uniform3fv(uBg.accent, mixBg(activeColors.ribbon)); gl.uniform1f(uBg.time, elapsed);
     gl.uniform1f(uBg.aspect, aspect); gl.uniform1f(uBg.audioBass, smoothBass);
     drawFullscreen();
 
