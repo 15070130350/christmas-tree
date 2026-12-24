@@ -1124,7 +1124,9 @@
 
     // Alive Christmas motion per role (strictly unified in non-tree morphs so no split rotation occurs!)
     if (isTextState > 0.5) {
-      if (aTextRole > 0.5) {
+      if (aTextRole > 1.5) {
+        pos = vec3(0.0);
+      } else if (aTextRole > 0.5) {
         // gentle breathing drift on the stroke, kept tiny so the text stays legible
         pos.y += sin(uTime * 1.2 + phase) * 0.02;
         pos.x += sin(uTime * 0.8 + phase * 1.7) * 0.015;
@@ -1257,7 +1259,11 @@
     float alpha = 0.12;
 
     if (isTextState > 0.5) {
-      if (aTextRole > 0.5) {
+      if (aTextRole > 1.5) {
+        // hidden tree particles in text mode
+        col = vec3(0.0);
+        alpha = 0.0;
+      } else if (aTextRole > 0.5) {
         // Christmas red & gold stroke, soft white highlights, no overglow
         col = mix(uColOrnamentA, uColRibbon, aVar.x);
         col = mix(col, uColStar, smoothstep(0.8, 1.0, aVar.x) * 0.3);
@@ -1265,10 +1271,9 @@
         alpha = 0.7;
       } else {
         // sparse full-screen white snowflakes, same palette/size look as the tree background
-        float starVis = step(aVar.x, 0.12);
-        col = mix(uColSnow, uColStar, aVar.x * 0.3);
+        col = mix(uColSnow, uColStar, 0.15);
         col *= 0.85 + 0.35 * twinkle;
-        alpha = starVis * (0.34 + 0.20 * twinkle);
+        alpha = 0.34 + 0.20 * twinkle;
       }
     } else if (role < 0.5) {
       // Rich deep emerald spruce needles -> sunlit frost-gold outer tips
@@ -1333,9 +1338,9 @@
     gl_Position = uProj * mvPos;
 
     float bs = baseSize;
-    if (isTextState > 0.5) bs = (aTextRole > 0.5) ? 3.4 : baseSize;
+    if (isTextState > 0.5) bs = (aTextRole > 1.5) ? 0.0 : ((aTextRole > 0.5) ? 3.4 : baseSize);
     float size = bs * (12.6 / distCam) * uPixelRatio;
-    if (isTextState > 0.5) size *= (aTextRole > 0.5) ? 0.8 : 1.0;
+    if (isTextState > 0.5) size *= (aTextRole > 1.5) ? 0.0 : ((aTextRole > 0.5) ? 0.8 : 1.0);
     if (role > 6.5) {
       size *= (1.15 + 0.25 * twinkle);
     } else if (role > 1.5 && role < 3.5) {
@@ -1348,7 +1353,7 @@
 
     vColor = col;
     vAlpha = alpha * introAlpha * smoothstep(0.6, 2.2, distCam);
-    vRole = isTextState > 0.5 ? (aTextRole > 0.5 ? 1.0 : 7.0) : role;
+    vRole = isTextState > 0.5 ? (aTextRole > 1.5 ? 0.0 : (aTextRole > 0.5 ? 1.0 : 7.0)) : role;
     vSparkle = twinkle + energy;
     vRot = phase + uTime * (0.35 + seed * 0.5);
   }`;
@@ -2119,8 +2124,10 @@
   const STROKE_COUNT = Math.min(23000, Math.max(8000, msgPoints.length));
   function buildTextParticles() {
     const WORLD_W = 9.4, WORLD_H = 3.4, CY = 0.0;
+    const STARFIELD = 1800;
     const pts = msgPoints.slice();
     for (let i = pts.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); const t = pts[i]; pts[i] = pts[j]; pts[j] = t; }
+    let starIdx = 0;
     for (let i = 0; i < TOTAL_PARTICLES; i++) {
       const idx = i * 3;
       if (i < STROKE_COUNT && pts.length) {
@@ -2130,12 +2137,23 @@
         posText[idx + 1] = CY + (0.5 - p[1] / 400) * WORLD_H + jy;
         posText[idx + 2] = (rand() - 0.5) * 0.16;
         textRole[i] = 1.0;
-      } else {
-        // sparse background starfield, scattered widely rather than any ring
-        posText[idx]     = (rand() - 0.5) * 16.0;
-        posText[idx + 1] = CY + (rand() - 0.5) * 6.0;
-        posText[idx + 2] = (rand() - 0.5) * 6.0;
+      } else if (starIdx < STARFIELD) {
+        // 3D shell starfield, deep in every direction, so orbiting reads as a surrounding sky not a wall
+        const r = 2.5 + rand() * 3.0;
+        const th = rand() * Math.PI * 2;
+        const cz = 2 * rand() - 1;
+        const sq = Math.sqrt(1 - cz * cz);
+        posText[idx]     = r * sq * Math.cos(th);
+        posText[idx + 1] = CY + r * cz * 0.55;
+        posText[idx + 2] = r * sq * Math.sin(th);
         textRole[i] = 0.0;
+        starIdx++;
+      } else {
+        // other tree particles are hidden in text mode
+        posText[idx]     = 0;
+        posText[idx + 1] = 0;
+        posText[idx + 2] = 0;
+        textRole[i] = 2.0;
       }
     }
   }
