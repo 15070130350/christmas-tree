@@ -1104,7 +1104,7 @@
     vec3 pFrom = getStatePos(uStateFrom);
     vec3 pTo = getStatePos(uStateTo);
 
-    float delay = seed * 0.26 + tParam * 0.10;
+    float delay = seed * 0.50 + tParam * 0.18;
     float m = clamp((uMorph - delay * 0.62) / 0.74, 0.0, 1.0);
     float ease = m * m * m * (m * (m * 6.0 - 15.0) + 10.0);
 
@@ -2126,10 +2126,8 @@
     const WORLD_W = 9.4, WORLD_H = 3.4, CY = 0.0;
     const pts = msgPoints.slice();
     for (let i = pts.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); const t = pts[i]; pts[i] = pts[j]; pts[j] = t; }
-    let snowIdx = 0;
     for (let i = 0; i < TOTAL_PARTICLES; i++) {
       const idx = i * 3;
-      const role = metaData[i * 4];
       if (i < STROKE_COUNT && pts.length) {
         const p = pts[i % pts.length];
         const jx = (rand() - 0.5) * 0.01, jy = (rand() - 0.5) * 0.01;
@@ -2137,19 +2135,8 @@
         posText[idx + 1] = CY + (0.5 - p[1] / 400) * WORLD_H + jy;
         posText[idx + 2] = (rand() - 0.5) * 0.16;
         textRole[i] = 1.0;
-      } else if (role === 7 && snowIdx < 1200) {
-        // reuse the original background snowflake particles: keep their large baseSize
-        const r = 3.5 + rand() * 4.5;
-        const th = rand() * Math.PI * 2;
-        const cz = 2 * rand() - 1;
-        const sq = Math.sqrt(1 - cz * cz);
-        posText[idx]     = r * sq * Math.cos(th);
-        posText[idx + 1] = CY + r * cz * 0.8;
-        posText[idx + 2] = r * sq * Math.sin(th);
-        textRole[i] = 0.0;
-        snowIdx++;
       } else {
-        // other tree particles are hidden in text mode
+        // other tree particles are hidden in text mode; background stays black
         posText[idx]     = 0;
         posText[idx + 1] = 0;
         posText[idx + 2] = 0;
@@ -3395,7 +3382,7 @@
     ['bgTop','bgBot','foliageA','foliageB','ribbon','ornamentA','ornamentB','star','snow','giftA','giftB']
       .forEach(k => lerp3(activeColors[k], tp[k], cd));
 
-    if (morphProgress < 1.0) morphProgress = Math.min(1.0, morphProgress + dt * 0.58);
+    if (morphProgress < 1.0) morphProgress = Math.min(1.0, morphProgress + dt * 0.26);
     if (introTime < 10.0) {
       introTime += dt;
       if (!introCrownTriggered && introTime >= 4.25) {
@@ -3444,8 +3431,10 @@
     gl.viewport(0, 0, useBloom ? fboScene.w : canvasW, useBloom ? fboScene.h : canvasH);
     gl.disable(gl.BLEND);
     gl.useProgram(progBg);
-    gl.uniform3fv(uBg.bgTop, activeColors.bgTop); gl.uniform3fv(uBg.bgBot, activeColors.bgBot);
-    gl.uniform3fv(uBg.accent, activeColors.ribbon); gl.uniform1f(uBg.time, elapsed);
+    const bgBlack = stateTo === 4;
+    gl.uniform3fv(uBg.bgTop, bgBlack ? [0, 0, 0] : activeColors.bgTop);
+    gl.uniform3fv(uBg.bgBot, bgBlack ? [0, 0, 0] : activeColors.bgBot);
+    gl.uniform3fv(uBg.accent, bgBlack ? [0, 0, 0] : activeColors.ribbon); gl.uniform1f(uBg.time, elapsed);
     gl.uniform1f(uBg.aspect, aspect); gl.uniform1f(uBg.audioBass, smoothBass);
     drawFullscreen();
 
