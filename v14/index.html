@@ -1264,11 +1264,9 @@
         col = vec3(0.0);
         alpha = 0.0;
       } else if (aTextRole > 0.5) {
-        // Christmas red & gold stroke, soft white highlights, no overglow
-        col = mix(uColOrnamentA, uColRibbon, aVar.x);
-        col = mix(col, uColStar, smoothstep(0.8, 1.0, aVar.x) * 0.3);
-        col *= 0.95 + 0.2 * twinkle;
-        alpha = 0.7;
+        // pure white stroke with a soft twinkle
+        col = vec3(0.92 + 0.18 * twinkle);
+        alpha = 0.85;
       } else {
         // sparse full-screen white snowflakes, same palette/size look as the tree background
         col = mix(uColSnow, uColStar, 0.15);
