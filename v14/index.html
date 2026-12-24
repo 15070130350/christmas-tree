@@ -984,7 +984,7 @@
   const messageText = document.getElementById('messageText');
   const msgLines = Array.from(messageText.querySelectorAll('.line'));
   let lineTimer = 0, lineIdx = 0;
-  const LINE_DELAY = [0.0, 1.1]; // 每句出现的延迟：首句即出，次句隔 1.1s
+  const LINE_DELAY = [0.0, 2.1]; // 每句出现的延迟：首句即出，次句隔 2.1s
   function lightLine(i) { msgLines[i].querySelectorAll('span').forEach(s => s.classList.add('on')); }
   function resetTypewriter() {
     lineTimer = 0; lineIdx = 0;
