@@ -1124,10 +1124,12 @@
 
     // Alive Christmas motion per role (strictly unified in non-tree morphs so no split rotation occurs!)
     if (isTextState > 0.5) {
-      // Gentle unified breathing drift for the particle message + surrounding starlight
-      pos.y += sin(uTime * 1.3 + phase) * 0.06;
-      pos.x += sin(uTime * 0.9 + phase * 1.7) * 0.045;
-      pos.z += cos(uTime * 1.1 + phase) * 0.045;
+      // message stroke stays still for legibility; only the faint starlight drifts
+      if (aTextRole < 0.5) {
+        pos.y += sin(uTime * 1.3 + phase) * 0.05;
+        pos.x += sin(uTime * 0.9 + phase * 1.7) * 0.04;
+        pos.z += cos(uTime * 1.1 + phase) * 0.04;
+      }
     } else if (role > 6.5) {
       // Falling 6-pointed crystalline snowflakes
       float fallSpeed = 0.28 + seed * 0.28;
@@ -1249,11 +1251,11 @@
 
     if (isTextState > 0.5) {
       if (aTextRole > 0.5) {
-        // bright gold-white readable stroke, a few red sparks mixed in
-        col = mix(uColRibbon, uColStar, aVar.x);
-        col = mix(uColOrnamentA, col, step(0.22, aVar.x));
-        col *= 1.1 + 0.3 * twinkle;
-        alpha = 0.85;
+        // Christmas red & gold stroke, soft white highlights, no overglow
+        col = mix(uColOrnamentA, uColRibbon, aVar.x);
+        col = mix(col, uColStar, smoothstep(0.8, 1.0, aVar.x) * 0.3);
+        col *= 0.95 + 0.2 * twinkle;
+        alpha = 0.7;
       } else {
         // faint scattered surrounding starlight
         col = mix(uColRibbon, uColStar, 0.5);
@@ -1323,9 +1325,9 @@
     gl_Position = uProj * mvPos;
 
     float bs = baseSize;
-    if (isTextState > 0.5) bs = (aTextRole > 0.5) ? 3.6 : 2.0;
+    if (isTextState > 0.5) bs = (aTextRole > 0.5) ? 3.4 : 2.0;
     float size = bs * (12.6 / distCam) * uPixelRatio;
-    if (isTextState > 0.5) size *= (aTextRole > 0.5) ? 0.9 : 0.22;
+    if (isTextState > 0.5) size *= (aTextRole > 0.5) ? 0.8 : 0.22;
     if (role > 6.5) {
       size *= (1.15 + 0.25 * twinkle);
     } else if (role > 1.5 && role < 3.5) {
@@ -2085,18 +2087,19 @@
   // --- Particle message text (state 4) ---
   const MESSAGE_LINES = ['这个圣诞我不要礼物', '只要你在就好'];
   function sampleMessagePoints() {
-    const cw = 2048, ch = 380;
+    const cw = 2048, ch = 400;
     const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
     const g = cv.getContext('2d', { willReadFrequently: true });
     g.clearRect(0, 0, cw, ch);
     g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
     const family = '"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif';
+    const spaced = MESSAGE_LINES.map(l => l.split('').join(' '));
     let fs = 150;
     g.font = `900 ${fs}px ${family}`;
-    const widest = MESSAGE_LINES.reduce((a, b) => g.measureText(a).width > g.measureText(b).width ? a : b);
+    const widest = spaced.reduce((a, b) => g.measureText(a).width > g.measureText(b).width ? a : b);
     while (g.measureText(widest).width > cw * 0.92 && fs > 40) { fs -= 4; g.font = `900 ${fs}px ${family}`; }
-    const rowY = [130, 260];
-    MESSAGE_LINES.forEach((line, li) => g.fillText(line, cw / 2, rowY[li]));
+    const rowY = [135, 285];
+    spaced.forEach((line, li) => g.fillText(line, cw / 2, rowY[li]));
     const data = g.getImageData(0, 0, cw, ch).data;
     const pts = [];
     for (let y = 0; y < ch; y += 1) for (let x = 0; x < cw; x += 1) {
@@ -2105,18 +2108,18 @@
     return pts;
   }
   const msgPoints = sampleMessagePoints();
-  const STROKE_COUNT = Math.min(19000, Math.max(8000, msgPoints.length));
+  const STROKE_COUNT = Math.min(23000, Math.max(8000, msgPoints.length));
   function buildTextParticles() {
-    const WORLD_W = 9.6, WORLD_H = 2.7, CY = 0.05;
+    const WORLD_W = 9.4, WORLD_H = 3.4, CY = 0.0;
     const pts = msgPoints.slice();
     for (let i = pts.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); const t = pts[i]; pts[i] = pts[j]; pts[j] = t; }
     for (let i = 0; i < TOTAL_PARTICLES; i++) {
       const idx = i * 3;
       if (i < STROKE_COUNT && pts.length) {
         const p = pts[i % pts.length];
-        const jx = (rand() - 0.5) * 0.015, jy = (rand() - 0.5) * 0.015;
+        const jx = (rand() - 0.5) * 0.01, jy = (rand() - 0.5) * 0.01;
         posText[idx]     = (p[0] / 2048 - 0.5) * WORLD_W + jx;
-        posText[idx + 1] = CY + (0.5 - p[1] / 380) * WORLD_H + jy;
+        posText[idx + 1] = CY + (0.5 - p[1] / 400) * WORLD_H + jy;
         posText[idx + 2] = (rand() - 0.5) * 0.16;
         textRole[i] = 1.0;
       } else {
@@ -3354,7 +3357,7 @@
     if (stateTo === 4) {
       cam.autoRotate = false;
       const aspTxt = Math.max(0.3, canvasW / canvasH);
-      cam.targetDist = Math.max(6.0, 9.8 / (0.849 * aspTxt));
+      cam.targetDist = Math.max(6.0, 9.4 / (0.849 * aspTxt));
       cam.targetYaw = 0.0; cam.targetPitch = 0.05;
     }
     const damp = 1.0 - Math.exp(-dt * 6.5);
