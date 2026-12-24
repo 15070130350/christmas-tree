@@ -1124,12 +1124,12 @@
 
     // Alive Christmas motion per role (strictly unified in non-tree morphs so no split rotation occurs!)
     if (isTextState > 0.5) {
-      // message stroke stays still; starlight keeps the snowflake drift from the tree
+      // stroke stays still; starlight orbits the center slowly, like the tree's rotating camera
       if (aTextRole < 0.5) {
-        float fallSpeed = 0.28 + seed * 0.28;
-        pos.y = mod(pos.y - uTime * fallSpeed + 6.5, 13.0) - 6.5;
-        pos.x += sin(uTime * 0.42 + phase + pos.y * 0.26) * 0.42;
-        pos.z += cos(uTime * 0.34 + phase + pos.y * 0.22) * 0.42;
+        float ang = uTime * 0.22;
+        pos.xz = rot2(ang) * pos.xz;
+        pos.x += sin(uTime * 0.42 + phase + pos.y * 0.26) * 0.3;
+        pos.z += cos(uTime * 0.34 + phase + pos.y * 0.22) * 0.3;
       }
     } else if (role > 6.5) {
       // Falling 6-pointed crystalline snowflakes
