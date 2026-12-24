@@ -1257,10 +1257,10 @@
         col *= 0.95 + 0.2 * twinkle;
         alpha = 0.7;
       } else {
-        // faint scattered surrounding starlight
-        col = mix(uColRibbon, uColStar, 0.5);
-        col *= 0.6 + 0.3 * twinkle;
-        alpha = 0.04;
+        // surrounding starlight, visible but softer than the stroke
+        col = mix(uColRibbon, uColStar, 0.6);
+        col *= 0.8 + 0.4 * twinkle;
+        alpha = 0.13;
       }
     } else if (role < 0.5) {
       // Rich deep emerald spruce needles -> sunlit frost-gold outer tips
@@ -1327,7 +1327,7 @@
     float bs = baseSize;
     if (isTextState > 0.5) bs = (aTextRole > 0.5) ? 3.4 : 2.0;
     float size = bs * (12.6 / distCam) * uPixelRatio;
-    if (isTextState > 0.5) size *= (aTextRole > 0.5) ? 0.8 : 0.22;
+    if (isTextState > 0.5) size *= (aTextRole > 0.5) ? 0.8 : 0.5;
     if (role > 6.5) {
       size *= (1.15 + 0.25 * twinkle);
     } else if (role > 1.5 && role < 3.5) {
@@ -2085,7 +2085,7 @@
   }
 
   // --- Particle message text (state 4) ---
-  const MESSAGE_LINES = ['这个圣诞我不要礼物', '只要你在就好'];
+  const MESSAGE_LINES = ['这个圣诞我不要礼物', '只要妮在就好'];
   function sampleMessagePoints() {
     const cw = 2048, ch = 400;
     const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
