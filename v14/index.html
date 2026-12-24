@@ -1249,16 +1249,16 @@
 
     if (isTextState > 0.5) {
       if (aTextRole > 0.5) {
-        // Christmas red & gold message stroke, tipped with starlight white
-        col = mix(uColOrnamentA, uColRibbon, aVar.x * 0.65);
-        col = mix(col, uColStar, smoothstep(0.7, 1.0, aVar.x) * 0.4);
-        col *= 1.08 + 0.35 * twinkle;
-        alpha = 0.58;
+        // bright gold-white readable stroke, a few red sparks mixed in
+        col = mix(uColRibbon, uColStar, aVar.x);
+        col = mix(uColOrnamentA, col, step(0.22, aVar.x));
+        col *= 1.1 + 0.3 * twinkle;
+        alpha = 0.85;
       } else {
         // faint scattered surrounding starlight
         col = mix(uColRibbon, uColStar, 0.5);
-        col *= 0.7 + 0.3 * twinkle;
-        alpha = 0.08;
+        col *= 0.6 + 0.3 * twinkle;
+        alpha = 0.04;
       }
     } else if (role < 0.5) {
       // Rich deep emerald spruce needles -> sunlit frost-gold outer tips
@@ -1322,8 +1322,10 @@
     float distCam = max(-mvPos.z, 0.5);
     gl_Position = uProj * mvPos;
 
-    float size = baseSize * (12.6 / distCam) * uPixelRatio;
-    if (isTextState > 0.5) size *= (aTextRole > 0.5) ? 0.72 : 0.35;
+    float bs = baseSize;
+    if (isTextState > 0.5) bs = (aTextRole > 0.5) ? 3.6 : 2.0;
+    float size = bs * (12.6 / distCam) * uPixelRatio;
+    if (isTextState > 0.5) size *= (aTextRole > 0.5) ? 0.9 : 0.22;
     if (role > 6.5) {
       size *= (1.15 + 0.25 * twinkle);
     } else if (role > 1.5 && role < 3.5) {
@@ -2090,29 +2092,29 @@
     g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
     const family = '"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif';
     let fs = 150;
-    g.font = `bold ${fs}px ${family}`;
+    g.font = `900 ${fs}px ${family}`;
     const widest = MESSAGE_LINES.reduce((a, b) => g.measureText(a).width > g.measureText(b).width ? a : b);
-    while (g.measureText(widest).width > cw * 0.92 && fs > 40) { fs -= 4; g.font = `bold ${fs}px ${family}`; }
+    while (g.measureText(widest).width > cw * 0.92 && fs > 40) { fs -= 4; g.font = `900 ${fs}px ${family}`; }
     const rowY = [130, 260];
     MESSAGE_LINES.forEach((line, li) => g.fillText(line, cw / 2, rowY[li]));
     const data = g.getImageData(0, 0, cw, ch).data;
     const pts = [];
-    for (let y = 0; y < ch; y += 2) for (let x = 0; x < cw; x += 2) {
-      if (data[(y * cw + x) * 4 + 3] > 128) pts.push([x, y]);
+    for (let y = 0; y < ch; y += 1) for (let x = 0; x < cw; x += 1) {
+      if (data[(y * cw + x) * 4 + 3] > 110) pts.push([x, y]);
     }
     return pts;
   }
   const msgPoints = sampleMessagePoints();
-  const STROKE_COUNT = Math.min(16000, Math.max(6000, msgPoints.length));
+  const STROKE_COUNT = Math.min(19000, Math.max(8000, msgPoints.length));
   function buildTextParticles() {
-    const WORLD_W = 10.6, WORLD_H = 2.7, CY = 0.05;
+    const WORLD_W = 9.6, WORLD_H = 2.7, CY = 0.05;
     const pts = msgPoints.slice();
     for (let i = pts.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); const t = pts[i]; pts[i] = pts[j]; pts[j] = t; }
     for (let i = 0; i < TOTAL_PARTICLES; i++) {
       const idx = i * 3;
       if (i < STROKE_COUNT && pts.length) {
         const p = pts[i % pts.length];
-        const jx = (rand() - 0.5) * 0.025, jy = (rand() - 0.5) * 0.025;
+        const jx = (rand() - 0.5) * 0.015, jy = (rand() - 0.5) * 0.015;
         posText[idx]     = (p[0] / 2048 - 0.5) * WORLD_W + jx;
         posText[idx + 1] = CY + (0.5 - p[1] / 380) * WORLD_H + jy;
         posText[idx + 2] = (rand() - 0.5) * 0.16;
@@ -2651,7 +2653,7 @@
     if (idx === stateTo && morphProgress >= 0.99) return;
     stateFrom = stateTo; stateTo = idx; morphProgress = 0.0;
     if (idx !== 0) { introTime = 10.0; introCrownTriggered = true; }
-    if (idx === 4) { cam.targetDist = 7.4; cam.targetYaw = 0.0; cam.targetPitch = 0.05; cam.autoRotate = false; }
+    if (idx === 4) { cam.targetDist = 6.4; cam.targetYaw = 0.0; cam.targetPitch = 0.05; cam.autoRotate = false; }
     else { cam.targetDist = initDist; cam.targetYaw = 0.25; cam.targetPitch = 0.16; cam.autoRotate = true; }
     document.querySelectorAll('#morphGroup .pill-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.state) === idx));
     if (audioCtx && audioCtx.state === 'running') playChime(CHIME_NOTES[(idx * 2 + 1) % CHIME_NOTES.length], 0.12, 2.4);
@@ -3352,7 +3354,7 @@
     if (stateTo === 4) {
       cam.autoRotate = false;
       const aspTxt = Math.max(0.3, canvasW / canvasH);
-      cam.targetDist = Math.max(7.0, 11.2 / (0.849 * aspTxt));
+      cam.targetDist = Math.max(6.0, 9.8 / (0.849 * aspTxt));
       cam.targetYaw = 0.0; cam.targetPitch = 0.05;
     }
     const damp = 1.0 - Math.exp(-dt * 6.5);
