@@ -1124,11 +1124,12 @@
 
     // Alive Christmas motion per role (strictly unified in non-tree morphs so no split rotation occurs!)
     if (isTextState > 0.5) {
-      // message stroke stays still for legibility; starlight keeps the tree's floating drift
+      // message stroke stays still; starlight keeps the snowflake drift from the tree
       if (aTextRole < 0.5) {
-        pos.y += sin(uTime * 0.8 + phase) * 0.35;
-        pos.x += sin(uTime * 0.5 + phase * 1.7) * 0.35;
-        pos.z += cos(uTime * 0.6 + phase) * 0.35;
+        float fallSpeed = 0.28 + seed * 0.28;
+        pos.y = mod(pos.y - uTime * fallSpeed + 6.5, 13.0) - 6.5;
+        pos.x += sin(uTime * 0.42 + phase + pos.y * 0.26) * 0.42;
+        pos.z += cos(uTime * 0.34 + phase + pos.y * 0.22) * 0.42;
       }
     } else if (role > 6.5) {
       // Falling 6-pointed crystalline snowflakes
@@ -1257,10 +1258,10 @@
         col *= 0.95 + 0.2 * twinkle;
         alpha = 0.7;
       } else {
-        // surrounding starlight, visible but softer than the stroke
-        col = mix(uColRibbon, uColStar, 0.6);
-        col *= 0.8 + 0.4 * twinkle;
-        alpha = 0.13;
+        // surrounding snowflake starlight, white like the tree's flakes
+        col = mix(uColStar, uColRibbon, 0.25);
+        col *= 0.85 + 0.35 * twinkle;
+        alpha = 0.16;
       }
     } else if (role < 0.5) {
       // Rich deep emerald spruce needles -> sunlit frost-gold outer tips
@@ -1325,9 +1326,9 @@
     gl_Position = uProj * mvPos;
 
     float bs = baseSize;
-    if (isTextState > 0.5) bs = (aTextRole > 0.5) ? 3.4 : 2.0;
+    if (isTextState > 0.5) bs = (aTextRole > 0.5) ? 3.4 : 3.0;
     float size = bs * (12.6 / distCam) * uPixelRatio;
-    if (isTextState > 0.5) size *= (aTextRole > 0.5) ? 0.8 : 0.5;
+    if (isTextState > 0.5) size *= (aTextRole > 0.5) ? 0.8 : 0.7;
     if (role > 6.5) {
       size *= (1.15 + 0.25 * twinkle);
     } else if (role > 1.5 && role < 3.5) {
@@ -1340,7 +1341,7 @@
 
     vColor = col;
     vAlpha = alpha * introAlpha * smoothstep(0.6, 2.2, distCam);
-    vRole = isTextState > 0.5 ? 1.0 : role;
+    vRole = isTextState > 0.5 ? (aTextRole > 0.5 ? 1.0 : 7.0) : role;
     vSparkle = twinkle + energy;
     vRot = phase + uTime * (0.35 + seed * 0.5);
   }`;
