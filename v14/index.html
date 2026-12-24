@@ -2124,12 +2124,12 @@
   const STROKE_COUNT = Math.min(23000, Math.max(8000, msgPoints.length));
   function buildTextParticles() {
     const WORLD_W = 9.4, WORLD_H = 3.4, CY = 0.0;
-    const STARFIELD = 1800;
     const pts = msgPoints.slice();
     for (let i = pts.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); const t = pts[i]; pts[i] = pts[j]; pts[j] = t; }
-    let starIdx = 0;
+    let snowIdx = 0;
     for (let i = 0; i < TOTAL_PARTICLES; i++) {
       const idx = i * 3;
+      const role = metaData[i * 4];
       if (i < STROKE_COUNT && pts.length) {
         const p = pts[i % pts.length];
         const jx = (rand() - 0.5) * 0.01, jy = (rand() - 0.5) * 0.01;
@@ -2137,17 +2137,17 @@
         posText[idx + 1] = CY + (0.5 - p[1] / 400) * WORLD_H + jy;
         posText[idx + 2] = (rand() - 0.5) * 0.16;
         textRole[i] = 1.0;
-      } else if (starIdx < STARFIELD) {
-        // 3D shell starfield, deep in every direction, so orbiting reads as a surrounding sky not a wall
-        const r = 2.5 + rand() * 3.0;
+      } else if (role === 7 && snowIdx < 1200) {
+        // reuse the original background snowflake particles: keep their large baseSize
+        const r = 3.5 + rand() * 4.5;
         const th = rand() * Math.PI * 2;
         const cz = 2 * rand() - 1;
         const sq = Math.sqrt(1 - cz * cz);
         posText[idx]     = r * sq * Math.cos(th);
-        posText[idx + 1] = CY + r * cz * 0.55;
+        posText[idx + 1] = CY + r * cz * 0.8;
         posText[idx + 2] = r * sq * Math.sin(th);
         textRole[i] = 0.0;
-        starIdx++;
+        snowIdx++;
       } else {
         // other tree particles are hidden in text mode
         posText[idx]     = 0;
