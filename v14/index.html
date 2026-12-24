@@ -2142,53 +2142,19 @@
     fillChristmasMorphs(cursor, 7);
   }
 
-  // --- Particle message text (state 4) ---
-  const MESSAGE_LINES = ['这个圣诞我不要礼物', '只要妮在就好'];
-  function sampleMessagePoints() {
-    const cw = 2048, ch = 400;
-    const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
-    const g = cv.getContext('2d', { willReadFrequently: true });
-    g.clearRect(0, 0, cw, ch);
-    g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    const family = '"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif';
-    const spaced = MESSAGE_LINES.map(l => l.split('').join(' '));
-    let fs = 150;
-    g.font = `900 ${fs}px ${family}`;
-    const widest = spaced.reduce((a, b) => g.measureText(a).width > g.measureText(b).width ? a : b);
-    while (g.measureText(widest).width > cw * 0.92 && fs > 40) { fs -= 4; g.font = `900 ${fs}px ${family}`; }
-    const rowY = [135, 285];
-    spaced.forEach((line, li) => g.fillText(line, cw / 2, rowY[li]));
-    const data = g.getImageData(0, 0, cw, ch).data;
-    const pts = [];
-    for (let y = 0; y < ch; y += 1) for (let x = 0; x < cw; x += 1) {
-      if (data[(y * cw + x) * 4 + 3] > 110) pts.push([x, y]);
-    }
-    return pts;
-  }
-  const msgPoints = sampleMessagePoints();
-  const STROKE_COUNT = Math.min(23000, Math.max(8000, msgPoints.length));
+  // --- Text state (state 4): HTML layer types out the message; no particle glyph ---
   function buildTextParticles() {
-    const WORLD_W = 9.4, WORLD_H = 3.4, CY = 0.0;
-    const pts = msgPoints.slice();
-    for (let i = pts.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); const t = pts[i]; pts[i] = pts[j]; pts[j] = t; }
     for (let i = 0; i < TOTAL_PARTICLES; i++) {
       const idx = i * 3;
       const role = metaData[i * 4];
-      if (i < STROKE_COUNT && pts.length) {
-        const p = pts[i % pts.length];
-        const jx = (rand() - 0.5) * 0.01, jy = (rand() - 0.5) * 0.01;
-        posText[idx]     = (p[0] / 2048 - 0.5) * WORLD_W + jx;
-        posText[idx + 1] = CY + (0.5 - p[1] / 400) * WORLD_H + jy;
-        posText[idx + 2] = (rand() - 0.5) * 0.16;
-        textRole[i] = 1.0;
-      } else if (role === 7) {
-        // reused background snowflakes falling around the message
+      if (role === 7) {
+        // reused background snowflakes falling around the message; no particle glyph
         const r = 3.5 + rand() * 4.5;
         const th = rand() * Math.PI * 2;
         const cz = 2 * rand() - 1;
         const sq = Math.sqrt(1 - cz * cz);
         posText[idx]     = r * sq * Math.cos(th);
-        posText[idx + 1] = CY + r * cz * 0.8;
+        posText[idx + 1] = r * cz * 0.8;
         posText[idx + 2] = r * sq * Math.sin(th);
         textRole[i] = 0.0;
       } else {
