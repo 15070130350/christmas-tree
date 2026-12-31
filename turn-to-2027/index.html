@@ -1109,15 +1109,19 @@ const countdownFx = (() => {
   const ctx = canvas && canvas.getContext('2d')
   if (!ctx) return { start () {}, stop () {}, resize () {}, frame () {} }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const colors = ['255,214,145', '255,244,214', '143,214,255', '196,178,255']
-  const sprites = colors.map(rgb => {
+  const lowPower = matchMedia('(max-width:760px)').matches || (navigator.hardwareConcurrency || 8) <= 4
+  const maxParticles = reduced ? 260 : lowPower ? 560 : 850
+  const spawnInterval = reduced ? .11 : lowPower ? .022 : .014
+  const HUE_STEPS = 36
+  const sprites = Array.from({ length: HUE_STEPS }, (_, i) => {
+    const hue = i * 360 / HUE_STEPS
     const c = document.createElement('canvas'); c.width = c.height = 64
     const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32)
-    gr.addColorStop(0, `rgba(${rgb},.95)`); gr.addColorStop(.22, `rgba(${rgb},.52)`); gr.addColorStop(1, `rgba(${rgb},0)`)
+    gr.addColorStop(0, `hsla(${hue},96%,78%,.95)`); gr.addColorStop(.22, `hsla(${hue},92%,68%,.52)`); gr.addColorStop(1, `hsla(${hue},92%,62%,0)`)
     g.fillStyle = gr; g.fillRect(0, 0, 64, 64)
     return c
   })
-  let dpr = 1, particles = [], pulse = 0, active = false, lastWhole = -1, spawnAcc = 0, layout = null
+  let dpr = 1, particles = [], pulse = 0, glowHue = 38, glowTargetHue = 38, active = false, lastWhole = -1, spawnAcc = 0, layout = null
   function clockBox () {
     const r = $('clock').getBoundingClientRect()
     return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: r.width, h: r.height }
@@ -1136,33 +1140,37 @@ const countdownFx = (() => {
       x: fromWater ? Math.random() * innerWidth : b.cx + (Math.random() - .5) * b.w * 1.25,
       y: fromWater ? innerHeight * (.60 + Math.random() * .30) : b.cy + b.h * (.2 + Math.random() * .9),
       vx: (Math.random() - .5) * 10, vy: -(10 + Math.random() * 22),
-      size: .9 + Math.random() * 2.2, life: initial ? Math.random() * life : 0, maxLife: life,
+      size: 1.15 + Math.random() * 2.8, life: initial ? Math.random() * life : 0, maxLife: life,
       phase: Math.random() * TAU, sway: 8 + Math.random() * 18,
-      color: Math.random() < .62 ? 0 : 1 + Math.floor(Math.random() * 3), alpha: .30 + Math.random() * .38
+      hue: Math.random() * 360, hueSpeed: (Math.random() - .5) * 42, alpha: .42 + Math.random() * .42
     }
   }
   function secondPulse (whole) {
     const b = layout || clockBox(), hot = whole <= 3
     pulse = 1
-    const n = reduced ? 10 : 20 + (10 - whole) * 2
+    glowTargetHue = Math.random() * 360
+    const n = reduced ? 18 : 42 + (10 - whole) * 5
     for (let i = 0; i < n; i++) {
-      const a = Math.random() * TAU, speed = 28 + Math.random() * (hot ? 115 : 82)
+      const a = Math.random() * TAU, speed = 28 + Math.random() * (hot ? 125 : 92)
       particles.push({
         kind: 'spark', x: b.cx + (Math.random() - .5) * b.w * .55, y: b.cy + (Math.random() - .5) * b.h * .35,
-        vx: Math.cos(a) * speed, vy: Math.sin(a) * speed - 18, size: 1.4 + Math.random() * 2.4,
-        life: 0, maxLife: .75 + Math.random() * .65, color: Math.random() < .5 ? 0 : 2, alpha: .82
+        vx: Math.cos(a) * speed, vy: Math.sin(a) * speed - 18, size: 1.4 + Math.random() * 2.5,
+        life: 0, maxLife: .75 + Math.random() * .65, hue: Math.random() * 360,
+        hueSpeed: (Math.random() - .5) * (hot ? 150 : 92), alpha: .86
       })
     }
   }
   function start () {
     if (active) return
     active = true; lastWhole = -1; spawnAcc = 0; particles = []; pulse = 0
+    glowHue = glowTargetHue = 38
     resize(); canvas.classList.add('on')
-    const n = reduced ? 18 : 46
+    const n = reduced ? 34 : lowPower ? 95 : 145
     for (let i = 0; i < n; i++) particles.push(makeMote(true))
   }
   function stop () {
     active = false; particles = []; pulse = 0
+    glowHue = glowTargetHue = 38
     canvas.classList.remove('on'); ctx.clearRect(0, 0, innerWidth, innerHeight)
   }
   function update (dt, leftMs) {
@@ -1173,15 +1181,16 @@ const countdownFx = (() => {
       lastWhole = whole; layout = clockBox()
       if (whole > 0) secondPulse(whole)
     }
-    const intensity = leftMs < 3000 ? 1.55 : leftMs < 6000 ? 1.18 : .88
+    const intensity = leftMs < 3000 ? 1.75 : leftMs < 6000 ? 1.28 : .96
     spawnAcc += dt * intensity
-    const interval = reduced ? .13 : .043
-    while (spawnAcc >= interval) {
-      spawnAcc -= interval
-      if (particles.length < 260) particles.push(makeMote(false))
+    while (spawnAcc >= spawnInterval) {
+      spawnAcc -= spawnInterval
+      if (particles.length < maxParticles) particles.push(makeMote(false))
     }
+    const hueSpeedBoost = leftMs < 3000 ? 1.8 : 1
     for (const p of particles) {
       p.life += dt
+      p.hue = (p.hue + p.hueSpeed * dt * hueSpeedBoost + 360) % 360
       if (p.kind === 'mote') {
         p.phase += dt * 1.4
         p.x += (p.vx + Math.sin(p.phase) * p.sway) * dt
@@ -1195,30 +1204,32 @@ const countdownFx = (() => {
     }
     particles = particles.filter(p => p.life < p.maxLife && p.y > -40 && p.y < innerHeight + 60 && p.x > -60 && p.x < innerWidth + 60)
     pulse = Math.max(0, pulse - dt * 1.35)
+    const hueDelta = ((glowTargetHue - glowHue + 540) % 360) - 180
+    glowHue = (glowHue + hueDelta * Math.min(1, dt * 2.4) + 360) % 360
   }
   function draw () {
     if (!active) return
     ctx.clearRect(0, 0, innerWidth, innerHeight)
     ctx.globalCompositeOperation = 'lighter'
     if (pulse > 0 && layout) {
-      const hot = lastWhole <= 3
       const radius = Math.max(layout.w * .62, layout.h * 2.2)
       const glow = ctx.createRadialGradient(layout.cx, layout.cy, 0, layout.cx, layout.cy, radius)
-      glow.addColorStop(0, `rgba(${hot ? '255,205,120' : '174,222,255'},${.15 * pulse})`)
-      glow.addColorStop(.55, `rgba(255,220,170,${.045 * pulse})`)
-      glow.addColorStop(1, 'rgba(255,220,170,0)')
+      glow.addColorStop(0, `hsla(${glowHue},92%,70%,${.21 * pulse})`)
+      glow.addColorStop(.55, `hsla(${(glowHue + 42) % 360},90%,68%,${.05 * pulse})`)
+      glow.addColorStop(1, `hsla(${glowHue},90%,65%,0)`)
       ctx.fillStyle = glow; ctx.fillRect(0, 0, innerWidth, innerHeight)
     }
     for (const p of particles) {
       const t = p.life / p.maxLife, fade = Math.sin(Math.PI * Math.min(1, t)) * (p.alpha ?? .7)
       const size = p.size * (1 + t * .35)
+      const sprite = sprites[Math.floor(p.hue / (360 / HUE_STEPS)) % HUE_STEPS]
       ctx.globalAlpha = Math.max(0, fade)
       if (p.kind === 'mote') {
-        const w = size * 2.2, h = size * 4.8
-        ctx.drawImage(sprites[p.color], p.x - w / 2, p.y - h / 2, w, h)
+        const w = size * 2.6, h = size * 5.8
+        ctx.drawImage(sprite, p.x - w / 2, p.y - h / 2, w, h)
       } else {
         const s = size * 4.2
-        ctx.drawImage(sprites[p.color], p.x - s / 2, p.y - s / 2, s, s)
+        ctx.drawImage(sprite, p.x - s / 2, p.y - s / 2, s, s)
       }
     }
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'
