@@ -1,0 +1,261 @@
+{
+  "version": 1,
+  "title": "转角遇到 2027",
+  "entry": "index.html",
+  "cover": "cover.jpg",
+  "parent": "tRpcbF0kcC",
+  "topics": [],
+  "text": {
+    "begin": "轻轻一点，点燃 2026 最后一束烟花",
+    "last": "2026 年的最后一秒",
+    "held": "{name}，我替你停住了",
+    "turn": "左右滑动，换个角度看看",
+    "angle": "换个角度，就是新的一年",
+    "to": "{name}",
+    "greet": "新年快乐",
+    "sky": "点一下放烟花，按住让时间停下",
+    "music": "音乐和音效",
+    "replay": "再看一次"
+  },
+  "slots": [
+    {
+      "key": "toName",
+      "type": "text",
+      "label": "送给谁",
+      "default": "亲爱的你",
+      "maxLength": 8
+    },
+    {
+      "key": "memory",
+      "type": "text",
+      "label": "写给 2026 的一句话",
+      "default": "谢谢你，陪我走到最后一秒",
+      "maxLength": 18
+    },
+    {
+      "key": "message",
+      "type": "text",
+      "label": "新年祝福",
+      "default": "愿你的 2027，每个转角都有好事发生",
+      "maxLength": 28
+    },
+    {
+      "key": "fromName",
+      "type": "text",
+      "label": "落款",
+      "default": "想你的人",
+      "maxLength": 12
+    },
+    {
+      "key": "sparkColor",
+      "type": "color",
+      "label": "火花颜色",
+      "default": "#ffc36b",
+      "swatches": [
+        "#ffc36b",
+        "#ff9fb2",
+        "#9fd6ff",
+        "#c8adff",
+        "#93efca",
+        "#fff0d8"
+      ]
+    }
+  ],
+  "ideas": [
+    "给夜空加一轮圆月",
+    "结尾多放几颗爱心烟花",
+    "零点时敲十二下钟声",
+    "让江面漂满小灯",
+    "让时间多停一会儿"
+  ],
+  "i18n": {
+    "zh-TW": {
+      "title": "轉角遇到 2027",
+      "text": {
+        "begin": "輕輕一點，點燃 2026 最後一束煙火",
+        "last": "2026 年的最後一秒",
+        "held": "{name}，我替你停住了",
+        "turn": "左右滑動，換個角度看看",
+        "angle": "換個角度，就是新的一年",
+        "to": "{name}",
+        "greet": "新年快樂",
+        "sky": "點一下放煙火，按住讓時間停下",
+        "music": "音樂和音效",
+        "replay": "再看一次"
+      },
+      "slots": {
+        "toName": {
+          "label": "送給誰",
+          "default": "親愛的你",
+          "maxLength": 8
+        },
+        "memory": {
+          "label": "寫給 2026 的一句話",
+          "default": "謝謝你，陪我走到最後一秒",
+          "maxLength": 18
+        },
+        "message": {
+          "label": "新年祝福",
+          "default": "願你的 2027，每個轉角都有好事發生",
+          "maxLength": 28
+        },
+        "fromName": {
+          "label": "署名",
+          "default": "想你的人",
+          "maxLength": 12
+        },
+        "sparkColor": {
+          "label": "火花顏色"
+        }
+      },
+      "ideas": [
+        "給夜空加一輪滿月",
+        "結尾多放幾顆愛心煙火",
+        "零點時敲十二下鐘聲",
+        "讓江面漂滿小燈",
+        "讓時間多停一會兒"
+      ]
+    },
+    "en": {
+      "title": "2027, Just Around the Corner",
+      "text": {
+        "begin": "Tap to light the last firework of 2026",
+        "last": "The last second of 2026",
+        "held": "{name}, I stopped it for you",
+        "turn": "Swipe to look from another angle",
+        "angle": "A new angle, a new year",
+        "to": "{name}",
+        "greet": "Happy|New Year",
+        "sky": "Tap for fireworks, hold to stop time",
+        "music": "Music and sound",
+        "replay": "Watch again"
+      },
+      "slots": {
+        "toName": {
+          "label": "Who it's for",
+          "default": "My dear",
+          "maxLength": 14
+        },
+        "memory": {
+          "label": "A line for 2026",
+          "default": "Thank you for every second of it",
+          "maxLength": 32
+        },
+        "message": {
+          "label": "New Year wish",
+          "default": "May something good wait around every corner",
+          "maxLength": 49
+        },
+        "fromName": {
+          "label": "Signed",
+          "default": "Missing you",
+          "maxLength": 21
+        },
+        "sparkColor": {
+          "label": "Spark color"
+        }
+      },
+      "ideas": [
+        "Add a full moon to the night sky",
+        "Finish with more heart-shaped fireworks",
+        "Ring twelve bells at midnight",
+        "Float little lanterns on the river",
+        "Let the frozen second last longer"
+      ]
+    },
+    "ja": {
+      "title": "角を曲がれば、2027",
+      "text": {
+        "begin": "タップで点火、2026年最後の花火",
+        "last": "2026年、最後の一秒",
+        "held": "{name}のために、止めておいた",
+        "turn": "左右にスワイプして、角度を変えてみて",
+        "angle": "角度を変えれば、新しい一年",
+        "to": "{name}へ",
+        "greet": "あけまして|おめでとう",
+        "sky": "タップで花火、長押しで時間が止まる",
+        "music": "音楽と効果音",
+        "replay": "もう一度見る"
+      },
+      "slots": {
+        "toName": {
+          "label": "だれに贈る？",
+          "default": "きみ",
+          "maxLength": 10
+        },
+        "memory": {
+          "label": "2026年へのひとこと",
+          "default": "最後の一秒まで、いてくれてありがとう",
+          "maxLength": 23
+        },
+        "message": {
+          "label": "新年のメッセージ",
+          "default": "2027年、どの角を曲がっても、いいことがありますように",
+          "maxLength": 35
+        },
+        "fromName": {
+          "label": "差出人",
+          "default": "きみを想う人",
+          "maxLength": 15
+        },
+        "sparkColor": {
+          "label": "火花の色"
+        }
+      },
+      "ideas": [
+        "夜空に満月を浮かべる",
+        "最後にハートの花火を増やす",
+        "0時に鐘を12回鳴らす",
+        "川に小さな灯りを流す",
+        "止まった一秒をもっと長くする"
+      ]
+    },
+    "ko": {
+      "title": "모퉁이를 돌면, 2027",
+      "text": {
+        "begin": "톡 눌러 2026년의 마지막 불꽃에 불을 붙여 주세요",
+        "last": "2026년의 마지막 1초",
+        "held": "{name}에게 주려고 멈춰 뒀어요",
+        "turn": "옆으로 밀어 다른 각도에서 보세요",
+        "angle": "각도를 바꾸면, 새로운 한 해",
+        "to": "{name}에게",
+        "greet": "새해 복|많이 받으세요",
+        "sky": "톡 누르면 불꽃, 길게 누르면 시간이 멈춰요",
+        "music": "음악과 효과음",
+        "replay": "다시 보기"
+      },
+      "slots": {
+        "toName": {
+          "label": "누구에게",
+          "default": "소중한 당신",
+          "maxLength": 12
+        },
+        "memory": {
+          "label": "2026년에게 한마디",
+          "default": "마지막 1초까지 함께해 줘서 고마워요",
+          "maxLength": 27
+        },
+        "message": {
+          "label": "새해 인사",
+          "default": "2027년, 모퉁이마다 좋은 일이 기다리길 바라요",
+          "maxLength": 42
+        },
+        "fromName": {
+          "label": "보내는 사람",
+          "default": "당신을 그리는 사람",
+          "maxLength": 18
+        },
+        "sparkColor": {
+          "label": "불꽃 색"
+        }
+      },
+      "ideas": [
+        "밤하늘에 보름달 띄우기",
+        "마지막에 하트 불꽃 더 터뜨리기",
+        "자정에 종을 열두 번 울리기",
+        "강 위에 작은 등불 띄우기",
+        "멈춘 1초를 더 길게 하기"
+      ]
+    }
+  }
+}

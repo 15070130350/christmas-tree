@@ -1,0 +1,1371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><script>window.TADA={"toName":"亲爱的你","memory":"谢谢你，陪我走到最后一秒","message":"愿你的 2027，每个转角都有好事发生","fromName":"想你的人","sparkColor":"#ffc36b"};window.TADA_TEXT={"begin":"轻轻一点，点燃 2026 最后一束烟花","last":"2026 年的最后一秒","held":"{name}，我替你停住了","turn":"左右滑动，换个角度看看","angle":"换个角度，就是新的一年","to":"{name}","greet":"新年快乐","sky":"点一下放烟花，按住让时间停下","music":"音乐和音效","replay":"再看一次"};window.TADA_LANG="zh-CN"</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 新年快乐</title>
+<script>try { if (window.parent !== window) window.parent.postMessage({ tada: 'wait' }, '*') } catch (e) {}</script>
+<style>
+html,body{margin:0;height:100%;background:#02040c;overflow:hidden;overscroll-behavior:none}
+body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;color:#fff4df;
+  font-family:"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+:lang(zh-TW) body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+:lang(ja) body{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif}
+:lang(ko) body{word-break:keep-all;font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block}
+.t{position:fixed;left:24px;right:24px;margin:0;text-align:center;pointer-events:none}
+/* App 的条盖住顶部 96px、底部 140px，字都放在中间 */
+#clock{top:calc(max(13.6%,104px) + env(safe-area-inset-top,0px)*.5);font:300 15px/1.2 "Helvetica Neue","Segoe UI",system-ui,sans-serif;letter-spacing:.34em;text-indent:.34em;
+  font-variant-numeric:tabular-nums;color:rgba(255,244,223,.78);text-shadow:0 0 12px rgba(0,0,0,.6);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .8s;transform-origin:50% 0}
+#clock.big{transform:translateY(15.5vh) scale(2.9);color:#fff;text-shadow:0 0 18px rgba(255,190,110,.55)}
+#clock::before{content:"";position:absolute;z-index:-1;inset:-11px 24%;background:radial-gradient(50% 50% at 50% 50%,rgba(3,5,16,.85),rgba(3,5,16,.55) 55%,rgba(3,5,16,0));opacity:0;transition:opacity .3s}
+#clock.wait::before{opacity:1}
+#clock.zero{color:#ffe0a8;transform:scale(1.25);text-shadow:0 0 16px rgba(255,180,80,.8)}
+#clock.off{opacity:0}
+#clock.countdown{top:calc(max(21%,150px) + env(safe-area-inset-top,0px)*.5);font-size:clamp(34px,10vw,68px);font-weight:300;letter-spacing:.12em;text-indent:.12em;color:#fff4df;text-shadow:0 0 26px rgba(255,190,110,.42),0 2px 14px rgba(0,0,0,.85);transition:opacity 1s ease,color .8s ease,transform .8s ease}
+#clock.countdown.zero{color:#ffe0a8;transform:scale(1.06)}
+#finalTitle{position:fixed;left:20px;right:20px;top:41%;z-index:4;margin:0;text-align:center;pointer-events:none;white-space:nowrap;font-family:"Songti SC","Noto Serif SC","Microsoft YaHei",serif;font-size:clamp(29px,8.4vw,72px);font-weight:600;letter-spacing:.12em;text-indent:.12em;color:#fff2d2;text-shadow:0 0 22px rgba(255,196,112,.65),0 0 48px rgba(255,150,70,.28),0 3px 16px rgba(0,0,0,.9);opacity:0;transform:translateY(20px) scale(.96);transition:opacity 1.5s ease,transform 1.7s cubic-bezier(.2,.8,.2,1)}
+#finalTitle.on{opacity:1;transform:none}
+@media (max-height:560px){#clock.countdown{top:18%;font-size:clamp(28px,7vw,48px)}#finalTitle{top:38%;font-size:clamp(26px,7vw,54px)}}
+#line{top:54.5%;font-size:calc(18px*var(--u,1));line-height:1.7;letter-spacing:.14em;text-indent:.14em;font-weight:400;text-shadow:0 1px 14px rgba(2,4,14,.95),0 0 3px rgba(2,4,14,.6)}
+#line .half,#msg .half,#from .half,#begin .half{display:inline-block;text-wrap:balance}
+#line .w,#msg .w,#from .w,#begin .w{display:inline-block;white-space:pre}
+#line .c,#msg .c,#from .c,#begin .c{display:inline-block;opacity:0;transform:translateY(9px);transition:opacity .75s,transform .9s cubic-bezier(.2,.8,.2,1)}
+#line.on .c,#msg.on .c,#from.on .c,#gate.on .c{opacity:1;transform:none}
+#line::before{content:"";position:absolute;z-index:-1;left:-24px;right:-24px;top:-34px;bottom:-34px;background:radial-gradient(50% 50% at 50% 50%,rgba(3,5,16,.8),rgba(3,5,16,.52) 48%,rgba(3,5,16,0));opacity:0;transition:opacity .8s}
+#line.on::before{opacity:.5}
+#line.deep::before{opacity:1}
+#line.out{opacity:0;transition:opacity .5s}
+#hint{top:69.5%;opacity:0;transition:opacity .7s;letter-spacing:.18em;text-indent:.18em;color:rgba(255,244,223,.86);text-shadow:0 1px 10px rgba(2,4,14,.95);font-size:calc(13px*var(--u,1))}
+#hint::before{content:"";position:absolute;z-index:-1;left:4%;right:4%;top:-14px;bottom:-26px;background:radial-gradient(50% 50% at 50% 56%,rgba(3,5,16,.58),rgba(3,5,16,.32) 52%,rgba(3,5,16,0))}
+#hint.on{opacity:1}
+#hint svg{display:block;margin:0 auto 10px;overflow:visible}
+#msg{font-size:calc(16.5px*var(--u,1));line-height:1.75;letter-spacing:.08em;color:#fff0d6;text-shadow:0 1px 12px rgba(2,4,14,.9);max-width:21em;margin:0 auto;text-wrap:balance}
+#from{font-size:calc(17px*var(--u,1));line-height:1.6;letter-spacing:.1em;color:#fff0d6;text-shadow:0 1px 12px rgba(2,4,14,.95),0 0 3px rgba(2,4,14,.6)}
+#from::before{content:"";position:absolute;z-index:-1;inset:-12px 0;background:radial-gradient(42% 50% at 50% 50%,rgba(3,5,16,.72),rgba(3,5,16,.5) 50%,rgba(3,5,16,0));opacity:0;transition:opacity .9s}
+#from.on:not(:empty)::before{opacity:1}
+#sky{font-size:calc(12px*var(--u,1));letter-spacing:.16em;text-indent:.16em;color:rgba(255,244,223,.8);opacity:0;transition:opacity 1.2s;text-shadow:0 1px 8px rgba(2,4,14,.95),0 0 3px rgba(2,4,14,.8)}
+#sky.on{opacity:1}
+/* 手机在第一次轻点之前不许网页出声：先停在引线前，点这一下就是点火。整个屏幕都是按钮 */
+#gate{position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;outline:0;background:none;color:inherit;font:inherit;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+#gate.on{opacity:1;visibility:visible;transition:opacity .5s}
+#begin{position:absolute;left:24px;right:24px;top:47%;font-size:calc(18px*var(--u,1));line-height:1.7;letter-spacing:.14em;text-indent:.14em;text-shadow:0 1px 14px rgba(2,4,14,.95),0 0 3px rgba(2,4,14,.6)}
+#begin::before{content:"";position:absolute;z-index:-1;left:-24px;right:-24px;top:-44px;bottom:-44px;background:radial-gradient(62% 50% at 50% 50%,rgba(3,5,16,.86),rgba(3,5,16,.7) 50%,rgba(3,5,16,0))}
+#ring{position:absolute;left:0;top:0}
+#ring::before,#ring::after{content:"";position:absolute;left:-52px;top:-52px;width:104px;height:104px;box-sizing:border-box;border-radius:50%;border:1.5px solid #ffe2ad;opacity:0;animation:ring 2.6s cubic-bezier(.2,.6,.35,1) infinite}
+#ring::after{animation-delay:1.3s}
+@keyframes ring{0%{transform:scale(.35);opacity:0}22%{opacity:1}100%{transform:scale(1.35);opacity:0}}
+@media (prefers-reduced-motion:reduce){#ring::before{animation:none;opacity:.6}#ring::after{display:none}}
+.b{position:fixed;top:calc(max(12%,98px) + env(safe-area-inset-top,0px)*.5);width:36px;height:36px;padding:0;border-radius:50%;border:1px solid rgba(255,236,205,.24);background:rgba(6,10,26,.34);color:rgba(255,240,216,.86);
+  display:grid;place-items:center;transition:opacity .8s}
+.b::after{content:"";position:absolute;inset:-6px}
+.b[hidden]{display:none}
+#music{right:14px}
+#replay{left:14px}
+#previewTools{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:8px;pointer-events:none}
+#previewTools button{pointer-events:auto;border:1px solid rgba(255,236,205,.28);border-radius:999px;padding:9px 13px;background:rgba(6,10,26,.5);color:rgba(255,244,223,.92);font:500 12px/1.2 "Helvetica Neue","PingFang SC","Microsoft YaHei",system-ui,sans-serif;letter-spacing:.08em;box-shadow:0 6px 20px rgba(0,0,0,.24);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;transition:transform .18s ease,background .18s ease}
+#previewTools button:active{transform:scale(.96);background:rgba(255,214,150,.24)}
+@media (max-width:420px){#previewTools{right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));gap:6px}#previewTools button{padding:8px 11px;font-size:11px}}
+#music[aria-pressed=true] .no,#music[aria-pressed=false] .yes{display:none}
+.still *,.still *::before{transition:none!important}
+#nogl{display:none;position:fixed;inset:0;place-content:center;text-align:center;padding:0 30px;background:radial-gradient(120% 60% at 50% 100%,#3a2140,#0a0f26 60%,#02040c);line-height:1.8}
+#nogl b{display:block;font:600 52px/1.4 "Tada Greeting",serif;color:#ffd9a0;white-space:pre-line}
+</style>
+<style>/* 祝福的字：思源宋体（Noto Serif SC）子集，SIL Open Font License 1.1，全文见 assets/greeting-OFL.txt */
+@font-face{font-family:"Tada Greeting";font-weight:600;font-display:block;src:url(data:font/woff;base64,d09GRgABAAAAACCUABEAAAAALegAAgUfAAAAAAAAAAAAAAAAAAAAAAAAAABCQVNFAAAdQAAAAIcAAADSaUJ7QkdQT1MAAB3IAAAB4AAABBRG8joHR1NVQgAAH6gAAABBAAAAQm00WS5PUy8yAAAB8AAAAEwAAABgYu5et1NUQVQAAB/sAAAALQAAADJ5nnD3Y21hcAAAAsQAAACqAAABDAFalRxnYXNwAAAdOAAAAAgAAAAIAAAAC2dseWYAAAPIAAAXOQAAH0SE7sGdaGVhZAAAAYAAAAA2AAAANis7tqVoaGVhAAABuAAAACAAAAAkCE8C5mhtdHgAAAI8AAAAhQAAAIg+BQfabG9jYQAAA3AAAABYAAAAWHu5hJFtYXhwAAAB2AAAABgAAAAgAD8A+m5hbWUAABsEAAACHQAABLxuMo7lcG9zdAAAHSQAAAATAAAAIP+4ADJ2aGVhAAAgHAAAACIAAAAkBncRXnZtdHgAACBAAAAAUQAAAFgZbg30AAEAAAACBR818BpwXw889QADA+gAAAAA4QFlkAAAAADnVAiy//n+8QPVA3AAAAAGAAIAAAAAAAB4nGNgZGBgqf/3iIGB+cX/nwxMzFcZgCIoQBIAnSIGPHicY2BkYGDQZvjJIMwAAowMaAAAHt8BOnicY2Bm+s8UwcDKwMDUBaQZGLwhNGMcgxGjCVCUiYkBDpg5mMG0AIhw9/d3B1IK/3mYC/53MDCw1DPKAfmMIDmgrpsgOQY2APl0Cl54nGN+wZDC8JeBgdGfIY7JiUGX8QqDLZMzEDsx6DA5MigC2ZpAbMRkzWAJpM2Z3BgMGH0YYpljGAyY1YFy2xnEmGwZ9JmMGLSZJjIoMj5hkGeO/v+Tyer/T7C6FwzKDJoMRQznGNwZ2hiOMbgwGDNcYJjIkM6gCIQyDPJAbMewFQCVtRoMAAAAeJxjYGBgYmBgYAZiESDJCKZZGH4AaSsGBSBLikERyPJg8GOIZEhkSGUoYChiKGeoZNhuwGTgZOBm4GUQaBBukGFQZ9DoFxBXEv86dUMW03/G/zz//wPNUGAwwKqXEUlvGja9/x/+v/z/2P+D/7f/3/B/7f/F/xf9n/d/7v+EC+Lnb5y/ev7S+TPnj5/feX7J+UUbryzcuMB6Vvk0NUZNRlmwD8gEAI/qS9MAAAAAACsAKwBWAIwArQDrAT8BXgGdAdYB7AI+AngCngL3AywDagPKBAIEWASdBNsFIAU2BVUFgAY8BqAHkAhECIoI+QmZCh4Kzwt0DAYMYwzyDeEPVg91D6J4nJ1ZCZAbV5l+r1vqltTq+1JLakmto3XOSCONpDk192XP4ZnxzNgzvj1jexwf4zgh5DAGQmyTZENCCMRACAssS8ixBDaBbDYBkiXAhrOApYqtkKVSsCkISQhsYAuPZl9LM2MnUFu16xq12v1a//vf/3//9/2vG9jB4toF/H34CsABAZzADVgA5niDh9CAkK8fFvFQdQVWVt8H96DjInZT9Znqp2DlnfjLlzyYDi9WK9XDeP7S38GL8JlL34MXAQb2rL0Bfoe9DijgRfbCZrG5VMgrskTgtSNJRuKmdfHvg6lUMJRKhUKmKIh+XhBjTCoQSFkfrBqNmmePP/TQ8bNmNAqQ1Ya11zEJew35GAFgIFyzYNm1TBLxfAUrNjdikTCDyVIAg0bXycHBk11dK/39K11aU0xVY02aN2cqipnjtn3+/PnPTUx87vz5z28zwpMXlpbOT4TDE+eXlt6/LWzN1blWhY9gvwZ2IABwulguqHK8VOTJYlkleUlRey4cfter+LlXWBsGdV7UsWuvgU9KRit1f/WB1ne0AQg6kRkBeZu0fl8qlS33zEiYIMskQUTCZryC1WNCkAxGlmVDruTmY6W+0HCXVtAbNDIkCj6C7F1sPbacPzLN59uDLvjRvvLRVPeemdzoFM37D5lekSuPxI7uzM8fH2ObOoMGPw/Q3BkUKQLN3V6LU7wWJVWNK0ohX7K8iBTXT/6qO8UAZn1D175TNOnjVD/pyXiy+uSO2Zm0Obijv4L8K2hkQGFVgujc1bx8PHtwYuexfNcKN7lVFPToYohmFqZmFmLbtw+NuRn/3oCHYYp9wQPjTdNlh9tW3NHWubuA/DTWXsOS2G8Ah/wsFvlImawFwijCAg+3MdHbP+KEL6z+CQ6P8b/g4L/QP/t1jB3thH9ctVmrTKJVMtiLIFHD2F+uEi0uLiJrZbw+Zi1qbWGFIn286rerYS0dmpjfuSXY4vV54PXVi7IcSW5rOH2+/wZuekQQ/OGDfsZ9aO/CvMtFw4X5rupzlMStnBhZbrVmz6PZZRRjcwOLFaysWtizpt+cv7AJUJgZO9XRdd1nj9hW7h0d7gqXjN4OczAsklvf2TXX2LbMjdyya+cnz05RqnbDF5Zv/0BmR9/8nlDcfbRlsXfgeBea0Zr2ElqvEyEqDsmiUTRkiCK0ha6egM9W/+zA7m8W5ltX59G9ZeQdjbxrrXmHCqVcRMmqO4d8M+NvqR4SgXvdZeseRV13WTt5eu+C2FYY6e4eNMYGdky2Haz0LTSO7WELmY6WYCnsG+g5tNB+nDswNrA/bKcTU62jE0MdsZ6Kbq4Mtc00NoxlSwdMG5WYa28ZC5RNo7vD33BspGM+j3zMrb2KicjHOMpfvFYeGw4gJ8tqpIbLtxT5UfLk7X3hdjPcGpnsjle8slPd3VPZ39J9rGfsRPvS04IvftPDp3adLqVne+aXQiGioaV4sH/sqpaRC3tXnroF1fXutdfBa5gLMZP6Nma64vyzoWQyVKOm+jeX0a3/6Rl4IaMH0umAngGABDkA8DTKhx3IQANBkAVFq+LqbBEpNReLzc3xAloQWpGKo2Th6yMlNGJujkA0QkZitWPuTu3uf8ewMxiEWBf86ic+qN35gnV+BqJ/q0uw424N5mD7nVqIpkMzD84WZh+c2f7QrO/wo7NwORKpfqR2/dEjvvr1AroF+1owSNPoA2yoYv6MYzWPXajm9E1f+YLI193AYRYrFiCJ8wU+uayd+1zMAfuhY9mjV7txff55eK+AJ6xJsOeqc9WXasZXh7E78AYyuPoACVOwedWP7CuI/R6uzcQjDQhZVbI+VwVrLhb8mKLG8YIYKYsFfCMABXT84keNj/8arfU6CA+/eu6bfvLp3KvVe2HhQhiGXzmoWDPHu4d29fbsGuqJV+EvqrtYeE81CJ/ZWCTKcRZhv4wF0fp6NnJcKqM/GXHbBrwsfDFYGdFGka/jbp0I16mCXwchQfxz57bozFByXyIxGWgr5Uwx0RyhA4Hm9t/k8nYlF/e1REpu3FAyLvfpfXt3SIJbojm+wA12Jbvykltzai6VUvoaGxu5ZKwQalBhB1oyX+rwMJx3PBpIdW/dcXANJHSaZ4MBi1nSyH8n8j/2dpUjUcXnr6zTdRdhefz6gZHr+gcP5InqPGR1ubNkVmLZ7cXiqJ8PHeW6zyzMnelr3d8Z1YxQrGe0+cjY1JGmeJRp6ULKb1RXsUNoPjvwgTYApjfyZEUmHi+WgxhP1ljBClekrLyN4Dar0zxROfldC6jY9KM0iSHcwg9n52I0H+owU73x8e5wb5J2mUvlzn0tnUeqq36Xy29un47ASmFrlNCanFNE9S739vD0jPn7TLMc0dKLU9cuB7Jye3PvjbM7zg4gX4MoQC/WfNVAwxWYqlUU8lVV5ZqreLxQEzRVqolbHEXJPN638uO6e1+iSfRt86tsqTccypJ6UAkLaiLbpbvdujY9Hx4ojNQ8ugPeF56f1mB3a/OWhC+oxzyKZhPHAbCt/ffaJXwWY1F/4AEBgBqUuXU810EdwQvkOrLLNWTXjy89ee1tvP2u8kXB9p7MPzZ9zEd+vPpLSJyJvvnq4cD3/3UK9RNidYSBD1RH3PDB1d/C54TqKHxT1ylq/VObu/o7rAXN7UEYj1gdxvRl/SPRSZetgCN0I4fUK4trIdaO2RIeT1zQDalpKKCTO6YT/xbsHf7QGzd+hqg+AulDfZB7fpKv/i6sez2aaIg8v3t0WPz9H1a/Mb2Y+QE2Xu11w0f8fory+10WVnfDCHgNPob41PLhLxgURtJ6MJ0O6ml0b2TtUZgBX7DU3tLrRixe3pCa/xJ9FBNrbXDtP+6jnYEJWQ1294cZZSAuhjhf0Krq5NrDsB98C3V/vtrv39b9rQMSJf/L8e44+kt0mWZXIl2ppDOVyvTmBXQS7Upbl9MW9q9e+x5+AQ+CbrAMzqN625QhclPKyxW8XDLXfbV6tZou1fR+wwGrgQs3YtY1C4dIXouXfSMZ3GpI6xqD7AQwq2w32i00igzCB9/9+dn8np7SUmvnQp5hfb39fn9Lc9xFCUGH3sA6cRs3sCvfeaYYTeUmDxYaT3Xseu/g4NmHD0tqWKVonnG43QGWidB6OUozdofAuiSvqHwp1hzlaG8m4zN6AyOH2h3hCMsLnaMzaWNYl6avHS7N5f1BY9dClOf8DV6te6jf54+ItF3gXCqTvfZ0rq0zlSoenB1UZW3oVM/WY4Nh7F258d0NjadO7lQZymYncJ6gBB/l5hUhODEzGSltLWcUiYcvqtmoW1CcpJ2O+SWBEUhSlATCTlrZ/N7aE9if8RzShX4U9XU62YgtimCpXIvT5aZUROGuIwZFb6NtqaWJhKHHni1mPcV8huWismgG0O12jhQUSqqMTifmDq/88O6K3JBgxEqvl2rakww20EomKMtsTvYPD3iask98aHynFAhRdMhn8kKDbON0Xg2q1x+9+v79IvaU26s5bWwq6Q6LFOfj3Ry02e0ezYkUdWjt2/hjOAuawVXgNvAAAPtrOd7oQWtMvYmZetOlKlb2y5cBYrd+Yq0tgKEx1DSgm1DnUAdS/HKTtomjy0BCdqwQoR9K1iwMFiNME01GxmszIKsWHaiWYQK7mBxsURn/aGFgPNhTzOzdlfJ3tSpeL+0WnW6KESWNEXrGYoMfnq3sKxf2VW9mOZZjkimBlRrSHOeG0OVmDAUTEYUUE4Ld5iBtSFGl0Hl/IcWzWjiiKuU2LdkcctoVlYNRsdzu5dq6sFvdksKyBd7pCuqkE3cIbQMGFu6PNYykIZT0sslokYnOaHss2OQVCiVV81FO2s96OIiRDldjsxgrZuc6m3cgCQ+yTChISU4ZAYliUrcvRA8enBQk2kYgTaUZyU+LQY/UOzmTmF7uNnlPLgTf5At51FQ7oItzMn4JOhjWK7okyWFjKTfGMDgUCJaQFcLFu71+Fya7HASR7Q5LAcQP59aewO/H7SAFDoCbakhFAa9ly3x7egjJIoh6uuPrya7zgUUdtcTVSQXdZXGKWqt8S63QCLwMm1J5Y7eCMg5/PLJfczsxHMmVHcNcLiYqYlITrxTjDIQ4xOzQzarjRyo/F4O0ZIoeMeRxKwGONv0SEl7JRRI04VA1j0txCDxtsxFOhwpzga42zZ0cTsQWZnw+2a6mWVkemN1VTCxuD41tn4qGRnoljrWRDptA8YKfdwe8fKHoSRxY2h1tGWsS2n1K+Nr5/NKe7eFQq0YTrMtp5jUx6TXGp1PBHEtBim5sbfU4tXK5keVCIq8HBEmG3+HzWdrr5TS32+2RGNnpUiS3pSPPrf0IvwlHvdvmbgq/zKRqvg77evgUixas6MH/GNhXsJGE3UW7A6oU5ZWmjJ9h7U7B7etpbT+5OK1L3snlsw35E/OZpUO7h6VQwOWkCYFwQiUUZtyyT8vddEtX+0go3LolQXcenshYvvSvvYHfgv0EjNV9Wd8qIQ3YKGQr+4ig1j2p9xm1LKIar0kHvr6Jym+UOPbD8NjWUL4lurWFwBytNx0JsCGRi6JiwmyQdYcFedvRG7vLewc5OcUJikcWGrTIzjibSev+uBgYrHBsSPHEGYeihI8u9L7rRMJOYLSZ4ByqGAhzrO62iyHWi6pDQul2Kjwr47TPmRleGmgdiFOcm/NyguxAGxZQWHsdfxj7EdLR3eA4AD01pG6o27pG/X9XbFF2fcHilWYt6WuiJIZNhd2JbplnIH82PLbFaGqNbbHi0Xbj/xoPUb4iHn5fQkDxQL0yiscTNEJpIkYlukWRZ+GCJogFH2IIkfMzjFC9h1QV46r5vjMnkvVw8Q6kUVa4KLsYtMJFyzTpcKgcq9gYryszdGigpRYuyGmcKDng4x5RTPo4yseyAZ7lLOX6wdoLuIlTqFOev2Lnb/UIpY0Vb9T6elismt7kcAw3/wp9KIRaR4wKL83dPJzs6vf6BwfLjMtuI7w06UnzoiGFwpHde+LBrkIwMdM/eLCT0tKaR5BGli76TQqRlx2jWXeIhlJUDDSHoQPanYTL0CLmaGvj9pEWUUiZIUQHLkZ20BARqxFmOMlNmY2K2FhqCwbSHpZxqhKtkYTbAR+kG72e4TGDExyEyyaQTg9Cly5I+Sa0y3ZbSLpr7Qf4FlwCQ+AgePfGc4ZSTY02sBG3HsgRl5+JmFe0SFcqG7ZOgxb6rC3NXxJhfLN3ulI7LYY8v+1I5WjP0DsWOllZkzlO4TNHz2zpm2rOlLt1mx1iSLa4sAfjkx5fi8nZCJedog4uF7YaUob34oVMy7FDKd1PakmJk6ZP3DCRG+3UWC3bnm6+6sC46vM66LCmisrsNedyvZ3JtqAnGqW5iCzLHJPojqZ1r6GWssaB023RscGCk2XshMPGOxnBx7OKqI4fbB++ek9DZRie8eW6TSqaEiiRcdK8zIukQ+SpZ6RilhJ9LCJah4Nx8JzAkw5ZphHWDq+9iP8N7gbT4BqrN8XrDzgv96blWjFa3elGPNehh2/2HOvwxK5oVGt31yFYr89af7BeqPCRlbtno0b3nq7B93SkWvxeSUsqWqkgB9MqDhnEtDwmmDyXimsC6ZK1sMff0REMDGWNtGQUSlJk/tTg8r3T2RNfPl8SkmymzDOa7KJyIZe/wIumg6BlTmsNiiHFLQ/sWMw3zvQnE83RndNG3FR4qX0k0XHDsmEplQ3ylJtWvDTr9Rg9fRPZlp19qpqIdxpt+8daeD0fmrww03t6vsX+Ldmlj8dCW4e9wbYAYkKaiYQ8nT3BTJFzBTWOBwQw1h7Ev4ZvATIwQCNoBYNgL+I+tHEoo1gVrCapTKIaFtGV9e7JHsDRfxrxeDmHwkNE0N5bJOIMFo+j+3BLjeolXMzVGvoij7aYJJzFZZWyoR7bQUZ3u4K03yGJDP6UTea6P72TyixM6vDmve/s4sW0n2nq6NafksMx1uZZzWJD80Jq5Onn92H999z5roZviu0VHC0/k4wVGp2s82bICthvXQwu6gtLe8PJFqdgj4QOnjhgVIHDiR+4I02Zx24eJBNzM0MNLtGcmh4Lfpn3BmhOhz2M4KAJtIlX/Dpz6adGPmCXDUQYBIPZMKcLuw5RAl6L0UP4N/AF4AI88IMwilMbANcZG+uHBR4hKoJvXogX1QgfEdXNmKnrQ2gsir1RUSNxDtcuvQ8+fwRmEuIb8IU22YiyuGf1Y8VT9OLIrTaR7314P9W4a4qGr3cqEZOHLLW68vyY4AsyHGZfVeweLDXMeXWG0zOZ6kvYp4pOF7zhK+1U7twnZ0bRzpBxOIAD+FF2f4KPIk5igAJioAR6wDaLn3sM2SAvryCCqIWUI/EArlpNMkoubmWNsSHvcTNmnfNSbZEFxXpWVNuIICwEMLRGVGXwNPyH6vw2rKGB0/wum7J6PXzWld1NBXecdTZO3TQHo2n71kOdhmPyFsjzEPcOnjvpmj1S4GH13vdAVlLCgjjA+VySMxh0Um6O9rCPFbOkEhOhl8Nu1v84wvt0moNNuSGG+BPdvG+qX6PJRNrYc+qGDvgzmmKxO371Tx9cSXG56+59+uWP0C4Wv/RZO0NhL267IcjQdlqIsWxLf1avlKI2ITEfAoAGQRSd7+MTwA1U0IB2KlZsdoEj4DQ4C94P7gb3oSwTFrRruBcDGFPjBvGvYLwAEa1bjwsv309aMaufF3n7Rv6LhVgdFhF0S9yKn2ltaETrLIxCiU5ziHIsFBnq5tnla2/inMg1VeKUZnqJiVLFY/fFJFtMei/bVIB2hyPgV4I+giIXMCYZ4/Ycdvjk6IFjzfaGvdu9X7HJdHphnOqqiLBfDkUZyFDV+35e/SLO81KXwbtEzv6f2Tzn8BqoLXq5uU0mvBEBcj72VCjN29Rq2AFPhwMJzqZURx1wsimY5NHpoANO/4p0YrGp8SCVWFpMYGUqkox5IGcMqpd+FMj67SLqLxkbg2HQ6YRPrb5iV7FeiLSUQM0uwXLZvHSdE6/+su+2Czfk3YOf+eIuOPqs4AsgEOu3OihoTEX04S0BzFNsSigYSp9RPSk3N6e8gt7ZqkDDG+M4fVaLoCN8RIvwnA5EhP2H8G/jM8CJKjYN+sAE2AmuBjeivH4CPAgeB18H3wU/BS+B18EfwJ9QRdRfU5Bwnfusx9BkPFd/zEFaz0UtjagNYm8dXM+d9fLA/n8xUrxyEG6WGG+pTq0KsTi5jqVCbINaDFjHjIUUaJUiGbHMWvW7/nO8/lVsUgtyRJQjxTL6YJ+RhucaMLF7IgFd9qAaEMu9gwaMERKdFVWbUsgl3E/6jrdibKnX+IotoAWFlk4/TNoVJicquFuVOdtQrigTqsHzGr1Ky0PzWUzqnUhCEZnThZb+oTAWs0t0TlJtanM+6f6q70Q7ZEt94WdtuhYU23sDibo1G+31iHZ4D+QkzZSExdStnx6H/pRj/NzRmJj/4OOHybH3nzTPwDk5giRAvXSLA3tz9TsNCJceg8coiYZL9hCdZL04ie1IzLl8KqrwFTHAu6fu+9uLzz33HLwfQ70M4/AFWdjvIN2kPrJ10OuMRYh5G2FTts5Nhw5D0saSqo/+vcPlJP39PYorFSP34yTOFDralOqT3rZSWuMDfV2eazCSsjNOPzLW9xZjC/i6scUNY28gYw59oFtFxoh9aOvNFDrblSpEMlK9y0Y74aOL+YkyTZGNEd/UyX5nz1WTOhNeWC7NIkVCVA4JX1sxpUI+0FPxwDYVE5sEbdR/babPRVa/bqNc8N3VD+CME94WjerVX+j6p3Qd7csqaxnwMrgFqROYQ4BQN96oWr3jI7amdq6tT8+akaTRFDWmQrpvcncy25LRAzHrZQR4bG0VduBOQCFte8ubn3jcenK38YKQJP9bj8d13TQzrJsmo15vlGDcLJ7w+hIJnzfxyuPbjm/1RSORqG/r8W2Pg/8BBulp+QAAAHicnZPfThNBFMa/pZUEg8QLr7iacKUJrVJrNHIjRcFqsyZtlXhZ2rU0abub7lYx8Tl4B1/FB/B5/M3ZwQJXYiY755vzb75zzqykTV2ooqi6IanPV+JI25xKvKYtzQOuKNaPgKtXfO7onX4FvK7d6EHA99YuolcBb6lZ+V3iSKuc0bruV+8GvKHN6rZ+yqmhJ9rTc9UMNfQU3YFGSnWqBPxQZypYmV7qMeubrboGf33qGoJm2B6BY3DB59TDttBEXwwfqst5rKWmxC64qc59/sZ9HesD6xh0Gb2K9ZE1vdE5+gWRHbRj47QPz9fEtbB+Mv8cW0q9LmT3uRtqUp9fTauwqWesF1jm5lsjLoFTQu6c/TYM+uwTopyOLFdhlabEFPRoYJld8Jgih5zndssIzRI8slsc/mfm21Ob/I6qMvO9mrlzLcMumptV71G1/9ytmI1MFlbtKayKwK/MObB9h173kG32HWTLzv7keZyA+noL649Ifz5g2l32mHOb3vWspi77ITJmbm2zeFzajuzdxfqMfI/F+/jcCazK7izsdE5nPPvcuKemnfD6MuuwZ14Pby/5r746epRem0luMUN7C97T2Que21sesJezyIzhzHp5OZE89G8U5j+zWgZ8K/sY9NVi52h9Vqfv6JbGYRk4pfYXFf8w1fqN/zWHsZ9shi7H6rlNkb7GMXbf+Y71y7NroZ/C98T6bq/8DwAZu1oAAAB4nGNgZgCD/1sZjBiwAAAswgHqAAABAAH//wAKeJxjYGRgYOBgSGKIY2BhYHNx8wlhUEuuLMphsEgvSs1msMhIzMtkUMtOzEtkUMtJLMljsGBgYwABJqB6OQYlBjWGSVARZqAID4MAgwhDAwPj/9UMjMy+QLoDKCrGwJKZnJYExCWZKan5Rfm5eWTapYVhlwQDI4My0K6jDCCfMDJUAAA8WiROAHictZPNS1RRGMafuTNO0zg6aVJpZR/CNcM/QVpJC2nZIlp1EeljhksMbupPaOtGgnatpCB0pwaugmxRuBIlaMSIZPxk1ITJp+e+c9JpiGnVGc575/e+7/OcM+eeQQxAGjdwB8nBm7duwx9+UsjDv18YycF/EIQP4eeCMICfD0ZD+EioHyQ8PWLwciOFEK2Pg/woOiwDi6og6S24rhQ8rz9SegNeiHZk5bCIBoOlRlXrWOIKZ1limWusiLeUTCFZ0/GTa4pFzWXjz1x1lQOLX6T+ak7b/C63ld86i6/4ji/0nOAk5zjDGVcty/d1tYsVbkTrKm7XrLtgcT+q1+15lwec0tnV7oJH/I07fCPPfSQUq9UKd4/UP/j22KnOuchNvue6/Et2GmUls9E5//Mc9xrUGr6j/zY8fVpwVt+60INm3Z8WnMEJxHWDmvSGUzipbNSVdoqMOlr1a6N7dwptdvuuqetvo9Yn7ZTNpvxzB/Wj2pFBNwYwhLt4hKd4hueYwDTmsSRFh1zjXD/McE+zdJiRIo5z6ESf/QcSlonhumYaTVzlB+Muxy/Za3y+ytKdNr7g6hucN77oeJKBcbfjIseNLzne4Sfjy46neM/4iuOPHDO+6tbL6uZF3PML5AzR4XicY2BkYGDgYrBjcGBgc3HzCWFQS64symEwSC9KzWYwyEjMy2QwyE7MS2QwyEksyWMwYGABqmf4/58BDgC4cA0fAAAAeJxjYGRgZOAAYgYGETApw8hQnp5RwsgJZDMBIRAwsjFFADkgvJuBAQBEgwN+AAAAeJxjYBRgYPzyj4eBgfkFA8P/TJZ6BgYGRgZkwAgAfn0E6QAAeJxjfsHAwFzA0MDQyNAGxI0MrQwTgSQINzKmAWkgZAyEwkQg3M10gGkFQyCDA0MiQzZDHsNshrkMqQwxDCkMagyiDCoMigzSTK8Z0gGW7RN3AAAA) format("woff")}</style>
+</head>
+<body>
+<canvas id="c" role="img"></canvas>
+<button id="gate" type="button"><span id="begin"></span><i id="ring"></i></button>
+<div id="clock" class="t" aria-hidden="true">--:--:--</div>
+<div id="finalTitle" role="status" aria-live="polite">2027 新年快乐</div>
+<p id="line" class="t"></p>
+<div id="hint" class="t"><svg width="168" height="30" viewBox="0 0 168 30" fill="none" aria-hidden="true"><path d="M4 5Q84 41 164 5" stroke="#fff4df" stroke-opacity=".34" stroke-width="1.2"/><circle id="dot" r="5" cx="84" cy="23" fill="#ffe2ad"/></svg><span></span></div>
+<p id="msg" class="t"></p>
+<p id="from" class="t"></p>
+<p id="sky" class="t"></p>
+<button id="replay" class="b" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg></button>
+<button id="music" class="b" type="button" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.500-4H4z"/><path class="yes" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="no" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+<div id="previewTools" aria-label="预览控制">
+  <button id="previewBtn" type="button">预览效果</button>
+  <button id="restoreBtn" type="button">恢复北京时间</button>
+</div>
+<div id="nogl"><span></span><b></b><span></span></div>
+<script>
+'use strict'
+/* ==================== 填空和文字 ==================== */
+const $ = id => document.getElementById(id)
+const toName = String((window.TADA && window.TADA.toName) || '亲爱的你').trim() || '亲爱的你'
+const memory = String(window.TADA && window.TADA.memory !== undefined ? window.TADA.memory : '谢谢你，陪我走到最后一秒').trim()
+const message = String(window.TADA && window.TADA.message !== undefined ? window.TADA.message : '愿你的 2027，每个转角都有好事发生').trim()
+const fromName = String(window.TADA && window.TADA.fromName !== undefined ? window.TADA.fromName : '想你的人').trim(), signed = fromName && '—— ' + fromName // 落款留空就不署名
+let sparkColor = String((window.TADA && window.TADA.sparkColor) || '#ffc36b')
+if (!/^#[0-9a-f]{6}$/i.test(sparkColor)) sparkColor = '#ffc36b'
+const TX = {
+  begin: (window.TADA_TEXT && window.TADA_TEXT.begin) || '轻轻一点，点燃 2026 最后一束烟花',
+  last: (window.TADA_TEXT && window.TADA_TEXT.last) || '2026 年的最后一秒',
+  held: ((window.TADA_TEXT && window.TADA_TEXT.held) || '{name}，我替你停住了').replace('{name}', () => toName),
+  turn: (window.TADA_TEXT && window.TADA_TEXT.turn) || '左右滑动，换个角度看看',
+  angle: (window.TADA_TEXT && window.TADA_TEXT.angle) || '换个角度，就是新的一年',
+  to: ((window.TADA_TEXT && window.TADA_TEXT.to) || '{name}').replace('{name}', () => toName),
+  greet: (window.TADA_TEXT && window.TADA_TEXT.greet) || '新年快乐',
+  sky: (window.TADA_TEXT && window.TADA_TEXT.sky) || '点一下放烟花，按住让时间停下',
+  music: (window.TADA_TEXT && window.TADA_TEXT.music) || '音乐和音效',
+  replay: (window.TADA_TEXT && window.TADA_TEXT.replay) || '再看一次'
+}
+const EDIT = window.TADA_EDIT === true
+const ASK = location.search + location.hash
+const COVER = /[?&#]cover\b/.test(ASK)
+const SEEK = COVER ? 0 : (/[?&#]v=([\d.]+)/.exec(ASK) || [])[1] // 截图和测试用：直接跳到自动播放的第几秒
+const CALM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches // 只去掉震动和强闪，内容照样完整播放
+if (COVER) $('music').hidden = true
+$('hint').lastChild.textContent = TX.turn
+$('sky').textContent = TX.sky
+$('music').setAttribute('aria-label', TX.music)
+$('replay').setAttribute('aria-label', TX.replay)
+$('c').setAttribute('aria-label', TX.to + ' ' + TX.greet.replace(/\s*\|\s*/g, ' ') + ' ' + message + ' ' + signed)
+
+/* ==================== 小工具 ==================== */
+const { sin, cos, tan, atan, sqrt, exp, pow, min, max, abs, floor, ceil, round, hypot, sign, PI } = Math
+const TAU = PI * 2
+const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x
+const mix = (a, b, t) => a + (b - a) * t
+const ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x) }
+const rng = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
+const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k]
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+const norm = a => { const l = hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l] }
+const mix3 = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)]
+const lin = h => [1, 3, 5].map(i => pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2)) // 十六进制颜色转线性光
+const TINT = (() => { // 选得太暗的颜色夜里看不见，先提亮
+  let c = lin(sparkColor); const l = max(c[0], c[1], c[2], .001); c = c.map(v => v / l); const lum = dot(c, [.25, .6, .15])
+  return lum < .16 ? c.map(v => mix(v, 1, (.16 - lum) * 1.4)) : c
+})()
+
+/* ==================== 世界 ====================
+   单位大约是米。江沿 z 轴流，两岸在 x = ±380 以外。爆点 C 在江心上空。
+   2026 机位在 +z 一侧；往右转到 +x 是 2027，往左转到 -x 也是 2027（换一套深度）。 */
+const C = [0, 330, 0], ELEV = 15.4 * PI / 180, DIST = 335, HALF = 75, GH = 29.5, BANK = 380
+const T_WAIT = -.1, T_FIRE = .28, T_BURST = 1.5, T_FROZEN = 2.3, T_ALIGN = 7.7
+const FROZEN_AGE = .4 // 停住时，爆炸在它自己的世界里过了多久
+const eyeAt = (az, el, d) => [sin(az) * cos(el) * d, sin(el) * d, cos(az) * cos(el) * d] // 相对爆点
+const EA = eyeAt(0, -ELEV, DIST)
+const basis = f => { const r = norm(cross(f, [0, 1, 0])); return { f, r, u: cross(r, f) } }
+
+/* ==================== WebGL ==================== */
+const cv = $('c')
+let gl = null
+try { gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' }) } catch (e) {}
+const tell = what => { try { if (window.parent !== window) window.parent.postMessage({ tada: what }, '*') } catch (e) {} }
+function plain () { // 画不了：把话说完整
+  const [a, b, c] = $('nogl').children
+  a.textContent = TX.to; b.textContent = TX.greet.replace(/\s*\|\s*/g, '\n'); c.textContent = message + (signed && '\n' + signed); c.style.whiteSpace = 'pre-line'
+  $('nogl').style.display = 'grid'
+  for (const id of ['clock', 'line', 'hint', 'msg', 'from', 'sky', 'music', 'replay']) $(id).style.display = 'none'
+  tell('ready'); window.__shown = true
+}
+
+const FULL = `#version 300 es
+layout(location=0) in vec2 aP; out vec2 vUv; void main(){ vUv=aP*.5+.5; gl_Position=vec4(aP,0.,1.); }`
+const FH = `#version 300 es
+precision highp float; precision highp sampler2D; out vec4 o;
+float sq(float x){ return x*x; } // pow(负数, 2.) 在一些手机显卡上是 NaN
+vec3 sane(vec3 c){ return mix(vec3(0.),max(vec3(0.),c),greaterThanEqual(c,vec3(0.))); } // 不是数的点当成黑的。一个点会被抹到很多点上的地方都要先过它：不然一个坏点就能让整个画面变黑
+float h12(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
+`
+// 一颗火花：从尾 a 到头 b 的一条发光胶囊。失焦时变成光斑，总能量不变
+const VS = `#version 300 es
+precision highp float; precision highp int;
+layout(location=7) in vec2 aQ;
+uniform mat4 uVP; uniform vec3 uEye; uniform vec4 uScr, uLens;
+out vec4 vQ, vC; out vec3 vT;
+uint pcg(uint v){ v=v*747796405u+2891336453u; v=((v>>((v>>28u)+4u))^v)*277803737u; return (v>>22u)^v; }
+vec4 rnd4(uint i){ uint a=pcg(i),b=pcg(a),c=pcg(b),d=pcg(c); return vec4(float(a),float(b),float(c),float(d))/4294967295.; }
+void none(){ gl_Position=vec4(2.,2.,2.,1.); vQ=vec4(0.,0.,0.,1.); vC=vec4(0.); vT=vec3(0.); }
+void spark(vec3 a, vec3 b, float rw, vec3 ch, vec3 ct, float h){
+  vec4 A=uVP*vec4(a,1.), B=uVP*vec4(b,1.);
+  const float N=1.5;
+  if(A.w<N&&B.w<N){ none(); return; }
+  if(A.w<N) A=mix(A,B,(N-A.w)/(B.w-A.w)); else if(B.w<N) B=mix(B,A,(N-B.w)/(A.w-B.w));
+  vec2 hs=uScr.xy*.5, pa=A.xy/A.w*hs, pb=B.xy/B.w*hs, d=pb-pa;
+  float L=length(d), w=B.w;
+  float r0=rw*uScr.z/w, coc=min(abs(1./w-uLens.y)*uLens.x,uLens.z);
+  float rr=max(r0,.55), R=sqrt(rr*rr+coc*coc);
+  float I=(2.*r0*L+3.1416*r0*r0)/(2.*R*L+3.1416*R*R);
+  float keep=min(1.,uLens.w*uLens.w/(R*R)); // 光斑太大时少画几颗，画出来的更亮
+  if(h>keep){ none(); return; }
+  float near=smoothstep(uLens.z*.3,uLens.z,coc); I/=max(keep,.15); I*=smoothstep(N,N+6.,w)*mix(1.,.15,near); ch*=mix(vec3(1.),vec3(1.,.74,.5),near); // 贴着镜头的大光斑别抢戏，颜色往琥珀走，不然发绿
+  float disc=smoothstep(.6,2.4,coc/rr), ext=R*mix(2.3,1.1,disc)+1.;
+  vec2 u=L>.01?d/L:vec2(1.,0.), v=vec2(-u.y,u.x);
+  float s=aQ.x<0.?-ext:L+ext;
+  vQ=vec4(s,aQ.y*ext,L,R); vC=vec4(ch*I,disc); vT=ct*I;
+  gl_Position=vec4((pa+u*s+v*aQ.y*ext)/hs,aQ.x<0.?A.z/A.w:B.z/B.w,1.);
+}
+`
+const FS_SPARK = `#version 300 es
+precision highp float; in vec4 vQ, vC; in vec3 vT; out vec4 o;
+void main(){
+  float s=clamp(vQ.x,0.,vQ.z), d=length(vec2(vQ.x-s,vQ.y))/vQ.w, k=vQ.z>1.?s/vQ.z:1.;
+  float dot_=exp(-d*d*1.9), disc=(1.-smoothstep(.84,1.02,d))*(.7+.55*smoothstep(.45,.95,d));
+  o=vec4(mix(vT,vC.rgb,k*k)*mix(dot_,disc,vC.a),1.);
+}`
+
+// 主角：拼成 2026 / 2027 / 祝福的那一批火花
+const VS_HERO = VS + `
+layout(location=0) in vec3 aR; layout(location=1) in vec3 aL; layout(location=2) in vec3 aG; layout(location=3) in vec4 aS;
+uniform vec3 uEA,uEB,uGO,uGX,uGY,uHue; uniform vec4 uSg,uA,uB; // uA: 左右 打散 压平 年龄  uB: 化雨 聚拢 世界时间 亮度
+uniform vec4 uX,uY; // uX 尾长 粗细 闪光 掉金  uY 点亮的比例 溅射
+vec3 spot(float back){
+  vec3 T=mix(aR,aL,uA.x);
+  T=uEA+(T-uEA)*(1.+uA.y*(aS.x*1.25-.4));
+  float D=length(uEB); T=mix(T,uEB+(T-uEB)*(D/(D-dot(T,uEB)/D)),uA.z);
+  float E=min((1.-exp(-6.*max(uA.w-back,0.)))/.9093,1.);
+  vec3 p=uSg.xyz+T*E*uSg.w;
+  if(uB.x>0.){
+    float t=max(uB.x-back-aS.y*1.1,0.), e=(1.-exp(-1.5*t))/1.5;
+    p+=(T/75.*(26.+40.*aS.z)+(fract(aS.wzx*vec3(7.1,5.3,9.7))-.5)*34.)*e; p.y-=46.*(t-e);
+  }
+  if(uB.y>0.&&aG.z>0.){
+    float w=clamp((uB.y-back-aG.z)/1.45,0.,1.); w=w*w*(3.-2.*w);
+    vec3 g=uGO+uGX*aG.x+uGY*aG.y;
+    float a=aS.x*6.283+w*4.; p=mix(p,g,w)+(normalize(uGX)*cos(a)+normalize(uGY)*sin(a))*w*(1.-w)*(30.+60.*aS.y);
+  }
+  return p;
+}
+void main(){
+  vec3 b=spot(0.), a;
+  float f=fract(aS.w*13.7), hot=step(.965,f), age=uA.w;
+  float e=mix(.22,1.3,aS.w*aS.w*aS.w)+hot*3.2;
+  float moving=max(uB.x,0.)+max(uB.y,0.);
+  float home=(uB.y>0.&&aG.z>0.)?clamp((uB.y-aG.z)/1.45,0.,1.):0.;
+  if(moving>0.) a=spot(.028);
+  else{
+    a=b-normalize(mix(aR,aL,uA.x)+vec3(0.,.01,0.))*uX.x*(.3+1.2*aS.z)*(1.+hot*1.5);
+    if(uY.y>0.){ // 时间走起来以后字是烧着的：每颗都在往外溅，几颗大的往下滴
+      float ph=fract(uB.z*(.9+1.7*aS.x)+aS.y*17.), big=step(.9,fract(aS.z*29.)); vec3 dd=normalize(fract(aS.yzw*vec3(11.3,7.7,5.1))-.5);
+      float am=mix(1.7,6.,big)*uY.y, g=mix(1.,19.,big)*uY.y;
+      b+=dd*am*ph*(2.-ph)-vec3(0.,g*ph*ph,0.); a=mix(a,b-(dd*am*(1.-ph)-vec3(0.,g*ph,0.))*mix(.5,.3,big)-vec3(0.,.02,0.),min(uY.y,1.)); e*=mix(1.,(1.-ph)*1.8+.12,min(uY.y,1.));
+    }
+  }
+  // 停住的火花不自己闪，镜头动它才闪：像有棱面
+  vec3 V=normalize(uEye-b); float gem=pow(max(0.,.5+.5*sin(dot(V,vec3(aS.x,aS.y,aS.z)*2.-1.)*70.+aS.w*40.)),6.);
+  e*=.7+gem*uX.z; e*=.8+.2*sin(uB.z*(7.+9.*aS.x)+aS.y*40.);
+  e*=smoothstep(10.,48.,distance(uEye,b));
+  e*=mix(.07,1.,smoothstep(aS.y-.22,aS.y+.02,uY.x*1.24)); // 没对准时大半熄着
+  float fall=clamp(uB.x-aS.y*1.1,0.,9.);
+  e*=mix(1.,mix(exp(-fall*.55),1.,home),step(.001,uB.x)); // 没有去处的，落着落着就灭了
+  if(home>=1.){
+    e*=.5;
+    if(aS.x<uX.w){ float ph=fract(uB.z*.32+aS.y*9.); b.y-=ph*ph*26.; a=b+vec3(0.,.8+ph*2.,0.); e*=2.6*(1.-ph)*(1.-ph); }
+  }
+  vec3 c=mix(uHue*vec3(1.,.86,.7),vec3(1.,.93,.8),.04+.52*aS.w*aS.w*aS.w+hot*.4);
+  c=mix(c,vec3(1.,.93,.82)*1.5,exp(-age*6.));
+  spark(a,b,uX.y*(.6+.8*aS.z)*(1.+hot*.7),c*e*uB.w,c*uHue*e*uB.w*.12,aS.x);
+}`
+
+// 烟花：每颗星拖一串尾巴，任意时刻的位置都能直接算出来
+const VS_STAR = VS + `
+uniform vec4 uB0,uB1,uB2,uB3,uBox; uniform vec3 uCa,uCb,uUp; uniform float uW;
+// uB0 中心,年龄  uB1 半径,阻力,下坠,寿命  uB2 星数,段数,段长,种类  uB3 种子,亮度,粗细,闪  uBox 对准数字时挡在前面的压暗
+vec3 at(vec3 d,float v,float t){ float e=1.-exp(-uB1.y*t); return uB0.xyz+d*v*e-vec3(-uB3.w*2.2*t*t,uB1.z*(t-e/uB1.y),0.); }
+void main(){
+  int i=gl_InstanceID, K=int(uB2.y), s=i/K, j=i-s*K; float n=uB2.x, kind=uB2.w;
+  uint sd=uint(uB3.x)*977u; vec4 r=rnd4(uint(s)+sd), q=rnd4(uint(i)*3u+sd+50021u);
+  float y=1.-2.*(float(s)+.5)/n, an=float(s)*2.399963+uB3.x, hh=sqrt(max(0.,1.-y*y));
+  vec3 d=normalize(vec3(cos(an)*hh,y,sin(an)*hh)+(r.xyz-.5)*.26);
+  float v=uB1.x*(.94+.12*r.w);
+  if(kind==4.){ // 环
+    float a=(float(s)+r.x*.6)/n*6.2832; vec3 ax=normalize(uUp), t1=normalize(cross(ax,vec3(.3,.2,.9))), t2=cross(ax,t1); d=t1*cos(a)+t2*sin(a); v=uB1.x*(.97+.06*r.w);
+  }
+  if(kind==5.){ d.y=abs(d.y)*.8+.5; d=normalize(d); } // 往上喷的扇面
+  if(kind==6.){ // 一颗心，永远正对着看的人
+    float a=(float(s)+r.x*.7)/n*6.2832, si=sin(a), x=si*si*si, z=(13.*cos(a)-5.*cos(2.*a)-2.*cos(3.*a)-cos(4.*a))/16.;
+    vec3 f=normalize(uB0.xyz-uEye), t1=normalize(cross(f,vec3(0.,1.,0.))); d=t1*x+cross(t1,f)*(z+.1); v=uB1.x*(.96+.06*r.w); }
+  float age=uB0.w, life=uB1.w*(.72+.45*r.x), fade=1.-age/life;
+  if(fade<=0.||age<=0.){ none(); return; }
+  float dim=1.;
+  if(uBox.w>0.){ vec4 cp=uVP*vec4(at(d,v,age),1.); vec2 z=abs(cp.xy/max(cp.w,1.)-uBox.xy); dim=mix(1.,.1+.9*smoothstep(.0,.3,max(z.x-1.,z.y-uBox.z)),uBox.w); }
+  float hot=exp(-age*4.5);
+  vec3 col=mix(uCa,uCb,smoothstep(.2,.8,age/life)), head=mix(col,vec3(1.,.88,.7),.22+.7*hot);
+  if(kind==3.){ // 停住的火花头：一朵朵细小的光刺
+    vec3 c=at(d,v,age); dim*=smoothstep(26.,110.,distance(c,uEye)); if(dim<=0.){ none(); return; } vec4 e=rnd4(uint(i)*11u+sd+9176u); vec3 g=normalize(e.xyz-.5+d*.25);
+    float len=(1.2+7.5*e.w*e.w)*(.7+.6*r.y); vec3 p0=c+g*len*.08, p1=c+g*len;
+    if(j%3==2){ vec3 g2=normalize(g+(q.xyz-.5)*1.3); p0=p1; p1+=g2*len*.45; }
+    spark(p0,p1,uB3.z,head*uB3.y*.5*dim,head*uB3.y*1.3*dim,q.w); return;
+  }
+  float u=float(j)/float(K), t1=age-float(j)*uB2.z, t0=max(t1-uB2.z*1.05,0.);
+  if(t1<=0.){ none(); return; }
+  float b=uB3.y*dim*smoothstep(0.,.3,fade)*mix(.16,1.,smoothstep(.05,.6,1.-exp(-uB1.y*t1))), w=uB3.z;
+  vec3 p1=at(d,v,t1), p0=at(d,v,t0);
+  if(kind==1.){ // 垂柳：尾巴是一颗颗会闪的金屑
+    vec3 sp=(q.xyz-.5)*u*uB1.x*.09; p1+=sp; p1.y-=u*u*uB1.z*.12; p0=p1+vec3(0.,.8+u*1.5,0.);
+    float fl=step(.42,fract(q.w*17.+floor(uW*(9.+8.*q.x))*.618)); b*=(j==0?1.6:(.25+1.1*fl)*pow(1.-u,1.25)); w*=j==0?1.25:.8;
+    col=mix(col,uCb,u); spark(p0,p1,w,mix(head,col,min(1.,u*3.+age*.3))*b,col*b*.25,q.y); return;
+  }
+  float c1=pow(1.-u,1.6), c0=pow(max(1.-u-1./float(K),0.),1.6);
+  if(j==0) c1*=1.7;
+  if(fade<.45) b*=.55+.9*step(.5,fract(r.z*31.+floor(uW*14.)*.618)); // 快灭的时候闪
+  vec3 tail=mix(col,uCa*vec3(1.,.55,.3),.55);
+  spark(p0,p1,w*(1.-.45*u),mix(head,tail,min(1.,u*2.2))*b*c1,mix(head,tail,min(1.,(u+1./float(K))*2.2))*b*c0*.9,q.y);
+}`
+
+// 升空的尾焰
+const VS_TAIL = VS + `
+uniform vec4 uT0,uT1,uT2,uT3; uniform vec3 uCa; // uT0 起点,时间  uT1 终点,飞多久  uT2 寿命,散开,粗细,种子  uT3 亮度,后喷,缓动,弯
+vec3 rk(float t){ float u=clamp(t/uT1.w,0.,1.), f=mix(mix(u*u*1.55,1.-pow(1.-u,2.1),smoothstep(0.,.45,u)),1.-pow(1.-u,2.),uT3.z);
+  vec3 p=mix(uT0.xyz,uT1.xyz,f); p.xz+=vec2(sin(f*3.14159),0.)*uT3.w+vec2(sin(t*31.),cos(t*27.))*.35; return p; }
+void main(){
+  uint sd=uint(uT2.w)*733u; vec4 r=rnd4(uint(gl_InstanceID)+sd);
+  float life=uT2.x*(.25+.75*r.y*r.y), cy=uT0.w/life+r.x, ph=fract(cy); vec4 q=rnd4(uint(gl_InstanceID)*7u+uint(floor(cy)+9.)*131u+sd);
+  float ag=ph*life, te=uT0.w-ag;
+  if(te<0.||te>uT1.w){ none(); return; }
+  vec3 dir=normalize(rk(te+.012)-rk(te-.012)+vec3(0.,.001,0.));
+  vec3 vel=-dir*uT3.y*(.25+q.w)+normalize(q.xyz-.5)*uT2.y*(.2+q.y);
+  float g=ag-min(ag,.016+.02*r.z), e1=(1.-exp(-2.4*ag))/2.4, e0=(1.-exp(-2.4*g))/2.4; vec3 o=rk(te);
+  vec3 p1=o+vel*e1-vec3(0.,14.,0.)*ag*ag, p0=o+vel*e0-vec3(0.,14.,0.)*g*g;
+  float b=uT3.x*pow(1.-ph,1.4)*(.4+1.2*q.x*q.x); vec3 c=mix(vec3(1.,.92,.75),mix(uCa,vec3(1.,.42,.12),.35),smoothstep(0.,.35,ph));
+  spark(p0,p1,uT2.z*(.5+.9*r.w),c*b,c*b*.35,r.z);
+}`
+
+// 灯、星、悬尘、光核（失焦时桥灯会连成一串珠子、星星会变成灰点，都压掉）
+const VS_DOT = VS + `
+layout(location=0) in vec4 aP; layout(location=1) in vec4 aC; uniform vec4 uK; // 雾, 亮度, 世界时间, 失焦增亮
+void main(){ float d=distance(aP.xyz,uEye);
+  float tw=1.-.4*smoothstep(400.,2200.,d)*(.5+.5*sin(uK.z*(4.+aC.w*9.)+aC.w*90.));
+  float co=min(abs(1./d-uLens.y)*uLens.x,uLens.z); spark(aP.xyz,aP.xyz,aP.w,aC.rgb*exp(-d*uK.x)*tw*uK.y*(1.+uK.w*co*co/(3.+aP.w*uScr.z/d))*(abs(aP.z+1500.)<1.?1.-smoothstep(1.,4.5,co/uScr.w):d>3600.?1.-smoothstep(.3,1.6,co/uScr.w):1.),vec3(0.),fract(aC.w*7.77)); }`
+
+const LIGHT = `
+uniform vec4 uLP[3]; uniform vec3 uLC[3]; uniform vec3 uFlash;
+vec3 haze(vec3 d){ float s=smoothstep(.15,1.,abs(d.x)); return mix(vec3(.010,.022,.055),vec3(.085,.052,.050),s)*(.55+.45*exp(-abs(d.y)*6.))+uFlash*.03; }
+vec3 lit(vec3 p,vec3 n,vec3 v,float gloss,float dif){ vec3 c=vec3(0.);
+  for(int i=0;i<3;i++){ vec3 l=uLP[i].xyz-p; float d2=dot(l,l); l*=inversesqrt(d2); float a=uLP[i].w/(d2+uLP[i].w);
+    c+=uLC[i]*a*(max(dot(n,l),0.)*dif+pow(max(dot(reflect(-v,n),l),0.),gloss)*.55); }
+  return c; }
+`
+// 楼
+const VS_BOX = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 aV; layout(location=1) in vec3 aN; layout(location=2) in vec4 aB; layout(location=3) in vec4 aH;
+uniform mat4 uVP; out vec3 vP,vN; out vec2 vU; flat out vec4 vS;
+void main(){ vP=vec3(aB.x+aV.x*aB.z,aH.x+aV.y*aH.y,aB.y+aV.z*aB.w); vN=aN;
+  float w=abs(aN.x)>.5?aB.w:aB.z; vU=vec2((abs(aN.x)>.5?aV.z:aV.x)*w+w*.5,aV.y*aH.y); vS=vec4(w,aH.y,aH.z,aH.w); gl_Position=uVP*vec4(vP,1.); }`
+const FS_BOX = FH + LIGHT + `
+in vec3 vP,vN; in vec2 vU; flat in vec4 vS; uniform vec3 uEye; uniform vec4 uF; // uF 窗亮度, 灯带, 雾, 对焦模糊
+vec3 warm(float h){ return h<.5?vec3(1.,.66,.34):h<.74?vec3(1.,.82,.58):h<.9?vec3(.62,.8,1.):vec3(.3,.85,1.); }
+vec3 neon(float h){ return h<.3?vec3(1.,.62,.2):h<.52?vec3(.15,.6,1.):h<.7?vec3(1.,.16,.42):h<.85?vec3(.2,1.,.85):vec3(.62,.3,1.); }
+void main(){
+  vec3 V=uEye-vP; float D=length(V); V/=D; float se=vS.z, st=vS.w, big=step(2.,st); st-=big*2.;
+  vec3 c=vec3(.0035,.0055,.012)*(1.+1.4*exp(-vP.y/38.));
+  if(abs(vN.y)<.5){
+    vec2 cs=st<.4?vec2(3.2,3.9):st<.7?vec2(1.7,3.9):vec2(5.4,3.9);
+    vec2 g=vU/cs, id=floor(g), f=fract(g), fw=max(fwidth(g),vec2(1e-4)); fw=min(fw,vec2(.5));
+    vec2 m=st<.7?vec2(.17,.24):vec2(.05,.27);
+    vec2 a=smoothstep(m-fw*.7,m+fw*.7,f)*smoothstep(m-fw*.7,m+fw*.7,1.-f);
+    float lod=clamp(smoothstep(.28,.9,max(fw.x*1.2,fw.y))+uF.w,0.,1.), near=1.-smoothstep(.02,.11,fw.y);
+    float fl=h12(vec2(id.y,se*91.)), h=h12(id+se*371.), h2=h12(id*1.7+se*57.+9.), h3=h12(id*2.3+se*17.+4.);
+    float occ=mix(.16,.62,fl*fl)*(.55+.9*fract(se*7.3)); float on=step(1.-occ,h);
+    vec3 wc=warm(fract(h2*.62+se*.6+fl*.2));
+    // 凑近了看得见：天花灯、窗帘、窗框
+    vec2 q=(f-m)/(1.-2.*m); float room=mix(.35,1.5,smoothstep(.1,.95,q.y))*(1.+1.6*exp(-sq((q.y-.86)*9.))*step(.2,fract(q.x*2.+h3))*step(.12,abs(q.x-.5)));
+    room*=1.-.62*(1.-smoothstep(-.02,.02,abs(q.x-h3)-.22*h2))*step(.4,h3); room*=.2+.8*smoothstep(.008,.022,abs(fract(q.x*(st<.7?1.:3.))-.5)); room*=.8+.35*h12(floor(q*vec2(7.,3.))+id);
+    vec3 e=wc*a.x*a.y*on*(.25+1.5*h2*h2)*mix(1.,room,near), av=warm(fract(se*.6+.2))*(1.-2.*m.x)*(1.-2.*m.y)*.3*.62;
+    c+=mix(e,av*(.6+.8*fl),lod)*uF.x;
+    // 灯带：棱线、腰线、楼冠。开场的峡谷里，火箭飞到哪一层灯带就亮到哪一层
+    float ed=min(vU.x,vS.x-vU.x), k=fwidth(vU.x)+.16; vec3 nc=neon(fract(se*13.7));
+    float chase=big*(exp(-sq((vP.y-uLP[0].y)*.07))*3.2+.22*step(vP.y,uLP[0].y));
+    float strip=(1.-smoothstep(k*.5,k*1.7,ed))*step(big>.5?.2:.62,fract(se*5.1))*(.16/k)*2.2;
+    float top=smoothstep(vS.y-2.6,vS.y-1.9,vU.y)*step(.35,fract(se*3.3));
+    float band=big>.5?1.-smoothstep(.2,.5,abs(mod(vU.y+se*60.,46.)-23.)/(1.1+fwidth(vU.y))):0.;
+    c+=nc*(strip*(big>.5?.4+chase:.8)+top*.7+band*(.35+chase))*uF.y;
+    c+=(nc*(.030*exp(-(vS.y-vU.y)*.05)+big*chase*.012)+vec3(1.,.5,.2)*.045*exp(-vP.y*.06))*(1.-a.x*a.y*.6)*uF.y; // 洗墙光
+    c+=lit(vP,vN,V,26.,.022)*(.4+.6*a.x*a.y);
+    float fr=pow(clamp(1.-dot(V,vN),0.,1.),4.); c+=haze(reflect(-V,vN))*fr*.5;
+  }else c+=lit(vP,vN,V,20.,.03)+vec3(.004,.005,.009);
+  float t=1.-exp(-D*uF.z); c=mix(c,haze(-V),t*t);
+  o=vec4(c,1.);
+}`
+
+// 江面和两岸的地
+const VS_SEA = `#version 300 es
+precision highp float; layout(location=0) in vec2 aP; uniform mat4 uVP; out vec3 vP; void main(){ vP=vec3(aP.x*5200.,0.,aP.y*5200.-1200.); gl_Position=uVP*vec4(vP,1.); }`
+const FS_SEA = FH + LIGHT + `
+in vec3 vP; uniform sampler2D uR,uN; uniform vec3 uEye; uniform vec4 uScr,uF; // uF 世界时间, 倒影强度, 雾, 浪
+void main(){
+  vec3 V=uEye-vP; float D=length(V); V/=D; vec2 q=vP.xz; vec3 c;
+  float aa=fwidth(q.x)+.6, land=smoothstep(${BANK}.-aa,${BANK}.+aa,abs(q.x));
+  vec2 n1=texture(uN,q*.0061+vec2(.011,.017)*uF.x).rg-.5, n2=texture(uN,q*.023-vec2(.021,.013)*uF.x).rg-.5, n3=texture(uN,q*.083+vec2(-.03,.05)*uF.x).rg-.5;
+  float far=1./(1.+D*.0016); vec2 sl=(n1*.09+n2*.075*far+n3*.05*far*far)*uF.w;
+  vec3 N=normalize(vec3(-sl.x,1.,-sl.y)); float cs=max(dot(N,V),.03), F=.03+.97*pow(clamp(1.-cs,0.,1.),4.4);
+  vec2 uv=gl_FragCoord.xy/uScr.xy, off=vec2(sl.x,sl.y*2.6)*.36; vec3 r=vec3(0.); float wt=0.;
+  float jt=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5, sp=.0035+.014*V.y+.0085*far;
+  for(int i=-4;i<=4;i++){ float k=float(i)+jt, w=exp(-k*k*.11); r+=sane(texture(uR,uv+off*(1.+k*.10)+vec2(k*.0005,k*sp)).rgb)*w; wt+=w; }
+  r/=wt; vec3 R=reflect(-V,N); R.y=abs(R.y);
+  c=vec3(.0008,.0022,.0052)+(haze(R)*.42+r*uF.y)*F+lit(vP,N,V,150.,.0035)*.8;
+  if(land>0.){ float ln=texture(uN,q*.0021).b; vec3 g=vec3(.004,.0045,.008)+vec3(.05,.028,.013)*sq(ln)*.6; g+=lit(vP,vec3(0.,1.,0.),V,30.,.03)*.5; c=mix(c,g,land); }
+  float t=1.-exp(-D*uF.z*.6), edge=smoothstep(1400.,4600.,D); c=mix(c,(haze(-V)+uFlash*.012*edge)*mix(.7,1.,edge),max(t*t,edge));
+  o=vec4(c,1.);
+}`
+
+// 夜空
+const FS_SKY = FH + LIGHT + `
+in vec2 vUv; uniform vec3 uFw,uRt,uUpv; uniform vec2 uSh; uniform sampler2D uN; uniform float uW;
+void main(){
+  vec2 p=vUv*2.-1.-uSh; vec3 d=normalize(uFw+uRt*p.x+uUpv*p.y); float y=max(d.y,0.);
+  vec3 c=mix(haze(d),vec3(.0045,.0095,.028),1.-exp(-y*7.5)); c=mix(c,vec3(.0014,.0024,.0085),1.-exp(-y*2.1));
+  vec2 q=d.xz/(d.y+.22); float n=texture(uN,q*.085+uW*.0016).r*.62+texture(uN,q*.23-uW*.002).g*.38;
+  float cl=smoothstep(.46,.82,n)*smoothstep(.0,.22,d.y);
+  c+=cl*(mix(vec3(.004,.008,.02),vec3(.03,.018,.02),smoothstep(.2,1.,abs(d.x)))*exp(-y*2.6)+uFlash*(.010+.05*exp(-y*3.)));
+  float mw=exp(-sq(dot(d,normalize(vec3(.55,.42,.72))))*22.); c+=vec3(.006,.007,.013)*mw*texture(uN,q*.4).b*smoothstep(.1,.6,d.y)*1.6;
+  c+=uFlash*.012*exp(-y*1.5);
+  o=vec4(max(c,0.)+(h12(gl_FragCoord.xy)-.5)*.0011,1.);
+}`
+
+// 烟
+const VS_SMOKE = `#version 300 es
+precision highp float; layout(location=7) in vec2 aQ; layout(location=0) in vec4 aP; layout(location=1) in vec4 aC; layout(location=2) in vec4 aD;
+uniform mat4 uVP; uniform vec4 uScr; out vec2 vU; out vec4 vC; flat out vec4 vD;
+void main(){ vec4 c=uVP*vec4(aP.xyz,1.); float r=aP.w*uScr.z/max(c.w,1.); vU=aQ; vC=aC; vC.a*=smoothstep(12.,60.,c.w); vD=aD;
+  gl_Position=c.w<4.?vec4(2.,2.,2.,1.):vec4(c.xy/c.w+aQ*r/(uScr.xy*.5),0.,1.); }`
+const FS_SMOKE = FH + `
+in vec2 vU; in vec4 vC; flat in vec4 vD; uniform sampler2D uN;
+void main(){ float cs=cos(vD.x),sn=sin(vD.x); vec2 u=mat2(cs,sn,-sn,cs)*vU; float r=length(vU); if(r>1.) discard;
+  vec2 k=u*.21+vD.y, w=(texture(uN,u*.13+vD.y*3.1).rg-.5)*.16; float n=texture(uN,k+w).r, m=texture(uN,k*2.7-w).g;
+  float den=smoothstep(.12,.95,(n*.72+m*.42)*(1.-r*r)*1.45); vec2 l=mat2(cs,sn,-sn,cs)*vD.zw;
+  float n2=texture(uN,k+w+l*.045).r*.72+texture(uN,k*2.7-w+l*.09).g*.42;
+  float sh=clamp(.42+(n*.72+m*.42-n2)*3.4,0.,1.)*(1.-.35*r); float a=den*vC.a;
+  o=vec4(vC.rgb*(.16+1.5*sh)*a,a*.75); }`
+
+// 祝福的实体字：火花落定后烧成一笔光
+const VS_TEXT = `#version 300 es
+precision highp float; layout(location=7) in vec2 aQ; uniform mat4 uVP; uniform vec3 uGO,uGX,uGY; uniform vec4 uBx; out vec2 vU;
+void main(){ vec2 p=mix(uBx.xy,uBx.zw,aQ*.5+.5); vU=vec2(aQ.x*.5+.5,.5-aQ.y*.5); gl_Position=uVP*vec4(uGO+uGX*p.x+uGY*p.y,1.); }`
+const FS_TEXT = FH + `
+in vec2 vU; uniform sampler2D uX,uN; uniform vec3 uHue; uniform vec4 uP; // 出现, 世界时间, 亮度
+void main(){ float m=texture(uX,vU).r; if(m<.004) discard;
+  float s=textureLod(uX,vU,3.2).r, s2=textureLod(uX,vU+vec2(.0,.012),2.6).r, n=texture(uN,vU*vec2(3.,1.6)+uP.y*.012).g;
+  float e=smoothstep(0.,.35,uP.x*1.6-vU.x*.55-n*.35);
+  float bev=clamp((s-s2)*2.6,-1.,1.); // 上缘受光，下缘沉下去
+  vec3 c=mix(uHue*vec3(1.,.72,.42),mix(uHue,vec3(1.,.93,.8),.62),clamp(.55+bev*.9+.25*smoothstep(.5,1.,s),0.,1.));
+  float sw=exp(-sq((vU.x+vU.y*.25-fract(uP.y*.09)*2.+.3)*9.)); c*=.86+.3*n+sw*1.1;
+  o=vec4(c*m*e*uP.z,m*e); }`
+
+const FS_DOWN = FH + `in vec2 vUv; uniform sampler2D uT; uniform vec2 uPx;
+vec3 at(float x,float y){ return sane(texture(uT,vUv+uPx*vec2(x,y)).rgb); }
+void main(){ vec3 a=at(0.,0.)*.125;
+  a+=(at(-1.,-1.)+at(1.,-1.)+at(-1.,1.)+at(1.,1.))*.125;
+  a+=(at(-2.,0.)+at(2.,0.)+at(0.,-2.)+at(0.,2.))*.0625;
+  a+=(at(-2.,-2.)+at(2.,-2.)+at(-2.,2.)+at(2.,2.))*.03125;
+  o=vec4(clamp(a,vec3(0.),vec3(60.)),1.); }`
+const FS_UP = FH + `in vec2 vUv; uniform sampler2D uT; uniform vec2 uPx; uniform float uK;
+void main(){ vec2 p=uPx; vec3 a=texture(uT,vUv).rgb*4.;
+  a+=(texture(uT,vUv+vec2(p.x,0.)).rgb+texture(uT,vUv-vec2(p.x,0.)).rgb+texture(uT,vUv+vec2(0.,p.y)).rgb+texture(uT,vUv-vec2(0.,p.y)).rgb)*2.;
+  a+=texture(uT,vUv+p).rgb+texture(uT,vUv-p).rgb+texture(uT,vUv+vec2(p.x,-p.y)).rgb+texture(uT,vUv+vec2(-p.x,p.y)).rgb; o=vec4(a/16.*uK,1.); }`
+const FS_COPY = FH + `in vec2 vUv; uniform sampler2D uT; void main(){ o=texture(uT,vUv); }`
+const FS_COMP = FH + `in vec2 vUv; uniform sampler2D uS,uB,uL; uniform vec4 uZ,uRp,uFl,uG; uniform float uRay; uniform vec3 uFc; uniform vec2 uAs;
+// uZ 冲刺模糊中心,强度,色散  uRp 冲击波中心,半径,强度  uFl 镜头光中心,强度,宽  uG 曝光,泛光,冷,黑场
+vec3 film(vec3 x){ x*=.62; return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
+void main(){
+  vec2 uv=vUv, as=vec2(uAs.x,1.), cc=vUv-.5; float n=h12(gl_FragCoord.xy+uAs.y);
+  if(uRp.w>.0005){ vec2 d=(uv-uRp.xy)*as; float r=length(d), b=(r-uRp.z)/(.05+uRp.z*.12); uv-=d/max(r,1e-3)/as*exp(-b*b)*uRp.w; }
+  vec3 c=vec3(0.);
+  if(uZ.z>.002){ for(int i=0;i<12;i++){ float t=1.-uZ.z*(float(i)+n)/12.; c+=sane(texture(uS,uZ.xy+(uv-uZ.xy)*t).rgb); } c/=12.; }
+  else { vec2 k=cc*dot(cc,cc)*uZ.w; c=vec3(texture(uS,uv+k).r,texture(uS,uv).g,texture(uS,uv-k).b); }
+  vec3 b=texture(uB,uv).rgb; c+=b*uG.y;
+  if(uRay>0.){ vec2 q=uv, d=(uFl.xy-uv)*.075; vec3 r=vec3(0.); float w=1.; q+=d*n; for(int i=0;i<11;i++){ q+=d; vec3 x=max(texture(uL,q).rgb-.3,0.); r+=x/(1.+.35*max(x.r,max(x.g,x.b)))*w; w*=.86; } c+=r*uRay; } // 光柱
+  if(uFl.z>0.){ vec2 d=(vUv-uFl.xy)*as; float r=length(d);
+    c+=uFc*uFl.z*(exp(-abs(d.y)*150.)*exp(-abs(d.x)*uFl.w)*.55+exp(-abs(d.y)*36.)*exp(-abs(d.x)*uFl.w*1.8)*.10+.018/(r+.045));
+    vec2 g=(.5-uFl.xy)*as; for(int i=1;i<4;i++){ float s=float(i)*.62; float q=length(d-g*s*1.35); float w=.035+.03*float(i); c+=uFc*uFl.z*vec3(.5,.8,1.)*.018*(1.-smoothstep(w*.86,w,q))*(.4+.6*smoothstep(w*.4,w,q)); } }
+  c*=uG.x*(1.-.62*smoothstep(.22,.98,length(cc*vec2(.92,1.))*1.32));
+  c=film(c);
+  float l=dot(c,vec3(.25,.6,.15)); c=mix(vec3(l),c,1.1);
+  c=mix(c,c*vec3(.86,.98,1.12)+vec3(0.,.004,.012),uG.z);
+  c+=vec3(.0016,.0026,.0085)*(1.-l);
+  c=pow(max(c,0.),vec3(1./2.2))*uG.w; c+=(n-.5)*.018*(1.-.5*l)+(h12(gl_FragCoord.yx+3.1)-.5)/255.;
+  o=vec4(c,1.);
+}`
+
+function prog (vs, fs) {
+  const p = gl.createProgram(), s = [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].map(([t, src]) => { const h = gl.createShader(t); gl.shaderSource(h, src); gl.compileShader(h); gl.attachShader(p, h); return h })
+  gl.linkProgram(p)
+  return { p, s, u: null }
+}
+function ready (P) { // 链接放到最后一起查，浏览器可以并行编译
+  if (P.u) return
+  if (!gl.getProgramParameter(P.p, gl.LINK_STATUS)) throw new Error(P.s.map(h => gl.getShaderInfoLog(h)).join('\n') + (gl.getProgramInfoLog(P.p) || ''))
+  P.u = {}
+  for (let i = 0, n = gl.getProgramParameter(P.p, gl.ACTIVE_UNIFORMS); i < n; i++) { const f = gl.getActiveUniform(P.p, i); P.u[f.name.replace('[0]', '')] = gl.getUniformLocation(P.p, f.name) }
+}
+const use = P => { gl.useProgram(P.p); return P.u }
+
+let HDR = true
+function target (w, h, depth) {
+  w = max(1, round(w)); h = max(1, round(h))
+  const t = gl.createTexture(), f = gl.createFramebuffer()
+  gl.bindTexture(gl.TEXTURE_2D, t)
+  if (HDR) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null)
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v)
+  gl.bindFramebuffer(gl.FRAMEBUFFER, f)
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0)
+  let d = null
+  if (depth) { d = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, d); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, d) }
+  const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE
+  return { t, f, d, w, h, ok }
+}
+const drop = a => { if (a) { gl.deleteTexture(a.t); gl.deleteFramebuffer(a.f); if (a.d) gl.deleteRenderbuffer(a.d) } }
+const bind = (a, clear) => { gl.bindFramebuffer(gl.FRAMEBUFFER, a ? a.f : null); gl.viewport(0, 0, a ? a.w : cv.width, a ? a.h : cv.height); if (clear) { gl.clearColor(0, 0, 0, clear === 2 ? 0 : 1); gl.clear(gl.COLOR_BUFFER_BIT | (a && a.d ? gl.DEPTH_BUFFER_BIT : 0)) } }
+const tex = (unit, t) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t) }
+
+let P = {}, quadB, sheetB
+function vao (parts) { // parts: [位置, 数据或缓冲, 每个几个数, 步长, 偏移, 每实例]
+  const v = gl.createVertexArray()
+  gl.bindVertexArray(v)
+  gl.bindBuffer(gl.ARRAY_BUFFER, quadB); gl.enableVertexAttribArray(7); gl.vertexAttribPointer(7, 2, gl.FLOAT, false, 0, 0)
+  for (const [loc, buf, n, stride, off, inst] of parts) { gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, stride * 4, off * 4); if (inst) gl.vertexAttribDivisor(loc, 1) }
+  gl.bindVertexArray(null)
+  return v
+}
+const buffer = (data, usage) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, usage || gl.STATIC_DRAW); return b }
+
+/* ==================== 数字和字 ==================== */
+function digits (text) { // 数字自己画，每台手机上都一样
+  const w = 600, h = 236, S = 42, c = document.createElement('canvas'); c.width = w; c.height = h
+  const g = c.getContext('2d', { willReadFrequently: true }); g.lineWidth = S; g.strokeStyle = g.fillStyle = '#fff'
+  ;[...text].forEach((d, i) => {
+    g.setTransform(1, 0, 0, 1, i * 154.67, 0); g.beginPath()
+    if (d === '0') { g.ellipse(68, 118, 47, 97, 0, 0, TAU); g.stroke() }
+    if (d === '2') { g.arc(67, 67.5, 46.5, PI * 1.05, PI * 2.2); g.lineTo(27, 217); g.stroke(); g.fillRect(3, 194, 131, 42) }
+    if (d === '6') { g.ellipse(68, 164, 47, 51, 0, 0, TAU); g.stroke(); g.beginPath(); g.moveTo(103, 12); g.bezierCurveTo(60, 58, 21, 108, 21, 168); g.stroke() }
+    if (d === '7') { for (const [x, y] of [[3, 0], [133, 0], [133, 38], [75, 236], [28, 236], [85, 42], [3, 42]]) g.lineTo(x, y); g.fill() }
+  })
+  const px = g.getImageData(0, 0, w, h).data, m = new Uint8Array(w * h), list = []
+  for (let i = 0; i < m.length; i++) m[i] = px[i * 4 + 3] > 127 ? 1 : 0
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (m[i]) { const E = 6; if (x < E || y < E || x >= w - E || y >= h - E || !m[i - E] || !m[i + E] || !m[i - E * w] || !m[i + E * w]) m[i] = 2; list.push(i) } }
+  return { w, h, m, list }
+}
+function heroData (n) {
+  // 每颗火花沿着 2026 机位的视线前后挪，挪到从 2027 机位看也落在笔画里为止；几个合格的位置里挑眼下最稀的一处，两面就都铺得匀
+  const a = digits('2026'), b = digits('2027'), R = rng(2027), K = 4, G = 5, gw = ceil(b.w / G), out = new Float32Array(n * 13) // 每单位 4 像素
+  const A = basis(norm(EA.map(v => -v)))
+  const sides = [1, -1].map(side => { const eye = eyeAt(side * PI / 2, -ELEV, DIST); return { eye, ...basis(norm(eye.map(x => -x))), seen: new Float32Array(gw * ceil(b.h / G)) } })
+  const seek = (u, v, B) => {
+    const qx = A.r[0] * u + A.u[0] * v - EA[0], qy = A.r[1] * u + A.u[1] * v - EA[1], qz = A.r[2] * u + A.u[2] * v - EA[2], { eye: e, f, r, u: up } = B
+    let best = null, low = 1e9, hits = 0, cell = 0
+    for (let k = 0; k < 90 && hits < 5; k++) {
+      const s = .68 + .64 * R(), x = EA[0] + qx * s, y = EA[1] + qy * s, z = EA[2] + qz * s, dx = x - e[0], dy = y - e[1], dz = z - e[2], w = DIST / (dx * f[0] + dy * f[1] + dz * f[2])
+      const px = floor((HALF + (dx * r[0] + dy * r[1] + dz * r[2]) * w) * K), py = floor((GH - (dx * up[0] + dy * up[1] + dz * up[2]) * w) * K)
+      if (px < 0 || py < 0 || px >= b.w || py >= b.h) continue
+      const h = b.m[py * b.w + px]; if (!h) continue
+      const c = floor(py / G) * gw + floor(px / G), load = B.seen[c] * (h === 2 ? .5 : 1) + R() * .3; hits++
+      if (load < low) { low = load; best = [x, y, z]; cell = c }
+    }
+    if (best) B.seen[cell]++
+    return best
+  }
+  for (let i = 0, miss = 0; i < n;) {
+    const j = a.list[floor(R() * a.list.length)]
+    if (a.m[j] === 1 && R() > .55) continue // 笔画边缘多放一些，字更利落
+    const u = ((j % a.w) + R()) / K - HALF, v = GH - (floor(j / a.w) + R()) / K, r = seek(u, v, sides[0]), l = seek(u, v, sides[1])
+    if (!r || !l) { if (miss++ > n * 4) break; continue }
+    out.set([...r, ...l, 0, 0, -1, R(), R(), R(), R()], i * 13); i++
+  }
+  return out
+}
+
+/* ==================== 城 ==================== */
+function cityData () {
+  const R = rng(1231), box = [], pt = []
+  const put = (x, z, w, d, y, h, st) => box.push(x, z, w, d, y, h, R(), st)
+  const lamp = (x, y, z, s, c, k) => pt.push(x, y, z, s, c[0] * k, c[1] * k, c[2] * k, R())
+  const AMB = [1, .56, .2], WHT = [1, .82, .58], ICE = [.55, .78, 1], RED = [1, .08, .04]
+  // 开场的峡谷：围着爆点正下方的一圈楼，炸开之后就不画了
+  for (let i = 0; i < 13; i++) { const a = (i + R() * .3) / 13 * TAU + .24, r = 42 + R() * 9; put(cos(a) * r, sin(a) * r, 17 + R() * 9, 17 + R() * 9, 0, 118 + R() * 92, 2 + R()) }
+  for (let i = 0; i < 17; i++) { const a = (i + R() * .5) / 17 * TAU, r = 84 + R() * 46; put(cos(a) * r, sin(a) * r, 22 + R() * 16, 22 + R() * 16, 0, 150 + R() * 130, 2 + R()) }
+  const canyon = box.length / 8
+  const tower = (x, z, w, d, h, st) => { // 一到三段收分，高的加塔尖
+    const n = h > 110 ? 3 : h > 60 ? 2 : 1, cut = n === 3 ? [.62, .27, .11] : n === 2 ? [.78, .22] : [1]
+    let y = 0, k = 1
+    for (const c of cut) { put(x, z, w * k, d * k, y, h * c, st); y += h * c; k *= .74 }
+    if (h > 165) { put(x, z, 2, 2, y, h * .16, .1); lamp(x, y + h * .16, z, 1.6, RED, 5) }
+    const s = x < 0 ? 1 : -1
+    for (let i = 0, m = round(h * .13); i < m; i++) { const f = R() < .7; lamp(f ? x + s * w * .5 : x + (R() - .5) * w, 4 + R() * h * .6, f ? z + (R() - .5) * d : z + d * .5, .55 + R() * .5, R() < .7 ? WHT : R() < .5 ? AMB : ICE, 1.5 + R() * R() * 5) }
+  }
+  for (const s of [-1, 1]) {
+    // 正对面的天际线：中间低、两边高，给字留出天空
+    for (const [z, x, w, h] of [[-8, 560, 34, 84], [36, 500, 30, 66], [-52, 520, 32, 92], [78, 590, 36, 124], [-98, 610, 34, 138], [122, 520, 34, 112], [-140, 530, 36, 118], [168, 640, 40, 196], [-186, 660, 42, 214], [214, 560, 36, 150], [-236, 560, 38, 146], [262, 640, 44, 232], [-292, 700, 46, 262], [320, 560, 36, 158], [-346, 580, 36, 172], [386, 660, 44, 214], [-420, 640, 40, 190], [452, 600, 40, 150], [-498, 700, 44, 226], [540, 680, 44, 186], [-580, 620, 40, 150], [640, 720, 46, 206]]) tower(s * x, z * s + (R() - .5) * 8, w, w * (.8 + R() * .4), h * (.94 + R() * .12), R())
+    for (let i = 0; i < 150; i++) { const z = 980 - 2100 * R(), x = 440 + 820 * pow(R(), 1.2); if (abs(z) < 150 && x < 760) { if (x > 480) continue } tower(s * x, z, 24 + R() * 26, 24 + R() * 26, (22 + 80 * pow(R(), 1.7)) * (abs(z) < 260 ? .62 : 1.15), R()) }
+    for (let i = 0; i < 120; i++) { const z = -1100 - 2600 * R(); tower(s * (430 + 900 * pow(R(), 1.3)), z, 34 + R() * 40, 34 + R() * 40, 40 + 210 * pow(R(), 2.2), R()) }
+    for (let z = 960; z > -3400; z -= 15) lamp(s * (BANK + 5), 5, z, .62, WHT, 4.2) // 江边一排灯
+    for (let i = 0; i < 1500; i++) { // 街道
+      const z = 1100 - 4400 * pow(R(), .8), x = 400 + 2300 * pow(R(), 1.5), g = R() < .5
+      lamp(s * (g ? round(x / 58) * 58 : x), 3, g ? z : round(z / 74) * 74, .7 + R() * .6, R() < .62 ? AMB : R() < .7 ? WHT : RED, 1.2 + 3.5 * R() * R())
+    }
+  }
+  // 远处一座桥
+  const bz = -1500
+  for (let x = -BANK; x <= BANK; x += 24) { lamp(x, 26, bz, .9, AMB, 4); const k = abs(x) < 200 ? 26 + 112 * pow(abs(x) / 200, 2) : 26 + 112 * pow(1 - (abs(x) - 200) / 180, 2); lamp(x, k, bz, .8, [1, .74, .42], 4.5) }
+  for (const s of [-1, 1]) for (let y = 4; y < 142; y += 13) lamp(s * 200, y, bz, .9, [1, .7, .36], 4.5)
+  for (let i = 0; i < 900; i++) { const a = R() * TAU, y = .05 + .95 * pow(R(), .8), h = sqrt(1 - min(1, y * y)); lamp(cos(a) * h * 4300, y * 4300, sin(a) * h * 4300, 2.2 + 3 * pow(R(), 6), R() < .75 ? [.75, .86, 1] : [1, .84, .66], 26 * (.18 + pow(R(), 5) * 3)) } // 星
+  return { box: new Float32Array(box), canyon, pt: new Float32Array(pt) }
+}
+function noiseTex () { // 可以无缝平铺的分形噪声
+  const n = 256, d = new Uint8Array(n * n * 4), R = rng(5)
+  const fbm = (oct, base) => {
+    const o = new Float32Array(n * n); let amp = 1, sum = 0
+    for (let k = 0; k < oct; k++) {
+      const m = base << k, g = Float32Array.from({ length: m * m }, R)
+      for (let y = 0; y < n; y++) { const fy = y * m / n, y0 = floor(fy), ty = fy - y0, sy = ty * ty * (3 - 2 * ty), a = y0 * m, b = ((y0 + 1) % m) * m
+        for (let x = 0; x < n; x++) { const fx = x * m / n, x0 = floor(fx), tx = fx - x0, sx = tx * tx * (3 - 2 * tx), x1 = (x0 + 1) % m
+          o[y * n + x] += amp * mix(mix(g[a + x0], g[a + x1], sx), mix(g[b + x0], g[b + x1], sx), sy) } }
+      sum += amp; amp *= .52
+    }
+    return o.map(v => clamp((v / sum - .5) * 1.7 + .5))
+  }
+  const a = fbm(6, 4), b = fbm(5, 6), c = fbm(5, 8)
+  for (let i = 0; i < n * n; i++) { d[i * 4] = a[i] * 255; d[i * 4 + 1] = b[i] * 255; d[i * 4 + 2] = c[i] * 255; d[i * 4 + 3] = R() * 255 }
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t)
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, n, n, 0, gl.RGBA, gl.UNSIGNED_BYTE, d); gl.generateMipmap(gl.TEXTURE_2D)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
+  return t
+}
+
+/* ==================== 画布和镜头 ==================== */
+let W = 0, H = 0, asp = 1, tvA = .577, q = 1, PR = 1, stale = false, lite = 1, // lite 是火花画几成：清晰度降到底还画不动才减
+  HEROES = 0, RT = {}
+const HERO_PARTICLES = false // 新版结尾使用 DOM 标题；如需恢复粒子汇聚，把 HEROES 调回 22000 并改为 true
+const cam = { eye: [0, 0, 0], f: [0, 0, -1], up: [0, 1, 0], roll: 0, tv: .577, sy: 0, ap: 0, zf: 300, r: [1, 0, 0], u: [0, 1, 0] }
+const VP = new Float32Array(16), VR = new Float32Array(16)
+function resize () {
+  const same = W === innerWidth && H === innerHeight
+  W = innerWidth; H = innerHeight; stale = false
+  if (!W || !H) return false
+  asp = W / H
+  tvA = HALF / (mix(.84, .46, clamp((asp - .5) / 1.1)) * DIST) / asp // 数字在竖屏占满宽度，横屏留出两边
+  PR = min(window.devicePixelRatio || 1, 2) * q
+  if (COVER) PR = 2.5
+  PR = min(PR, sqrt(4.2e6 / (W * H)))
+  const w = max(2, round(W * PR)), h = max(2, round(H * PR))
+  if (cv.width !== w || cv.height !== h || !RT.scene) {
+    cv.width = w; cv.height = h
+    drop(RT.scene); drop(RT.refl); drop(RT.smoke); (RT.bloom || []).forEach(drop)
+    RT.scene = target(w, h, true); RT.refl = target(w * .45, h * .45, true); RT.smoke = target(w * .3, h * .3)
+    RT.bloom = []
+    for (let i = 1, a = w / 2, b = h / 2; i <= 2 || (i <= 7 && min(a, b) > 5); i++, a /= 2, b /= 2) RT.bloom.push(target(a, b)) // 至少两层：成片要读前两层，窗口刚打开时可能只有一个点大
+  }
+  if (same) return true
+  const u = clamp(min(W / 390, H / 640), .84, 1.5); document.body.style.setProperty('--u', u.toFixed(3))
+  const foot = H * .4 + GH * H / (2 * tvA * DIST) // 数字的下沿
+  $('line').style.top = round(max(H * .545, foot + H * .03)) + 'px'
+  greeting()
+  return true
+}
+function lens () { // 由镜头参数算矩阵
+  const { eye: e, f, tv, sy } = cam, a = asp, n = 1.2, F = 9000
+  let r = norm(cross(f, cam.up)), u = cross(r, f)
+  if (cam.roll) { const c = cos(cam.roll), s = sin(cam.roll); [r, u] = [add(r.map(v => v * c), u, s), add(u.map(v => v * c), r, -s)] }
+  cam.r = r; cam.u = u
+  const A = (F + n) / (F - n), B = -2 * F * n / (F - n), de = dot(f, e)
+  for (let i = 0; i < 3; i++) { VP[i * 4] = r[i] / (tv * a); VP[i * 4 + 1] = u[i] / tv + sy * f[i]; VP[i * 4 + 2] = A * f[i]; VP[i * 4 + 3] = f[i] }
+  VP[12] = -dot(r, e) / (tv * a); VP[13] = -dot(u, e) / tv - sy * de; VP[14] = -A * de + B; VP[15] = -de
+  VR.set(VP); for (let i = 4; i < 8; i++) VR[i] = -VR[i]
+}
+const toScreen = p => { const w = dot(sub(p, cam.eye), cam.f); return [.5 + .5 * (VP[0] * p[0] + VP[4] * p[1] + VP[8] * p[2] + VP[12]) / w, .5 + .5 * (VP[1] * p[0] + VP[5] * p[1] + VP[9] * p[2] + VP[13]) / w, w] }
+
+/* 祝福的排版：按屏幕像素算好，挂在结尾机位前方的一块平面上 */
+const TEXT_D = 300, wideness = () => clamp((asp - .8) / .5) // 0 竖屏 1 横屏
+let textMid = 0, textHalf = 1, textTex = null, textBox = [0, 0, 1, 1], hero = null, heroB = null, fontReady = false
+function greeting () {
+  if (!hero) return
+  const lines = TX.greet.split('|').map(s => s.trim()), box = min(W * .86, 620), K = 3
+  const c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true })
+  const fam = '"Tada Greeting","Songti SC","Noto Serif SC","Noto Serif KR","AppleMyungjo",serif', nameFam = getComputedStyle(document.body).fontFamily
+  let fs = min(W * .215, H * .15, 176); g.font = `600 ${fs}px ${fam}`
+  const wide = max(...lines.map(l => g.measureText(l).width)) * 1.04; if (wide > box) fs *= box / wide
+  if (lines.length > 1) fs = min(fs, H * mix(.088, .115, wideness()))
+  let ns = fs * .52; g.font = `500 ${ns}px ${nameFam}`; const nw = g.measureText(TX.to).width * 1.12; if (nw > box) ns *= box / nw
+  ns = max(ns, 20)
+  const lh = fs * 1.2, top = max(100, H * (lines.length > 1 ? mix(.2, .12, wideness()) : mix(.235, .15, wideness()))), h = ns * 1.6 + fs * .42 + lh * lines.length + 30, w = box + 40
+  c.width = ceil(w * K); c.height = ceil(h * K); g.scale(K, K); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'
+  if ('letterSpacing' in g) g.letterSpacing = (ns * .12).toFixed(1) + 'px'
+  g.font = `500 ${ns}px ${nameFam}`; g.fillText(TX.to, w / 2 + ns * .06, 10 + ns * .8)
+  if ('letterSpacing' in g) g.letterSpacing = (lines.length > 1 ? 0 : fs * .04).toFixed(1) + 'px'
+  g.font = `600 ${fs}px ${fam}`
+  const y0 = 10 + ns * 1.6 + fs * .42
+  lines.forEach((l, i) => g.fillText(l, w / 2 + (lines.length > 1 ? 0 : fs * .02), y0 + lh * (i + .5)))
+  const px = g.getImageData(0, 0, c.width, c.height).data, big = [], small = [], split = y0 * K
+  for (let y = 0; y < c.height; y += 2) for (let x = 0; x < c.width; x += 2) if (px[(y * c.width + x) * 4 + 3] > 110) (y < split ? small : big).push(x / K, y / K)
+  const R = rng(11), n = hero.length / 13, cx = w / 2, oy = H / 2 - top // 平面原点是屏幕中心，向上为正
+  for (let i = 0; i < n; i++) {
+    const s = i % 7 === 0 ? small : big, m = s.length / 2
+    if (!m || i % 9 === 8) { hero[i * 13 + 8] = -1; continue }
+    const j = floor(R() * m) * 2, x = s[j] - cx, y = oy - s[j + 1]
+    hero[i * 13 + 6] = x; hero[i * 13 + 7] = y; hero[i * 13 + 8] = .05 + (x / w + .5) * .9 + R() * .7
+  }
+  gl.bindBuffer(gl.ARRAY_BUFFER, heroB); gl.bufferData(gl.ARRAY_BUFFER, hero, gl.STATIC_DRAW)
+  if (!textTex) textTex = gl.createTexture()
+  gl.bindTexture(gl.TEXTURE_2D, textTex); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false)
+  gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+  textBox = [-w / 2, oy - h, w / 2, oy]; textMid = top + h * .56; textHalf = h * .5
+  $('msg').style.top = round(top + h + H * .004) + 'px'
+  $('sky').style.top = round(min(H - 176, H * .775)) + 'px'
+}
+
+/* ==================== 状态 ==================== */
+let st
+function reset () {
+  st = {
+    ph: -1, T: 0, W: 0, ts: 1, // -1=北京时间倒计时等待；阶段、故事时间、火花世界的时间、时间流速
+    g: 0, fire: gate ? 0 : 1, lag: 0, // 停在引线前多久了、引线烧到几成、点了以后等声音等了多久
+    side: 1, p: 0, q: 0, sm: 0, vel: 0, tilt: 0, nudge: 0, auto: false, idle: 0, note: 0, // 转镜头：q 是手指要去的位置（-1 到 1），sm 是镜头跟上的位置
+    lk: 0, fin: 0, flash: 0, rip: 0, ripC: [.5, .6], shake: 0, // 吸住、结尾
+    bursts: [], tails: [], next: 0, yaw: 0, pit: 0, hold: false, done: false, seed: 20, wait: 0, taps: 0
+  }
+  st.main = { c: C, born: T_BURST, r: 150, k: 6, g: 15, life: 3.1, n: 460, K: 13, dt: .031, kind: 0, ca: TINT, cb: [1, .34, .07], b: 5.2, w: .5, fl: 0, seed: 3, power: 1 }
+  st.shells = [[112, 300, 7], [84, 230, 8], [56, 170, 9], [30, 110, 10]].map(([r, n, seed]) => ({ ...st.main, r, n, seed, b: 3.4, w: .34, power: 0 }))
+}
+const PAL = { gold: [[1, .62, .22], [1, .3, .06]], red: [[1, .13, .1], [1, .34, .1]], blue: [[.18, .42, 1], [.3, .2, 1]], violet: [[.6, .24, 1], [1, .22, .62]], green: [[.12, .95, .5], [.5, .8, .2]], rose: [[1, .3, .5], [1, .6, .3]], ice: [[.42, .82, 1], [.16, .4, 1]], white: [[1, .9, .76], [.8, .86, 1]], tint: [TINT, [1, .34, .07]] }
+
+/* 结尾机位：江边往对岸看，地平线在屏幕 68% 处 */
+function endCam () {
+  const m = st.side, pitch = atan(.36 * tvA), f = [-m * cos(pitch), sin(pitch), 0], b = basis(f), eye = [m * 400, 36, 0]
+  return { eye, f, r: b.r, u: b.u, at: (nx, ny, d) => add(add(add(eye, f, d), b.r, nx * tvA * asp * d), b.u, ny * tvA * d) }
+}
+const nameY = () => 36 + 400 * tan(atan(.5 * tvA) + atan(.36 * tvA)) // 结尾时数字挂在多高
+
+function launch (from, to, dur, spec) { // 一枚烟花：升空，到点炸开
+  st.tails.push({ a: from, b: to, t0: st.W, dur, life: spec.trail || .55, sp: 5, w: .5, seed: ++st.seed, n: 90, br: 4.2, back: 24, ca: spec.ca || PAL.gold[0], bend: (st.seed % 2 ? 1 : -1) * 9 })
+  burst(to, st.W + dur, spec)
+}
+function burst (c, born, s) {
+  const [ca, cb] = PAL[s.pal || 'gold'], r = s.r || 70, w = s.kind === 1
+  st.bursts.push({ c, born, r, k: s.k || (w ? 2.7 : 3.1), g: s.g || (w ? 19 : 13), life: s.life || (w ? 4.6 : 2.7), n: s.n || (w ? 130 : 230), K: s.K || (w ? 20 : 13), dt: s.dt || (w ? .085 : .066), kind: s.kind || 0, ca, cb, b: s.b || (w ? 3.2 : 4.6), w: s.w || r * (w ? .0065 : .0078), fl: 0, seed: ++st.seed, up: s.up || [.2, .9, .3], power: (s.power || 1) * r / 80 })
+  if (st.bursts.length > 26) st.bursts.shift()
+  if (s.core) burst(c, born, { pal: s.core, r: r * .46, n: 80, K: 8, life: 1.9, w: r * .0062, power: .01 })
+}
+const SHOW = [ // 时间, 屏幕横向, 纵向, 远近, 半径(半屏高的比例), 样子。一拍 0.6 秒，都踩在拍子上
+  [.6, -.66, 0, 560, .2, { pal: 'tint', kind: 5, n: 90 }], [.6, .66, 0, 560, .2, { pal: 'tint', kind: 5, n: 90 }],
+  [1.2, -.5, .3, 640, .3, { pal: 'red', core: 'gold' }], [1.5, .56, .22, 620, .28, { pal: 'gold', core: 'white' }],
+  [2.4, .46, .7, 760, .36, { pal: 'blue', core: 'ice' }], [2.7, -.56, .66, 760, .34, { pal: 'violet', core: 'rose' }],
+  [3.6, 0, .1, 700, .34, { pal: 'ice', kind: 4, n: 130, b: 2.1, up: [.4, 1, .16] }], [3.6, 0, .1, 700, .22, { pal: 'rose', core: 'white' }],
+  [4.2, -.66, .34, 680, .28, { pal: 'green', core: 'gold' }], [4.5, .68, .38, 680, .28, { pal: 'rose', core: 'white' }],
+  [4.8, -.34, .9, 820, .32, { pal: 'gold', core: 'red' }], [5.1, .42, .94, 820, .32, { pal: 'ice', core: 'violet' }],
+  [5.4, -.8, 0, 560, .2, { pal: 'tint', kind: 5, n: 80 }], [5.4, -.27, 0, 600, .17, { pal: 'rose', kind: 5, n: 70 }], [5.4, .27, 0, 600, .17, { pal: 'rose', kind: 5, n: 70 }], [5.4, .8, 0, 560, .2, { pal: 'tint', kind: 5, n: 80 }],
+  [6.0, -.54, .5, 640, .44, { kind: 1, pal: 'tint' }], [6.3, .58, .46, 640, .44, { kind: 1, pal: 'tint' }],
+  [7.2, 0, .66, 640, .86, { kind: 1, pal: 'tint', n: 260, K: 24, power: 1.5, life: 5.8 }]
+]
+const T_RAIN = 7.8, T_GATHER = 8.9, T_TEXT = 10.3, T_PLAY = 8.5
+const TARGET_BEIJING_MS = Date.UTC(2026, 11, 31, 16, 0, 0) // 北京时间 2027-01-01 00:00:00，即 UTC 2026-12-31 16:00:00
+const FINAL_TITLE_AT = 4.6
+
+function step (dt) {
+  const s = st
+  if (s.ph === -1) { // 零点前只让江水、城市灯和星光保持轻微运动，不推进烟花剧情
+    s.W += dt
+    s.flash *= exp(-dt * 4.5)
+    s.shake *= exp(-dt * 3.4)
+    return
+  }
+  if (gate && !quiet && s.ph === 0 && !s.up && s.T >= T_WAIT) { // 停在引线前。点了火先旺起来，声音一醒（蓝牙耳机要等一会儿，最多等 0.9 秒）故事就往下走
+    s.g += dt
+    if (gate === 1 && A.X.state === 'running') gate = 2 // 碰过屏幕，声音已经放行
+    if (gate === 2) { s.fire = min(1, s.fire + dt * 4); s.lag += dt; if (!soundOn || A.X.state === 'running' || s.lag > .9) { gate = 0; s.lit = false; volume() } }
+    if (gate) return
+  }
+  if (!gate) s.fire = min(1, s.fire + dt * 4)
+  s.T += dt
+  if (s.ph === 0) { // 点火、升空、炸开、停住、绕过去
+    s.ts = s.T < 1.68 ? 1 : pow(1 - clamp((s.T - 1.68) / .66), 2)
+    if (s.T >= T_ALIGN) { s.ph = 1; s.idle = 0 }
+  } else if (s.ph === 1 || s.ph === 2) {
+    s.ts = 0; s.idle += dt
+    const k = sign(s.q) || 1, far = abs(s.q)
+    if (s.auto) { s.q = s.sm = ss(0, 1, (s.wait += dt) / 3.8) } else if (!drag) {
+      s.q += s.vel * dt; s.vel *= exp(-dt * 2.6)
+      if (far > .05) s.q += k * dt * (far > .72 ? .6 : s.idle > 2 ? .34 : .12); else s.q *= exp(-dt * 1.5) // 松手后自己慢慢转过去
+      if (s.ph === 1 && s.idle > (EDIT || SEEK !== undefined ? 2.2 : 5.6)) { s.auto = true; s.wait = 0 }
+    }
+    if (abs(s.q) > .94) s.q = k * min(1, abs(s.q) + dt * .9)
+    s.q = clamp(s.q, -1, 1); if (!s.auto) s.sm += (s.q - s.sm) * (1 - exp(-dt * 11))
+    s.p = abs(s.sm); if (s.p > .001) s.side = sign(s.sm)
+    if (s.p > .004) s.ph = 2
+    if (!drag) s.tilt *= exp(-dt * 3)
+    while (s.note < 14 && s.p > (s.note + .4) / 14.6) cue('note', s.note++)
+    if (s.p > .9965) { s.p = 1; s.ph = 3; s.lk = 0; s.flash = .5; s.rip = .001; drag = null; cue('lock') }
+  } else if (s.ph === 3) {
+    s.ts = 0; s.lk += dt; s.tilt *= exp(-dt * 6)
+    if (s.lk >= 2.7) { s.ph = 4; s.fin = 0; s.flash = 1; s.rip = .001; s.shake = 1; cue('midnight') }
+  } else {
+    s.ts = mix(s.ts, s.hold ? 0 : 1, 1 - exp(-dt * (s.hold ? 9 : 6))); s.fin += dt * s.ts
+    const E = endCam()
+    while (s.next < SHOW.length && s.fin >= SHOW[s.next][0] - .8) {
+      const [, x, y0, d, r, spec] = SHOW[s.next++], thin = asp < .75, fan = spec.kind === 5, ring = !x && r < .5, side = ring && asp > 1
+      if (thin && fan && abs(x) > .7) continue // 竖屏放不下四把扇，只留中间两把
+      const nx = side ? -.64 : !thin ? x : fan ? sign(x) * .56 : clamp(x * 1.4, -.92, .92), ny = ring ? min(y0, .2 - GH / (tvA * DIST)) : y0 // 竖屏往两边让，数字中间才干净；带环的那颗躲在数字下沿以下，横屏挪到一侧
+      const to = E.at(nx, ny, d), R = r * d * tvA * (asp > 1 && !side ? 1.25 : 1)
+      if (fan) burst([to[0], 4, to[2]], s.W + .75, { ...spec, r: R * 2.2, k: 1.9, life: 1.7, g: 40, w: .8 }); else launch([to[0], 2, to[2] * .9], to, .8, { ...spec, r: R })
+    }
+    if (s.fin > 2.2 && s.W > (s.calm || 0)) { // 结尾：字的上方和两侧，零零散散地继续放
+      const n = s.tick = (s.tick || 0) + 1, R = rng(n * 77 + 5), left = n % 2 ? -1 : 1, low = n % 3 === 0; s.calm = s.W + 1.15 + R() * 1.15
+      const to = E.at(left * (low ? .74 + R() * .2 : .44 + R() * .3), low ? (asp < 1 ? -.24 + R() * .08 : -.02 + R() * .12) : .78 + R() * .2, 760 + R() * 240), pal = ['gold', 'blue', 'rose', 'tint', 'violet', 'ice', 'red'][n % 7]
+      launch([to[0], 2, to[2]], to, .9, { pal, core: R() < .4 ? 'white' : null, r: (low ? .15 : .16 + R() * .08) * 860 * tvA, kind: n % 5 === 4 ? 1 : 0, b: 4 })
+    }
+    if (!s.hold) { s.yaw *= exp(-dt * 1.6); s.pit *= exp(-dt * 1.6) }
+    if (s.fin >= T_PLAY) s.done = true
+  }
+  s.W += dt * s.ts
+  s.flash *= exp(-dt * (s.ph === 0 ? 7 : 4.5)); s.shake *= exp(-dt * 3.4)
+  if (s.ph === 0 && s.T >= T_BURST && !s.boom) { s.boom = true; s.flash = 1.5; s.rip = .001; s.shake = 1; cue('boom') }
+  if (s.ph === 0) { if (!s.lit) { s.lit = true; cue('fuse') } if (s.T >= T_FIRE && !s.up) { s.up = true; cue('rise') } if (s.T >= 1.72 && !s.stop) { s.stop = true; cue('stop') } if (!drag || s.T > 6.4) s.nudge *= exp(-dt * (s.T > 6.4 ? 4 : 1.4)) }
+  if (s.rip > 0) { s.rip += dt * (s.ph === 0 ? 1.1 : 1.35); if (s.rip > 1.7) s.rip = 0 }
+  for (const b of s.bursts) if (!b.rung && s.W >= b.born) { b.rung = true; if (b.power > .02) cue('burst', b) }
+  s.tails = s.tails.filter(t => s.W < t.t0 + t.dur + t.life); s.bursts = s.bursts.filter(b => s.W < b.born + b.life * 1.2)
+}
+
+function riseY (t, t0, dur) { const u = clamp((t - t0) / dur), f = mix(u * u * 1.55, 1 - pow(1 - u, 2.1), ss(0, .45, u)); return f }
+function direct () { // 每一刻镜头在哪、看哪、焦点在哪
+  const s = st, T = s.T, c = cam, narrow = clamp((1.2 - asp) / .7)
+  let shake = s.shake * (CALM ? 0 : 1), sx = 0, sy = 0
+  c.roll = 0; c.sy = 0; c.up = [0, 1, 0]
+  if (s.ph === -1) { // 倒计时等待：使用江边低机位，零点触发时不跳画面
+    const E = endCam()
+    c.eye = E.eye; c.f = E.f; c.up = [0, 1, 0]; c.tv = tvA; c.sy = .2; c.ap = 0; c.zf = 480; c.roll = 0
+  } else if (s.ph === 0 && T < T_BURST) { // 峡谷里仰拍，追着尾焰冲上去
+    const t = max(T, 0), w = s.g ? 1 - ss(T_WAIT, .5, T) : 0, f = riseY(t, .4, 1.12), y = 3.5 + 218 * f, z = mix(17, 7, ss(0, .7, t)), tv = mix(mix(.62, 1.02, narrow), mix(.5, .8, narrow), ss(.8, 1.45, t)), sway = sin(t * 5) * .5
+    const pitch = min(1.535, atan((2 + 328 * riseY(t, T_FIRE, 1.22) - y) / z) + atan(tv * mix(mix(.6, .02, ss(.2, .75, t)), .34, w)))
+    c.eye = [mix(mix(3.5, 1.5, f), .7 * sin(s.g * .45), w) + sway, y + w * .3 * sin(s.g * .31), z - w * 2.2 * (1 - exp(-s.g / 7))] // 等人点的时候慢慢凑近引线
+    c.f = [0, sin(pitch), -cos(pitch)]; c.up = [0, cos(pitch), sin(pitch)]; c.roll = -.55 * ss(.3, 1.35, t)
+    c.tv = tv; c.ap = 0; c.zf = 60
+    shake = (CALM ? 0 : 1) * (1 - .9 * w) * (.25 + .8 * ss(.25, .5, t) * (1 - ss(1.05, 1.3, t)))
+  } else if (s.ph <= 1 && T < T_ALIGN) { // 被气浪推出去，看清一整朵停住的烟花，钻进火花里，再退到对准的位置
+    const t = T - T_BURST, u = clamp(t / (T_ALIGN - T_BURST)), e = 1 - pow(1 - u, 2.15) * (1 + .4 * u), az = -3.75 * (1 - e) + s.nudge, el = mix(-.5, .3, ss(0, .5, u)) * (1 - ss(.48, 1, u)) - ELEV * ss(.48, 1, u)
+    let d = mix(46, 262, 1 - pow(1 - clamp(t / .95), 3)); d = mix(d, 118, ss(2.5, 4.9, T)); d = mix(d, DIST, ss(4.5, T_ALIGN, T))
+    c.eye = add(C, eyeAt(az, el, d)); c.tv = tvA * mix(1.3, 1, ss(.3, .95, u)); c.sy = .2 * ss(.4, 1, u)
+    c.f = norm(sub(C, c.eye)); c.roll = .34 * (1 - ss(0, .85, u))
+    c.zf = mix(d - 60, d * .72, ss(2.6, 4.2, T)); c.zf = mix(c.zf, DIST, ss(5, 7.4, T)); c.ap = mix(.3, 1.35, ss(2.7, 4, T)) * (1 - ss(5.4, T_ALIGN, T)) * ss(0, .1, u)
+  } else if (s.ph <= 3) { // 手指转镜头
+    const az = s.side * s.p * PI / 2, mid = sin(PI * s.p), d = DIST * (1 - .3 * mid * narrow), br = s.ph === 1 ? sin((T - T_ALIGN) * .9) * .012 * ss(0, 1.5, T - T_ALIGN) : 0
+    c.eye = add(C, eyeAt(az + br, -ELEV + s.tilt * (1 - s.p * s.p), d - 14 * ss(.2, 2, s.lk))); c.f = norm(sub(C, c.eye)); c.tv = tvA; c.sy = .2
+    c.roll = -s.side * mid * .1; c.zf = d; c.ap = 1.7 * mid * mid
+  } else { // 江边低机位：烟花和标题都在同一构图里，镜头只做轻微呼吸
+    const E = endCam(), t = s.fin, e = ss(0, 3.5, t), m = s.side
+    c.eye = E.eye
+    const look = [0, 36 + 400 * .36 * tvA, 0]
+    c.f = norm(sub(look, c.eye)); c.tv = tvA * (1 + .16 * sin(PI * clamp(t / 3.5))); c.sy = mix(.2, 0, e); c.roll = m * .07 * sin(PI * clamp(t / 3.3))
+    const br = ss(3, 7, t), yaw = s.yaw + br * sin(t * .23) * .013, pit = s.pit + br * sin(t * .31) * .006
+    if (abs(yaw) + abs(pit) > 1e-5) { const piv = add(E.eye, E.f, 420), o = sub(c.eye, piv), cy = cos(yaw), sn = sin(yaw), q2 = [o[0] * cy + o[2] * sn, o[1] + pit * 420, -o[0] * sn + o[2] * cy]; const g = sub(piv, add(piv, q2)); c.eye = add(piv, q2); c.f = norm(g) }
+    c.eye[1] = max(c.eye[1], 9)
+    c.zf = 480; c.ap = 0 // DOM 标题不依赖粒子文字焦距，结尾保持城市和烟花清晰
+  }
+  if (shake > .003) { const t = T * 47; sx = (sin(t) + sin(t * 1.7 + 1.3)) * .5; sy = (sin(t * 1.3 + 2) + sin(t * 2.1)) * .5; const r = norm(cross(c.f, c.up)), u = cross(r, c.f); c.f = norm(add(add(c.f, r, sx * shake * .011), u, sy * shake * .011)); c.roll += sx * shake * .012 }
+  if (COVER) { c.tv *= 1.17; c.sy -= .035 } // 列表里的卡片只露出封面中间的 3:4，构图往里收一点
+  lens()
+}
+
+/* ==================== 画 ==================== */
+let V = {}, N = {}, noise, LP = new Float32Array(12), LC = new Float32Array(9), flashC = [0, 0, 0], puffs = [], puffB, glowB, glow = new Float32Array(64 * 8), glowN = 0, dustN = 0
+const common = (u, rt, mirror) => {
+  const fp = rt.h / 2 / cam.tv
+  gl.uniformMatrix4fv(u.uVP, false, mirror ? VR : VP); if (u.uEye) gl.uniform3fv(u.uEye, cam.eye)
+  if (u.uScr) gl.uniform4f(u.uScr, rt.w, rt.h, fp, rt.w / W)
+  if (u.uLens) gl.uniform4f(u.uLens, cam.ap * fp, 1 / cam.zf, 46 * rt.w / W, 17 * rt.w / W)
+}
+const inst = (v, n) => { gl.bindVertexArray(v); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n) }
+const ageOf = b => st.W - b.born
+const fuseY = s => mix(.8, 2, s.fire) // 没点着的火星贴着地面，倒影挨在它下面
+const ember = s => s.fire >= 1 ? 1 : mix(.3 + .14 * sin(s.g * 2.7) + .08 * sin(s.g * 31) * sin(s.g * 7.3), 1, s.fire) // 还没点着：一亮一暗地喘
+function lights () { // 最亮的三团光照亮楼和水
+  const s = st, L = []
+  if (s.ph === -1) { LP.fill(1); LC.fill(0); flashC = [0, 0, 0]; return }
+  const put = (p, c, i, r) => { if (i > .004) L.push([p, c, i, r]) }
+  if (s.ph === 0 && s.T < T_BURST) { const t = max(s.T, 0), y = fuseY(s) + 328 * riseY(t, T_FIRE, 1.22); put([0, y, 0], [1, .6, .26], ember(s) * (1.1 + .5 * sin(t * 90)) * (1 - ss(1.15, 1.4, t)) * mix(9, 26, ss(.22, .5, t)), 900) }
+  const one = b => { const a = ageOf(b); if (a > 0) put(add(b.c, [0, -a * a * 5, 0]), b.ca, b.power * (exp(-a * 11) * 30 + exp(-a * 1.7) * 9) * (b === s.main ? .4 : .62), 26000) }
+  one(s.main); s.bursts.forEach(one)
+  if (s.ph === 3) put(C, TINT, 14 * exp(-s.lk * 3) + 3, 20000)
+  if (s.ph >= 4 && s.fin < T_RAIN + 2) put([0, 260, 0], TINT, 7 * (1 - ss(T_RAIN, T_RAIN + 2, s.fin)), 30000)
+  if (s.ph >= 4 && s.fin > T_TEXT) { const E = endCam(); put(E.at(0, 1 - 2 * textMid / H, TEXT_D * 1.6), TINT, mix(8, 3, wideness()) * ss(T_TEXT, T_TEXT + 1.5, s.fin), 60000) }
+  L.sort((a, b) => b[2] - a[2]); LP.fill(1); LC.fill(0)
+  flashC = [0, 0, 0]
+  L.forEach(([p, c, i, r], k) => { if (k < 3) { LP.set([...p, r], k * 4); LC.set(c.map(v => v * i), k * 3) } if (r > 1000) flashC = add(flashC, c, i * .05) })
+}
+function setLight (u) { gl.uniform4fv(u.uLP, LP); gl.uniform3fv(u.uLC, LC); gl.uniform3fv(u.uFlash, flashC) }
+
+function drawBoxes (rt, mirror) {
+  const u = use(P.box); common(u, rt, mirror); setLight(u)
+  const can = st.ph === 0 && st.T < T_BURST, blur = clamp(cam.ap * .55 * (st.ph < 3 ? 1 : .25))
+  gl.uniform4f(u.uF, can ? 1.5 : st.ph < 4 ? 1.15 : .8, can ? 1.15 : st.ph < 4 ? .8 : .55, .00042, blur)
+  gl.bindVertexArray(V.box); const a = can ? 0 : N.canyon // 峡谷只在炸开之前存在
+  gl.bindBuffer(gl.ARRAY_BUFFER, N.boxB); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 32, a * 32); gl.vertexAttribPointer(3, 4, gl.FLOAT, false, 32, a * 32 + 16)
+  gl.drawArraysInstanced(gl.TRIANGLES, 0, 30, N.box - a)
+}
+function starDraw (u, b, frac, kind) {
+  const a = ageOf(b); if (a <= 0 || a > b.life * 1.2) return
+  const k = kind === undefined ? b.kind : kind, K = kind === 3 ? 13 : b.K, n = round(b.n * frac)
+  gl.uniform4f(u.uB0, ...b.c, a); gl.uniform4f(u.uB1, b.r, b.k, b.g, b.life); gl.uniform4f(u.uB2, n, K, b.dt, k)
+  gl.uniform4f(u.uB3, b.seed, b.b / frac * (kind === 3 ? .5 : 1), kind === 3 ? .085 : b.w, b.fl); gl.uniform3fv(u.uCa, b.ca); gl.uniform3fv(u.uCb, b.cb); gl.uniform3fv(u.uUp, b.up || [0, 1, 0])
+  inst(V.none, n * K)
+}
+function drawLights (rt, mirror) { // 所有发光的东西，正着画一遍，倒影里再画一遍（少一些）
+  const s = st, low = (mirror ? .5 : 1) * lite
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false)
+  let u = use(P.dot); common(u, rt, mirror)
+  gl.uniform4f(u.uK, .00042, s.ph === 0 && s.T < T_BURST ? .8 : 1, s.W + s.g, mirror ? 0 : s.ph >= 4 ? .01 : .055); inst(V.pt, mirror ? N.ground : N.pt)
+  if (!mirror && s.ph <= 3 && s.T > T_BURST) { gl.uniform4f(u.uK, 0, 1, s.W, 0); inst(V.dust, dustN) }
+  if (glowN) { gl.uniform4f(u.uK, 0, 1, s.W, 0); inst(V.glow, glowN) }
+  // 尾焰
+  u = use(P.tail); common(u, rt, mirror)
+  const tail = (a, b, t, dur, life, sp, w, seed, n, br, back, ez, bend, ca) => {
+    gl.uniform4f(u.uT0, ...a, t); gl.uniform4f(u.uT1, ...b, dur); gl.uniform4f(u.uT2, life, sp, w, seed); gl.uniform4f(u.uT3, br, back, ez, bend); gl.uniform3fv(u.uCa, ca); inst(V.none, round(n * low))
+  }
+  if (s.ph === 0 && s.T < T_BURST + .3) { const t = s.T - T_FIRE; if (s.T < .5) { const k = s.fire, y = fuseY(s) - .5; tail([0, y, 0], [0, y + .05, 0], s.T + .6 + s.g, 9 + s.g, .62, mix(13, 30, k), mix(.04, .06, k), 5, 1100 * mix(.075 + .045 * sin(s.g * 2.7), 1, k), 16 * mix(.5, 1, k) * (1 - ss(.3, .5, s.T)), mix(-9, -26, k), 1, 0, [1, .7, .36]) } tail([0, 2, 0], C, t, 1.22, .8, 9, .3, 1, 2600, 7.5 * (1 - ss(1.1, 1.4, s.T) * .6), 62, 0, 0, [1, .66, .3]) }
+  for (const t of s.tails) tail(t.a, t.b, s.W - t.t0, t.dur, t.life, t.sp, t.w, t.seed, t.n, t.br, t.back, 1, t.bend, t.ca)
+  // 烟花
+  u = use(P.star); common(u, rt, mirror); gl.uniform1f(u.uW, s.W)
+  const al = s.ph === 0 ? ss(6.2, T_ALIGN, s.T) : s.ph <= 2 ? 1 - .92 * ss(.02, .2, s.p) + .92 * ss(.8, .98, s.p) : s.ph === 3 ? 1 : 1 - ss(0, 1.2, s.fin)
+  gl.uniform4f(u.uBox, 0, cam.sy, .26, clamp(al))
+  s.main.dt = mix(.031, .016, ss(4.6, 7.2, s.T)) // 余烬慢慢凉下去，给数字让位
+  if (s.T > T_BURST) { starDraw(u, s.main, low); if (!mirror && s.ph <= 3) starDraw(u, s.main, lite, 3)
+    if (s.ph === 0 && !mirror) s.shells.forEach((b, i) => { // 里层先熄，给字留出暗处
+      const k = 1 - ss(3.9 - i * .35, 5.1 - i * .4, s.T) * (i ? 1 : .72) - (i ? 0 : .28 * ss(5.6, 7, s.T)); if (k <= .01) return
+      b.dt = s.main.dt; b.b = 3.2 * k; starDraw(u, b, lite); starDraw(u, b, .5 * lite, 3)
+    }) }
+  if (s.ph >= 4) { // 数字和祝福后面的烟花让一让
+    const b = s.fin < T_GATHER ? toScreen([0, nameY(), 0]) : [0, .5 + .5 * (1 - 2 * (textMid / H))]
+    gl.uniform4f(u.uBox, 0, b[1] * 2 - 1, s.fin < T_GATHER ? .22 : textHalf / H * 2, s.fin < T_GATHER ? .78 : .74)
+  } else gl.uniform4f(u.uBox, 0, 0, 0, 0)
+  const back = s.ph >= 4 ? mix(1, .8, ss(T_GATHER, T_TEXT + .6, s.fin)) : 1
+  for (const b of s.bursts) { const k = b.b; b.b *= back; starDraw(u, b, low); b.b = k }
+  // 主角
+  if (HERO_PARTICLES && s.T > T_BURST) {
+    u = use(P.hero); common(u, rt, mirror)
+    const E = endCam(), eb = eyeAt(s.side * PI / 2, -ELEV, DIST), px = 2 * TEXT_D * tvA / H, sc = s.ph >= 4 ? ss(0, 3.2, s.fin) : 0
+    const yn = nameY(), d0 = hypot(400, yn - 36) * cos(atan(.5 * tvA)), S = mix(1, d0 / DIST, sc) * (1 + (s.ph >= 4 ? .05 * exp(-s.fin * 2) * sin(min(s.fin * 9, PI)) : 0))
+    const part2 = (mirror ? .34 : 1) * (lite < 1 ? .7 : 1), age = min(ageOf(s.main), 9), lockE = s.ph === 3 ? 1.15 + 1.5 * exp(-s.lk * 3.2) : s.ph >= 4 ? 1.55 + 1.6 * exp(-s.fin * 2.4) : 1
+    gl.uniform3fv(u.uEA, EA); gl.uniform3fv(u.uEB, eb); gl.uniform3fv(u.uHue, TINT)
+    gl.uniform4f(u.uSg, 0, mix(C[1], yn, sc), 0, S)
+    const sig = s.ph === 0 ? 1 : s.ph === 1 ? 1 - ss(0, 1.2, s.T - T_ALIGN) : 0
+    gl.uniform4f(u.uA, s.side < 0 ? 1 : 0, sig, s.ph === 3 ? ss(0, .7, s.lk) : s.ph > 3 ? 1 : 0, age)
+    const rain = s.ph >= 4 ? s.fin - T_RAIN : -1, ga = s.ph >= 4 ? s.fin - T_GATHER : -1
+    const t = s.T, part = s.ph === 0 ? max(.8 * (1 - ss(1.5, 1.8, t)), ss(6.2, T_ALIGN - .1, t)) : s.ph === 2 ? max(1 - ss(.02, .16, s.p), ss(.84, .985, s.p)) : 1 // 对准的程度
+    const burn = s.ph >= 4 ? ss(0, .5, s.fin) * (1 - ss(T_RAIN - .4, T_RAIN, s.fin)) : 0
+    gl.uniform4f(u.uB, rain, ga, s.W, mix(s.T < 2.4 ? mix(.3, .8, ss(1.6, 2.3, s.T)) : .8, 1.5, part) * lockE / part2 * mix(1, .62, ss(T_TEXT, T_TEXT + 1, s.fin)))
+    gl.uniform4f(u.uX, s.ph === 0 ? mix(mix(6, .9, ss(1.7, 2.4, t)), 1.7, ss(6.2, T_ALIGN, t)) : mix(.9, 1.7, part), .3, s.ph < 4 ? 1.5 : .5, .1)
+    gl.uniform4f(u.uY, mix(.3, 1, part), burn, 0, 0)
+    gl.uniform3fv(u.uGO, add(E.eye, E.f, TEXT_D)); gl.uniform3fv(u.uGX, E.r.map(v => v * px)); gl.uniform3fv(u.uGY, E.u.map(v => v * px))
+    inst(V.hero, round(N.hero * part2))
+    const on = s.ph >= 4 ? (s.fin - T_TEXT) / 1.7 : -1
+    if (on > 0) {
+      u = use(P.text); gl.uniformMatrix4fv(u.uVP, false, mirror ? VR : VP); gl.uniform3fv(u.uGO, add(E.eye, E.f, TEXT_D)); gl.uniform3fv(u.uGX, E.r.map(v => v * px)); gl.uniform3fv(u.uGY, E.u.map(v => v * px)); gl.uniform4f(u.uBx, ...textBox)
+      gl.uniform3fv(u.uHue, TINT); gl.uniform4f(u.uP, min(on, 1.2), s.W, 1.75, 0); tex(0, textTex); gl.uniform1i(u.uX, 0); tex(1, noise); gl.uniform1i(u.uN, 1)
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); inst(V.none, 1); gl.blendFunc(gl.ONE, gl.ONE)
+    }
+  }
+  gl.disable(gl.BLEND); gl.depthMask(true)
+}
+function glows () { // 光核：火箭头、刚炸开的心
+  const s = st; glowN = 0
+  if (s.ph === -1) return
+  const put = (p, r, c, k) => { if (glowN < 64) glow.set([...p, r, c[0] * k, c[1] * k, c[2] * k, .013 * glowN], glowN++ * 8) }
+  if (s.ph === 0 && s.T < T_BURST) { const t = s.T, y = fuseY(s) + 328 * riseY(t, T_FIRE, 1.22), k = ember(s) * (1 - ss(1.1, 1.36, t)) * mix(.3, 1, ss(.24, .5, t)); put([0, y, 0], .8 * mix(.4, 1, s.fire), [1, .8, .5], 26 * k); put([0, y, 0], 4 * mix(.6, 1, s.fire), [1, .55, .2], 1.3 * k) }
+  const one = b => { const a = ageOf(b); if (a > 0 && a < 1.2) { const k = 1 - ss(.1, .34, a); put(b.c, b.r * .10, mix3([1, .93, .82], b.ca, ss(.04, .26, a)), 24 * exp(-a * 13) * k); put(b.c, b.r * .5, b.ca, 1.1 * exp(-a * 9) * k) } }
+  one(s.main); s.bursts.forEach(one)
+  for (const t of s.tails) { const u = (s.W - t.t0) / t.dur; if (u > 0 && u < 1) { const f = 1 - (1 - u) * (1 - u), p = mix3(t.a, t.b, f); p[0] += sin(f * PI) * t.bend; put(p, 1.1, [1, .8, .5], 9) } }
+  if (glowN) { gl.bindBuffer(gl.ARRAY_BUFFER, glowB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, glow.subarray(0, glowN * 8)) }
+}
+function smoke () {
+  const s = st, out = [], R = rng(9)
+  const one = (b, n, big) => { const a = ageOf(b); if (a < .04 || a > 6) return; const r = rng(b.seed * 31), e = 1 - exp(-b.k * .7 * a), al = ss(.04, .3, a) * (1 - ss(1.6, 6, a)) * (big ? .62 : .34)
+    for (let i = 0; i < n; i++) { const y = 1 - 2 * r(), an = r() * TAU, h = sqrt(1 - y * y), k = (.25 + .72 * pow(r(), .6)) * b.r * e, p = [b.c[0] + cos(an) * h * k + a * 4, b.c[1] + y * k - a * 3, b.c[2] + sin(an) * h * k], sz = b.r * (.3 + .34 * r()) * (.5 + .5 * e) * (1 + a * .16); out.push([p, sz, al, b, a, r() * TAU + a * .05 * (r() - .5), r() * 7]) } }
+  if (s.T > T_BURST) one(s.main, 22, true)
+  s.bursts.forEach(b => b.kind !== 5 && one(b, 7))
+  if (!out.length) return false
+  const list = [s.main, ...s.bursts].filter(b => { const a = ageOf(b); return a > 0 && a < 3 })
+  out.forEach(o => { o.d = dot(sub(o[0], cam.eye), cam.f) }); const vis = out.filter(o => o.d > 4).sort((a, b) => b.d - a.d).slice(0, 120), d = new Float32Array(vis.length * 12)
+  vis.forEach(([p, sz, al, b, a, rot, sd], i) => {
+    let c = [.0016, .0024, .005], L = null, bi = 0
+    for (const l of list) { const g = ageOf(l), v = sub(l.c, p), k = l.power * (exp(-g * 10) * 1.6 + exp(-g * 1.6) * (l === s.main ? .75 : .34)) / (1 + dot(v, v) / (l.r * l.r * .55)); c = add(c, l.ca, k * .17); if (k > bi) { bi = k; L = v } }
+    const x = L ? dot(L, cam.r) : 0, y = L ? dot(L, cam.u) : 1, m = hypot(x, y) || 1
+    d.set([...p, sz, ...c, al, rot, sd, x / m, y / m], i * 12)
+  })
+  gl.bindBuffer(gl.ARRAY_BUFFER, puffB); gl.bufferData(gl.ARRAY_BUFFER, d, gl.DYNAMIC_DRAW)
+  bind(RT.smoke, 2); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+  const u = use(P.smoke); common(u, RT.smoke, false); tex(0, noise); gl.uniform1i(u.uN, 0); inst(V.puff, vis.length); gl.disable(gl.BLEND)
+  return true
+}
+const sheet = () => { gl.bindVertexArray(V.sheet); gl.drawArrays(gl.TRIANGLES, 0, 3) }
+
+function render () {
+  const s = st
+  direct(); lights(); glows()
+  const S = RT.scene, smoky = smoke()
+  // 倒影：整个世界翻过来画一张小的
+  bind(RT.refl, 1); gl.enable(gl.DEPTH_TEST)
+  drawBoxes(RT.refl, true); drawLights(RT.refl, true)
+  // 正片
+  bind(S, 1); gl.disable(gl.DEPTH_TEST)
+  let u = use(P.sky); setLight(u)
+  gl.uniform3fv(u.uFw, cam.f); gl.uniform3fv(u.uRt, cam.r.map(v => v * cam.tv * asp)); gl.uniform3fv(u.uUpv, cam.u.map(v => v * cam.tv)); gl.uniform2f(u.uSh, 0, cam.sy); gl.uniform1f(u.uW, s.W); tex(0, noise); gl.uniform1i(u.uN, 0); sheet()
+  gl.enable(gl.DEPTH_TEST)
+  drawBoxes(S, false)
+  u = use(P.sea); common(u, S, false); setLight(u); gl.uniform4f(u.uF, (s.W + s.g) * 1.6, 1.15, .00042, 1); tex(0, RT.refl.t); gl.uniform1i(u.uR, 0); tex(1, noise); gl.uniform1i(u.uN, 1); gl.bindVertexArray(V.sea); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+  if (smoky) { gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); u = use(P.copy); tex(0, RT.smoke.t); gl.uniform1i(u.uT, 0); sheet(); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST) }
+  drawLights(S, false); gl.disable(gl.DEPTH_TEST)
+  // 泛光
+  u = use(P.down); gl.uniform1i(u.uT, 0)
+  let src = S; for (const b of RT.bloom) { bind(b); tex(0, src.t); gl.uniform2f(u.uPx, 1 / src.w, 1 / src.h); sheet(); src = b }
+  u = use(P.up); gl.uniform1i(u.uT, 0); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE)
+  for (let i = RT.bloom.length - 1; i > 0; i--) { const a = RT.bloom[i]; bind(RT.bloom[i - 1]); tex(0, a.t); gl.uniform2f(u.uPx, 1 / a.w, 1 / a.h); gl.uniform1f(u.uK, .92); sheet() }
+  gl.disable(gl.BLEND)
+  // 成片
+  bind(null); u = use(P.comp); tex(0, S.t); gl.uniform1i(u.uS, 0); tex(1, RT.bloom[0].t); gl.uniform1i(u.uB, 1); tex(2, RT.bloom[1].t); gl.uniform1i(u.uL, 2)
+  const t = s.T, rush = s.ph === 0 && t < T_BURST ? .17 * ss(.36, .75, t) * (1 - ss(1.05, 1.35, t)) : s.ph === 0 ? .16 * exp(-max(0, t - T_BURST) * 6) : s.ph >= 4 ? .05 * sin(PI * clamp(s.fin / 1.6)) : 0
+  const vc = s.ph === 0 && t < T_BURST ? toScreen(add(cam.eye, [0, 100, 0])) : toScreen(s.ph >= 4 ? [0, 300, 0] : C)
+  gl.uniform4f(u.uZ, clamp(vc[0], .1, .9), clamp(vc[1], .1, .9), rush * (CALM ? .6 : 1), .006)
+  const rc = toScreen(C); gl.uniform4f(u.uRp, rc[0], rc[1], s.rip * .9, s.rip > 0 && rc[2] > 0 ? .028 * (1 - ss(.2, 1.5, s.rip)) : 0)
+  let fx = [.5, .6], fi = 0, fc = [1, .8, .5]
+  if (s.ph === 0 && t < T_BURST) { const y = fuseY(s) + 328 * riseY(t, T_FIRE, 1.22), p = toScreen([0, y, 0]); if (p[2] > 1) { fx = p; fi = 1.1 * ember(s) * (1 - ss(1.1, 1.36, t)) * mix(.25, 1, ss(.2, .5, t)) } } else { fx = rc; fi = s.flash * 1.5; fc = mix3(TINT, [1, .9, .75], .4) }
+  if (s.ph >= 4) { fx = s.fin < T_GATHER ? toScreen([0, nameY(), 0]) : [.5, 1 - textMid / H]; fi *= 1 - ss(0, 1, s.fin) }
+  gl.uniform1f(u.uRay, s.ph === 3 ? .085 * exp(-s.lk * 1.2) + .012 : s.ph >= 4 ? .07 * exp(-s.fin * 1.3) * (1 - ss(1.6, 2.6, s.fin)) + .026 * ss(T_TEXT, T_TEXT + 1.6, s.fin) : 0)
+  gl.uniform4f(u.uFl, fx[0], fx[1], fi, 3.2); gl.uniform3fv(u.uFc, fc)
+  const ex = s.ph === 0 && t < T_BURST ? mix(.42, 1, s.fire) : 1 + s.flash * (CALM ? .5 : 1.4)
+  gl.uniform4f(u.uG, ex, .13, s.ph === 0 ? ss(1.9, 2.4, t) * .7 : s.ph < 3 ? .7 * (1 - s.p) : s.ph >= 4 ? .8 * (1 - s.ts) : 0, ss(-.35, .1, t + s.g))
+  gl.uniform2f(u.uAs, asp, (t * 60 % 97) * 3.1); sheet()
+}
+
+/* ==================== 字和提示 ==================== */
+const letters = window.Intl && Intl.Segmenter ? t => Array.from(new Intl.Segmenter().segment(t), x => x.segment) : Array.from // 表情不能拆开
+function lay (el, text) { // 一个字一个字浮出来。先在标点后面断行；标点不放行首，英文和韩文不拆词
+  el.textContent = ''
+  const put = (to, cls) => { const e = document.createElement('span'); e.className = cls; to.appendChild(e); return e }
+  let n = 0, half = null, w = null, word = false, stick = false, stop = 0 // 半句、不能拆的一小段、上一个是不是字母、下一个要不要粘着、半句完了没有（2 是遇到空格才算）
+  for (const ch of letters(text)) {
+    const gap = /^\s/.test(ch), shut = /^[，。、！？；：,.!?;:…）」』”’》〉)ーっッゃゅょャュョ]/.test(ch), abc = /^[A-Za-z0-9'’\-\u00c0-\u024f\uac00-\ud7af]/.test(ch)
+    if (!shut && (stop === 1 || (stop === 2 && gap))) half = w = null
+    if (gap) { (half || el).appendChild(document.createTextNode(' ')); w = null; stop = 0; continue }
+    if (!half) half = put(el, 'half')
+    if (!w || !(shut || stick || (abc && word))) w = put(half, 'w')
+    const c = put(w, 'c'); c.textContent = ch; c.style.transitionDelay = (n++ * .045).toFixed(3) + 's'
+    if (w.childNodes.length > 14) { w.style.display = 'inline'; w.style.whiteSpace = 'normal' } // 一长串不断开的，只好拆
+    if (!shut) word = abc
+    stick = /^[「『（“‘《〈(]/.test(ch); stop = /^[，。、！？；：…]/.test(ch) ? 1 : /^[,.!?;:]/.test(ch) ? 2 : 0
+  }
+}
+let lineKey = null, shown = {}
+function line (key, text) {
+  if (key === lineKey) return
+  lineKey = key; const el = $('line')
+  if (!key || !text) { el.className = 't out'; return }
+  el.className = 't'; lay(el, text); void el.offsetWidth; el.className = key === 'last' || key === 'held' ? 't on deep' : 't on'
+}
+const flag = (id, cls, on) => { const k = id + cls; if (shown[k] !== on) { shown[k] = on; $(id).classList.toggle(cls, on) } }
+function countdownText (ms) {
+  const total = Math.max(0, Math.ceil(ms / 1000))
+  const h = Math.floor(total / 3600), m = Math.floor(total % 3600 / 60), sec = total % 60
+  return [h, m, sec].map(v => String(v).padStart(2, '0')).join(':')
+}
+function finaleBarrage () {
+  const E = endCam(), pal = ['gold', 'rose', 'ice', 'violet', 'blue', 'green', 'tint']
+  for (let i = 0; i < 18; i++) {
+    const nx = (Math.random() * 2 - 1) * .92
+    const ny = -.22 + Math.random() * 1.02
+    const d = 610 + Math.random() * 280
+    const to = E.at(nx, ny, d)
+    const spec = { pal: pal[i % pal.length], n: 150 + (i % 3) * 30, r: (.15 + Math.random() * .13) * d * tvA, core: i % 2 ? 'white' : null }
+    if (i % 4 === 0) launch([to[0], 2, to[2]], to, .65 + Math.random() * .25, { ...spec, kind: 6, n: 110 })
+    else if (i % 3 === 0) launch([to[0], 2, to[2]], to, .7 + Math.random() * .25, spec)
+    else burst(to, st.W + Math.random() * .7, spec)
+  }
+}
+function startFinale () {
+  shown = {}
+  reset()
+  const s = st
+  s.ph = 4; s.fin = 0; s.T = T_ALIGN; s.W = 0
+  s.side = 1; s.p = 1; s.sm = 1; s.q = 1; s.auto = false; s.next = 0
+  s.bursts = []; s.tails = []
+  s.flash = 1; s.rip = .001; s.shake = .8
+  const clock = $('clock'), title = $('finalTitle')
+  clock.textContent = '00:00:00'
+  clock.classList.add('zero'); clock.classList.remove('countdown', 'off', 'big', 'wait')
+  title.classList.remove('on')
+  $('gate').hidden = true
+  $('line').className = 't'; $('msg').className = 't'; $('from').className = 't'
+  $('line').textContent = ''; $('msg').textContent = ''; $('from').textContent = ''
+  $('hint').classList.remove('on'); $('sky').classList.remove('on')
+  $('replay').hidden = true
+  cue('midnight')
+  finaleBarrage()
+}
+function words () {
+  const s = st, clock = $('clock'), title = $('finalTitle')
+  if (s.ph === -1) {
+    const left = TARGET_BEIJING_MS - Date.now()
+    if (left <= 0) { startFinale(); return }
+    const txt = countdownText(left)
+    if (shown.hms !== txt) { shown.hms = txt; clock.textContent = txt }
+    clock.removeAttribute('aria-hidden')
+    clock.classList.add('countdown')
+    clock.classList.remove('zero', 'off', 'big', 'wait')
+    title.classList.remove('on')
+    $('gate').hidden = true
+    $('line').className = 't'; $('msg').className = 't'; $('from').className = 't'
+    $('hint').classList.remove('on'); $('sky').classList.remove('on')
+    $('replay').hidden = true
+    return
+  }
+  if (s.ph >= 4) {
+    if (shown.hms !== '00:00:00') { shown.hms = '00:00:00'; clock.textContent = '00:00:00' }
+    clock.classList.add('zero')
+    if (s.fin > 1.4) clock.classList.add('off')
+    if (s.fin >= FINAL_TITLE_AT) title.classList.add('on')
+    $('msg').classList.remove('on'); $('from').classList.remove('on'); $('sky').classList.remove('on')
+    if (shown.replay !== s.done) { shown.replay = s.done; $('replay').hidden = !s.done || COVER }
+  }
+}
+
+/* ==================== 声音：全部现场合成，曲子是公版的《友谊地久天长》 ==================== */
+let A = null, soundOn = true, quiet = false
+let gate = 0 // 手机在第一次轻点之前不许出声：1 停在引线前等人点，2 点了、等声音醒过来
+const hz = n => 440 * pow(2, (n - 69) / 12)
+function band () { // 浏览器允许出声以后才建
+  const K = window.AudioContext || window.webkitAudioContext
+  if (A || !K) return
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback' } catch (e) {} // iPhone 开着静音键也照样响，和看视频一样
+  const X = new K(), R = rng(3), sr = X.sampleRate, g = (v, ...to) => { const n = X.createGain(); n.gain.value = v; to.forEach(t => n.connect(t)); return n }
+  const cap = X.createDynamicsCompressor(), comp = X.createDynamicsCompressor(); cap.threshold.value = -7; cap.knee.value = 3; cap.ratio.value = 20; cap.attack.value = .001; cap.release.value = .09; cap.connect(X.destination) // 限幅，爆炸声不破音
+  comp.threshold.value = -20; comp.ratio.value = 4; comp.attack.value = .003; comp.connect(cap)
+  const out = g(0, comp), lp = X.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 19000; lp.Q.value = .5; lp.connect(out)
+  const rev = X.createConvolver(), n = sr * 2.8 | 0, ir = X.createBuffer(2, n, sr) // 混响：一段慢慢变闷、慢慢消失的噪声
+  for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let y = 0; for (let i = 0; i < n; i++) { const t = i / n; y += (R() * 2 - 1 - y) * mix(.7, .1, sqrt(t)); d[i] = y * pow(1 - t, 2.8) } }
+  rev.buffer = ir; rev.connect(lp)
+  const hiss = X.createBuffer(1, sr * 2, sr), h = hiss.getChannelData(0); for (let i = 0; i < h.length; i++) h[i] = R() * 2 - 1
+  const crack = X.createBuffer(1, sr * 2, sr), k = crack.getChannelData(0); for (let j = 0; j < 240; j++) { const a = R() * (k.length - 900) | 0, v = pow(R(), 2.5); for (let i = 0; i < 700; i++) k[a + i] += (R() * 2 - 1) * v * exp(-i / (25 + 90 * v)) }
+  A = { X, out, lp, hiss, crack, g, near: g(1, lp, g(.22, rev)), far: g(.55, lp, g(.8, rev)), next: 0, box: 0, list: [] }; A.song = g(1, A.near, A.far)
+}
+const tone = (type, f, t, len, to, cents) => { const o = A.X.createOscillator(); o.type = type; o.frequency.value = f; o.detune.value = cents || 0; o.connect(to); o.start(t); o.stop(t + len); return o }
+const fade = (t, v, a, d, to) => { const e = A.g(0, to); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(v, t + a); e.gain.exponentialRampToValueAtTime(.0002, t + a + d); return e }
+const filt = (type, f, to, Q) => { const b = A.X.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = Q || .7; b.connect(to); return b }
+function noise1 (buf, t, len, to, rate) { const n = A.X.createBufferSource(); n.buffer = buf; n.loop = true; n.playbackRate.value = rate || 1; n.connect(to); n.start(t, Math.random() * 1.5); n.stop(t + len); return n }
+function bell (n, t, v, to = A.far, len = 1.9) { for (const [m, a, d] of [[1, 1, len], [2.004, .3, len * .55], [3.94, .17, len * .25], [6.9, .05, .1]]) tone('sine', hz(n) * m, t, d + .1, fade(t, v * a, .004, d, to)) }
+function toll (t, v) { for (const [m, a, d] of [[.5, .7, 5], [1, 1, 4.2], [1.19, .5, 3.2], [1.5, .35, 2.6], [2, .6, 2.4], [2.74, .3, 1.5], [4.1, .16, .9]]) tone('sine', 174.6 * m, t, d + .1, fade(t, v * a, .006, d, A.song)) }
+function pad (ns, t, len, v, cut, to = A.far) {
+  const e = A.g(0, to), f = filt('lowpass', cut, e, .4); f.frequency.setValueAtTime(cut * .45, t); f.frequency.linearRampToValueAtTime(cut, t + len * .5)
+  e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(v, t + min(.7, len * .35)); e.gain.setValueAtTime(v, t + len * .8); e.gain.linearRampToValueAtTime(0, t + len + .8)
+  for (const n of ns) for (const c of [-7, 6]) tone('sawtooth', hz(n), t, len + .9, f, c)
+}
+function lead (n, t, len, v) { // 弦乐齐奏
+  const e = A.g(0, A.song), f = filt('lowpass', 2500, e, .5); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(v, t + .07); e.gain.setValueAtTime(v * .85, t + len * .75); e.gain.linearRampToValueAtTime(0, t + len + .16)
+  for (const [o, c, a] of [[0, -9, 1], [0, 8, 1], [-12, 3, .8], [12, -4, .35]]) { const w = tone('sawtooth', hz(n + o), t, len + .2, A.g(a, f), c); if (len > .5) { const l = tone('sine', 5.4, t + .2, len, A.g(7, w.detune)); l.detune.value = o } }
+}
+function sweep (t, len, f0, f1, v, Q, buf) { const e = A.g(0, A.near), f = filt('bandpass', f0, e, Q); f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + len); e.gain.setValueAtTime(.0001, t); e.gain.exponentialRampToValueAtTime(v, t + len * .75); e.gain.linearRampToValueAtTime(0, t + len); noise1(buf || A.hiss, t, len, f) }
+function boom (t, v, deep = 1) {
+  const o = tone('sine', 110, t, 1.3, fade(t, v, .004, 1.1, A.near)); o.frequency.setValueAtTime(118 * deep, t); o.frequency.exponentialRampToValueAtTime(34, t + .5)
+  const f = filt('lowpass', 1500, fade(t, v * .85, .003, .9, A.far)); f.frequency.setValueAtTime(2600, t); f.frequency.exponentialRampToValueAtTime(130, t + .7); noise1(A.hiss, t, 1.1, f)
+}
+function crackle (t, len, v) { noise1(A.crack, t, len, filt('highpass', 2300, fade(t, v, len * .25, len * .7, A.near)), .8 + Math.random() * .5) }
+const TUNE = [60, 65, 65, 65, 69, 67, 65, 67, 69, 65, 65, 69, 72, 74] // 转镜头时一格一个音
+const CHORUS = [[-1, 74, 1], [0, 72, 1.5], [1.5, 69, .5], [2, 69, 1], [3, 65, 1], [4, 67, 1.5], [5.5, 65, .5], [6, 67, 1], [7, 74, 1], [8, 72, 1.5], [9.5, 69, .5], [10, 69, 1], [11, 72, 1], [12, 74, 3], [15, 77, 1],
+  [16, 72, 1.5], [17.5, 69, .5], [18, 69, 1], [19, 65, 1], [20, 67, 1.5], [21.5, 65, .5], [22, 67, 1], [23, 69, 1], [24, 65, 1.5], [25.5, 62, .5], [26, 62, 1], [27, 60, 1], [28, 65, 3.4]]
+const CHORDS = [[0, 4, 41, [53, 57, 60, 65]], [4, 4, 36, [52, 55, 58, 64]], [8, 4, 41, [53, 57, 60, 69]], [12, 4, 34, [53, 58, 62, 65]], [16, 4, 41, [53, 57, 60, 65]], [20, 4, 36, [52, 55, 58, 64]], [24, 2, 38, [53, 57, 62, 65]], [26, 1, 34, [53, 58, 62]], [27, 1, 36, [52, 55, 60]], [28, 4, 41, [53, 57, 60, 65]]]
+function anthem (from) { // 零点的合奏，一拍 0.6 秒；中途才打开声音就从当前位置接着。先排成单子，放到跟前再建声音，免得零点那一帧卡住
+  const t0 = A.X.currentTime + .02 - from, list = [], put = (b, f) => { if ((b + 1) * .6 >= from) list.push([t0 + (b + 1) * .6, f]) }
+  for (const [b, n, d] of CHORUS) put(b, t => { lead(n, t, d * .6, b < 16 ? .1 : .085); bell(n + 12, t, .10, A.song, 1.6); if (b % 4 === 0) bell(n, t, .12, A.song, 2.4) })
+  for (const [b, d, r, ns] of CHORDS) {
+    put(b, t => pad(ns, t, d * .6, .055, b < 16 ? 1500 : 1050, A.song))
+    for (let i = 0; i < d; i += 2) put(b + i, t => { const e = fade(t, .3, .012, 1.1, A.song); tone('triangle', hz(r), t, 1.2, e); tone('sine', hz(r + 12), t, 1.2, e) })
+  }
+  [77, 81, 84, 81, 77, 81, 84, 89].forEach((n, i) => put(16 + i * .5, t => bell(n, t, .05, A.song)))
+  A.list = list.sort((a, b) => a[0] - b[0])
+}
+function cue (k, x) {
+  if (!A || quiet || !soundOn || A.X.state !== 'running') return
+  const t = A.X.currentTime + .01
+  if (k === 'fuse') { crackle(t, .9, .5); noise1(A.hiss, t, .8, filt('highpass', 5200, fade(t, .10, .1, .7, A.near))) }
+  if (k === 'rise') { sweep(t, 1.15, 380, 3200, .5, 1.1); crackle(t, 1.2, .45); const o = tone('sine', 320, t, 1.15, fade(t, .05, .5, .6, A.far)); o.frequency.setValueAtTime(320, t); o.frequency.exponentialRampToValueAtTime(1500, t + 1.1); boom(t, .5, .8) }
+  if (k === 'boom') { boom(t, .85, 1.15); boom(t + .03, .5, .7); crackle(t + .05, 1.4, .6) }
+  if (k === 'stop') { // 时间被拧住：高频一下子抽走，只剩一层很轻的和声
+    const f = A.lp.frequency; f.cancelScheduledValues(t); f.setValueAtTime(12000, t); f.exponentialRampToValueAtTime(260, t + .55); f.setValueAtTime(260, t + .75); f.exponentialRampToValueAtTime(15000, t + 2.6)
+    const o = tone('sine', 220, t, 1.2, fade(t, .32, .02, 1, A.near)); o.frequency.setValueAtTime(240, t); o.frequency.exponentialRampToValueAtTime(38, t + .8); A.next = t + .8
+  }
+  if (k === 'note') { const n = TUNE[x]; bell(n + 12, t, .22, A.far, 2.2); bell(n, t, .13, A.far, 2.6) }
+  if (k === 'lock') { [65, 69, 72, 77, 81].forEach((n, i) => bell(n + 12, t + i * .045, .15, A.far, 3)); boom(t, .55, .8); sweep(t, .5, 900, 7000, .12, .8); pad([53, 60, 65, 69], t, 2.4, .06, 1500); A.next = 1e9 }
+  if (k === 'midnight') { boom(t, .8, 1); toll(t, .2); crackle(t, 1.6, .5); anthem(0); A.box = t + 27 }
+  if (k === 'burst') { const v = clamp(x.power, .25, 1.2); boom(t, .24 * v, .8 + .5 * Math.random()); crackle(t + .12, x.kind === 1 ? 2.2 : 1.1, .2 * v) }
+  if (k === 'tap') { sweep(t, .5, 600, 2600, .12, 1.4); bell([77, 79, 81, 84, 86][x % 5], t + .5, .12) }
+}
+function hum () { // 停住的时候：慢慢换的和弦，几颗零星的高音；放完合奏以后，八音盒轻轻地再来一遍
+  if (!A || !soundOn || A.X.state !== 'running') return
+  const s = st, t = A.X.currentTime, f = A.lp.frequency
+  for (let k = 0; k < 2 && A.list.length && A.list[0][0] < t + .5; k++) { const [at, play] = A.list.shift(); if (at > t - .04) play(max(at, t)) }
+  if (s.ph <= 2 && s.stop && t > A.next) { const i = A.bar = ((A.bar || 0) + 1) % 4; pad([[53, 60, 67, 69], [50, 57, 65, 69], [46, 58, 65, 69], [48, 55, 64, 70]][i], t, 4.4, .1, 1150); for (let k = 0; k < 3; k++) bell([84, 86, 89, 91, 96][Math.random() * 5 | 0], t + .5 + k * 1.3 + Math.random(), .055, A.far, 2.4); A.next = t + 4.5 }
+  if (s.ph >= 4 && A.box && t > A.box) { TUNE.forEach((n, i) => { const b = [0, 1, 2.5, 3, 4, 5, 6.5, 7, 8, 9, 10.5, 11, 12, 13][i]; bell(n + 12, t + b * .72, .12, A.far, 2.2) }); pad([53, 60, 65], t + .7, 4.6, .05, 900); pad([53, 58, 62], t + 9.3, 3.4, .05, 900); A.box = t + 24 }
+  if (s.ph >= 4 && !!s.hold !== !!A.held) { A.held = s.hold; f.cancelScheduledValues(t); f.setValueAtTime(max(f.value, 200), t); f.exponentialRampToValueAtTime(s.hold ? 330 : 19000, t + (s.hold ? .3 : .7)) }
+}
+function volume () { const on = !!A && soundOn && (gate > 0 || A.X.state === 'running'); if (A) A.out.gain.setTargetAtTime(soundOn ? .74 : 0, A.X.currentTime, .06); $('music').setAttribute('aria-pressed', on) }
+function wake () { // 第一次碰屏幕：声音从当前这一幕接上
+  if (!soundOn || (A && A.live && A.X.state === 'running')) return
+  band(); if (!A) return
+  A.X.onstatechange = volume // 来电打断、系统收回声音时，按钮跟着变
+  const go = () => { volume(); if (A.X.state !== 'running' || A.live) return; A.live = true; if (st && st.ph >= 4) { anthem(st.fin); A.box = A.X.currentTime + max(3, 27 - st.fin) } }
+  if (A.X.state === 'running') go(); else A.X.resume().then(go).catch(() => {})
+}
+
+/* ==================== 手指 ==================== */
+let drag = null
+const reach = () => min(W * .62, 460) // 划过这么宽，正好转过一个角
+function firework (x, y) { // 点哪儿，哪儿就开一朵；点在水面上就从那儿喷起来
+  const s = st, n = s.taps++, c = cam, d = 620, pal = ['tint', 'rose', 'ice', 'gold', 'violet', 'green', 'red'][n % 7], R = (.21 + .04 * (n % 3)) * d * tvA
+  const dir = add(add(c.f, c.r, (x / W * 2 - 1) * c.tv * asp), c.u, (1 - y / H * 2 - c.sy) * c.tv), to = add(c.eye, dir, d)
+  cue('tap', n)
+  if (to[1] < 30) { const p = add(c.eye, dir, min(d, (c.eye[1] - 1) / max(.02, -dir[1]))); burst([p[0], 2, p[2]], s.W, { pal, kind: 5, n: 90, r: R * 1.5, k: 1.9, life: 1.7, g: 40, w: .7 }); return }
+  launch([to[0] + 14 * (n % 2 ? 1 : -1), 2, to[2]], to, .5, n % 4 === 1 ? { pal: 'rose', kind: 6, n: 120, r: R * 1.05, k: 3.6, g: 7, life: 3.2 } : n % 5 === 4 ? { pal, kind: 1, r: R * 1.35 } : { pal, r: R, core: n % 2 ? 'white' : 'gold' })
+}
+const LOOK = 3.6, HOLD = T_TEXT + 1.6 // 结尾第几秒起可以拨镜头、可以按停时间
+const button = e => (e.target.closest && e.target.closest('button')) || {}
+addEventListener('pointerdown', e => {
+  const id = button(e).id; if (id !== 'music') wake() // 喇叭只听它自己的点击，不然刚打开又被关上
+  if (!st || drag || id) return
+  drag = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), last: performance.now(), moved: false }
+  if (st.ph === 1 || st.ph === 2) { st.vel = 0; st.idle = 0 }
+})
+addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return
+  const s = st, now = performance.now(), w = reach()
+  if (!drag.moved) { if (hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 7) return; drag.moved = true; drag.x = e.clientX; drag.y = e.clientY; drag.last = now; if (s.auto) { s.auto = false; s.q = s.sm } return }
+  const dx = (e.clientX - drag.x) / w, dy = (e.clientY - drag.y) / H; drag.x = e.clientX; drag.y = e.clientY
+  if (s.ph === 0) { if (s.T > T_FROZEN) s.nudge = clamp(s.nudge - dx * .9, -.9, .9) }
+  else if (s.ph <= 2) { s.idle = 0; s.q = clamp(s.q - dx, -1, 1); s.vel = mix(s.vel, -dx / max(.006, (now - drag.last) / 1000), .35); s.tilt = clamp(s.tilt + dy * .5, -.22, .3) }
+  else if (s.ph >= 4 && s.fin > LOOK) { s.yaw = clamp(s.yaw - dx * .5, -.55, .55); s.pit = clamp(s.pit + dy * .5, -.07, .3) }
+  drag.last = now
+})
+const lift = e => {
+  if (!drag || e.pointerId !== drag.id) return
+  const s = st, tap = !drag.moved && performance.now() - drag.t < 360; drag = null; s.hold = false; s.idle = 0; s.vel = clamp(s.vel, -2.4, 2.4)
+  if (tap && e.type === 'pointerup') { if (s.ph === 1 || s.ph === 2) { s.auto = false; s.vel += (sign(s.q) || 1) * .55 } else if (s.ph >= 4 && s.fin > LOOK) firework(e.clientX, e.clientY) }
+}
+addEventListener('pointerup', e => { if (button(e).id !== 'music') wake(); lift(e) }); addEventListener('pointercancel', lift); addEventListener('click', wake)
+addEventListener('touchend', e => { if (button(e).id !== 'music') wake() }) // iPhone 只认轻点：滑动抬手不算，声音放不出来
+$('gate').onclick = () => { if (gate === 1) gate = 2; wake() }
+addEventListener('contextmenu', e => e.preventDefault())
+addEventListener('keydown', e => { // 键盘：左右键转镜头，空格放烟花
+  const s = st, k = { ArrowLeft: 1, ArrowRight: -1 }[e.key]
+  if (gate === 1 && e.target === document.body && (e.key === ' ' || e.key === 'Enter')) return $('gate').onclick()
+  if (k && s && s.ph <= 2 && s.ph) { wake(); s.auto = false; s.idle = 0; s.vel = k * .9 }
+  if (e.key === ' ' && s && s.ph >= 4 && s.fin > LOOK && e.target === document.body) { wake(); firework(W * (.2 + .6 * Math.random()), H * (.15 + .3 * Math.random())) }
+})
+$('music').onclick = () => { soundOn = $('music').getAttribute('aria-pressed') !== 'true'; wake(); volume() } // 按钮显示关着，点一下就是开
+function stopPreviewMusic () {
+  if (!A) return
+  const g = A.song
+  g.gain.setTargetAtTime(0, A.X.currentTime, .12)
+  A.song = A.g(1, A.near, A.far)
+  A.next = A.box = 0
+  A.list = []
+}
+function restoreRealTime () {
+  drag = null
+  stopPreviewMusic()
+  const clock = $('clock')
+  $('finalTitle').classList.remove('on')
+  clock.className = 't countdown'
+  clock.textContent = '--:--:--'
+  $('replay').hidden = true
+  $('line').textContent = $('msg').textContent = $('from').textContent = ''
+  $('line').className = $('msg').className = $('from').className = 't'
+  $('hint').classList.remove('on')
+  $('sky').classList.remove('on')
+  lineKey = null
+  shown = {}
+  reset()
+  volume()
+}
+$('replay').onclick = () => { stopPreviewMusic(); $('finalTitle').classList.remove('on'); $('clock').className = 't'; lineKey = null; startFinale() }
+$('previewBtn').onclick = () => { wake(); startFinale() }
+$('restoreBtn').onclick = restoreRealTime
+
+/* ==================== 开始 ==================== */
+function build () {
+  quadB = buffer(new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]))
+  sheetB = buffer(new Float32Array([-1, -1, 3, -1, -1, 3]))
+  hero = heroData(HEROES); N.hero = HEROES; heroB = buffer(hero)
+  V.hero = vao([[0, heroB, 3, 13, 0, 1], [1, heroB, 3, 13, 3, 1], [2, heroB, 3, 13, 6, 1], [3, heroB, 4, 13, 9, 1]])
+  V.none = vao([])
+  const c = cityData(), ptB = buffer(c.pt); N.boxB = buffer(c.box); N.box = c.box.length / 8; N.canyon = c.canyon; N.pt = c.pt.length / 8; N.ground = N.pt - 900
+  V.pt = vao([[0, ptB, 4, 8, 0, 1], [1, ptB, 4, 8, 4, 1]])
+  const cube = []
+  for (const [n, a, b] of [[[1, 0, 0], [0, 0, -1], [0, 1, 0]], [[-1, 0, 0], [0, 0, 1], [0, 1, 0]], [[0, 0, 1], [1, 0, 0], [0, 1, 0]], [[0, 0, -1], [-1, 0, 0], [0, 1, 0]], [[0, 1, 0], [1, 0, 0], [0, 0, -1]]]) for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) { const p = [0, 1, 2].map(i => (n[i] + a[i] * x + b[i] * y) * .5); cube.push(p[0], p[1] + .5, p[2], ...n) }
+  const cubeB = buffer(new Float32Array(cube)); V.box = vao([[0, cubeB, 3, 6, 0], [1, cubeB, 3, 6, 3], [2, N.boxB, 4, 8, 0, 1], [3, N.boxB, 4, 8, 4, 1]])
+  gl.bindVertexArray(V.box); gl.disableVertexAttribArray(7); gl.bindVertexArray(null)
+  const flat = b => { const v = gl.createVertexArray(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null); return v }
+  V.sea = flat(quadB); V.sheet = flat(sheetB)
+  const R = rng(77), dust = []; dustN = 1700
+  for (let i = 0; i < dustN; i++) { const r = 60 + 260 * pow(R(), .7), y = 1 - 2 * R(), a = R() * TAU, h = sqrt(1 - y * y), k = .5 + 3 * pow(R(), 6), c2 = mix3(TINT, [1, .95, .88], R() * .7); dust.push(cos(a) * h * r, C[1] + y * r * .8, sin(a) * h * r, .1 + .1 * R(), c2[0] * k, c2[1] * k, c2[2] * k, R()) }
+  const dB = buffer(new Float32Array(dust)); V.dust = vao([[0, dB, 4, 8, 0, 1], [1, dB, 4, 8, 4, 1]])
+  glowB = buffer(glow, gl.DYNAMIC_DRAW); V.glow = vao([[0, glowB, 4, 8, 0, 1], [1, glowB, 4, 8, 4, 1]])
+  puffB = buffer(new Float32Array(12), gl.DYNAMIC_DRAW); V.puff = vao([[0, puffB, 4, 12, 0, 1], [1, puffB, 4, 12, 4, 1], [2, puffB, 4, 12, 8, 1]])
+  noise = noiseTex()
+}
+let last = 0, slow = 16, late = 0, seen = 0, since = 0, was = null, fixed = false
+function paint () { if (stale || innerWidth !== W || innerHeight !== H) resize(); if (!W || !H) return false; render(); words(); return true }
+function frame (now) {
+  requestAnimationFrame(frame)
+  if (document.hidden || !innerWidth || !innerHeight) { last = 0; return } // 窗口还没有尺寸就先等着，故事不往前走
+  const gap = last ? now - last : 0; last = now
+  if (gap) {
+    st.hold = !!drag && st.ph >= 4 && st.fin > HOLD && now - drag.t > 190
+    step(min(.1, gap / 1000)); hum()
+    if (++seen > 8) { slow = mix(slow, min(gap, 150), .08); late = mix(late, gap > 25 ? 1 : 0, .08); since += min(gap, 150) }
+    if (!fixed && since > 1000 && slow > 25 && late > .5) { // 一直画不动才降一点清晰度，偶尔卡一下不算
+      if (was && slow > was.slow * .93) { q = was.q; lite = was.lite; fixed = true } // 降了也没变快：是系统限了帧率（比如省电模式），还原，不再折腾
+      else { was = { slow, q, lite }; if (q > .5) q = max(.5, q * .8); else if (lite === 1) lite = .55; else fixed = true }
+      seen = since = late = 0; slow = 16; stale = true
+    }
+  }
+  paint()
+}
+function run (stop) { quiet = true; reset(); if (st.ph === -1) { quiet = false; return } for (let i = 0; i < 6000 && !stop(st); i++) step(1 / 60); quiet = false } // 不画，只把故事推到某一刻；倒计时等待态不预演剧情
+function warm () { // 开场之前把每一幕都偷偷画一遍：着色器真正编译好；顺便量一量这台设备，决定用多高的清晰度
+  if (!resize()) return
+  const t0 = performance.now(), px = new Uint8Array(4), cost = () => { const t = performance.now(); render(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return performance.now() - t }
+  const fit = ms => { if (ms > 14 && q > .5) { q = clamp(q * sqrt(14 / ms), .5, 1); resize() } }
+  run(s => s.T >= .5); cost(); fit(cost())
+  for (const at of [s => s.T >= 4.6, s => s.ph === 4 && s.fin > T_TEXT + .5, s => s.T >= 1.78]) { if (performance.now() - t0 > 1500) return; run(at); cost() } // 太慢的机器不等了，先开演
+  fit(min(cost(), cost(), cost()))
+}
+function whereToStart () { // 编辑页每改一个字都会重载：直接从改到的那一幕开始看
+  let old = null; const now = { toName, memory, message, fromName, sparkColor }
+  try { old = JSON.parse(sessionStorage.getItem('turn-to-2027')); sessionStorage.setItem('turn-to-2027', JSON.stringify(now)) } catch (e) {}
+  if (!old) return reset()
+  if (old.memory !== memory) return run(s => s.T >= T_ALIGN - .7)
+  if (old.toName !== toName || old.message !== message || old.fromName !== fromName || old.sparkColor !== sparkColor) return run(s => s.ph === 4 && s.fin >= T_GATHER)
+  reset()
+}
+async function open () {
+  const defs = { hero: [VS_HERO, FS_SPARK], star: [VS_STAR, FS_SPARK], tail: [VS_TAIL, FS_SPARK], dot: [VS_DOT, FS_SPARK], box: [VS_BOX, FS_BOX], sea: [VS_SEA, FS_SEA], sky: [FULL, FS_SKY], smoke: [VS_SMOKE, FS_SMOKE], text: [VS_TEXT, FS_TEXT], down: [FULL, FS_DOWN], up: [FULL, FS_UP], copy: [FULL, FS_COPY], comp: [FULL, FS_COMP] }
+  for (const k in defs) P[k] = prog(...defs[k])
+  build(); for (const k in P) ready(P[k])
+  await Promise.race([document.fonts.load('600 80px "Tada Greeting"', TX.greet).catch(() => {}), new Promise(r => setTimeout(r, 1500))])
+  if (SEEK !== undefined || COVER) {
+    document.body.classList.add('still'); resize()
+    run(s => COVER ? s.ph === 4 && s.fin >= +((/cover=([\d.]+)/.exec(ASK) || [])[1] || 5.8) : s.T >= +SEEK); paint()
+    requestAnimationFrame(() => { paint(); window.__shown = true; tell('ready') })
+    return
+  }
+  if (EDIT) { resize(); whereToStart() } else {
+    try { wake() } catch (e) {} // 先试着出声；手机若拦截，首次点击后会自动恢复
+    warm(); reset(); volume()
+  }
+  paint(); tell('ready'); requestAnimationFrame(frame)
+}
+document.addEventListener('visibilitychange', () => { if (A && soundOn) document.hidden ? A.X.suspend() : A.X.resume() })
+cv.addEventListener('webglcontextlost', e => e.preventDefault()); cv.addEventListener('webglcontextrestored', () => location.reload())
+if (!gl) plain(); else {
+  const f = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float')
+  HDR = !!f; if (HDR) { const t = target(4, 4); HDR = t.ok; drop(t) }
+  open().catch(e => { console.error(String(e.message || e)); plain() })
+}
+</script>
+</body>
+</html>
